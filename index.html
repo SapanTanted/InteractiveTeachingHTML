@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>पाठ 23 · उपभोक्ता का अधिकार — वीडियो कक्षा</title>
+<style>
+:root{
+  --ink:#1E2944; --ink2:#566079; --ink3:#8C93A7;
+  --paper:#FFF8EE; --card:#FFFFFF; --line:#ECE1CD;
+  --acc:#E8772E; --soft:#FDEBDC;
+  --ok:#21945A; --okSoft:#E1F4E8; --bad:#D4453A; --badSoft:#FBE4E0;
+  --f:'Nirmala UI','Noto Sans Devanagari','Mangal','Kohinoor Devanagari','Hind','Mukta',system-ui,sans-serif;
+  --emo:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0E1320;overflow:hidden}
+body{font-family:var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;
+  background:var(--paper);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage.hidecur{cursor:none}
+#stage.paused *,#stage.paused *::before,#stage.paused *::after{animation-play-state:paused!important}
+.emo{font-family:var(--emo);font-style:normal;line-height:1;font-weight:400}
+b{font-weight:700}
+
+/* ---------- background ---------- */
+#bg{position:absolute;inset:0;pointer-events:none}
+#bg .b1,#bg .b2{position:absolute;border-radius:50%;background:var(--soft);transition:background-color 1.2s}
+#bg .b1{width:780px;height:780px;right:-300px;top:-380px}
+#bg .b2{width:560px;height:560px;left:-280px;bottom:-330px}
+#bg .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(30,41,68,.075) 1.5px,transparent 1.6px);background-size:30px 30px}
+
+/* ---------- header ---------- */
+#hdr{position:absolute;left:72px;right:72px;top:24px;height:50px;display:flex;align-items:center;justify-content:space-between;transition:opacity .6s}
+#stage.nohdr #hdr{opacity:0}
+#chpill{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 22px 6px 6px;font-size:22px;font-weight:700;box-shadow:0 4px 14px rgba(30,41,68,.06)}
+#chpill .n{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px;transition:background-color 1s}
+#lesson{font-size:21px;color:var(--ink2);font-weight:700;display:flex;align-items:center;gap:10px}
+#lesson .emo{font-size:24px}
+
+/* ---------- scene area ---------- */
+#view{position:absolute;left:72px;right:72px;top:96px;bottom:130px}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;animation:sceneIn .75s cubic-bezier(.2,.8,.2,1) both}
+.scene.out{animation:sceneOut .5s ease both;pointer-events:none}
+@keyframes sceneIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes sceneOut{to{opacity:0;transform:translateY(-22px)}}
+[data-c]{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),background-color .4s,border-color .4s,box-shadow .4s,color .4s}
+[data-c].on{opacity:1;transform:none}
+[data-c].pop{transform:scale(.55)}
+[data-c].pop.on{transform:none;transition:opacity .35s,transform .6s cubic-bezier(.3,1.7,.5,1)}
+[data-c].fl{transform:translateX(-36px)}
+[data-c].fl.on{transform:none}
+@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(30,41,68,.07)}
+.h2{font-size:46px;font-weight:700;margin:0;line-height:1.25}
+.hd{display:flex;align-items:baseline;gap:20px;margin-bottom:22px;flex:none}
+.hd .sub{font-size:24px;color:var(--ink2);margin:0}
+.qlabel{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:21px;padding:6px 18px;border-radius:999px;white-space:nowrap;transition:background-color 1s}
+.fit{overflow:hidden}
+.note{flex:none;margin-top:18px;background:var(--ink);color:#fff;border-radius:20px;padding:16px 26px;font-size:25px;line-height:1.5;display:flex;gap:16px;align-items:center}
+.note .emo{font-size:34px;flex:none}
+.exbox{flex:none;margin-top:auto;display:flex;gap:20px;align-items:flex-start;background:var(--soft);border-radius:22px;padding:20px 28px;transition:background-color 1s}
+.exbox>.emo{font-size:44px;flex:none;margin-top:4px}
+.exbox b{display:block;font-size:20px;color:var(--acc);letter-spacing:.5px;margin-bottom:2px}
+.exbox p{margin:0;font-size:28px;line-height:1.5;max-height:130px}
+
+/* ---------- title / end ---------- */
+.ttl,.endc{align-items:center;justify-content:center;text-align:center;height:100%;display:flex;flex-direction:column;gap:18px}
+.ttl-k{background:var(--acc);color:#fff;font-size:30px;font-weight:700;padding:8px 28px;border-radius:999px}
+.ttl-h{font-size:112px;margin:0;line-height:1.15;font-weight:700}
+.ttl-bar{height:10px;width:0;border-radius:6px;background:var(--acc);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.ttl-bar.on{width:340px}
+.ttl-s{font-size:34px;color:var(--ink2)}
+.ttl-icons{display:flex;gap:36px;margin-top:12px}
+.ttl-icons span{font-size:72px;animation:floaty 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.ttl-chip{margin-top:10px;font-size:28px;font-weight:700;padding:14px 30px;display:flex;gap:12px;align-items:center}
+.endc .big{font-size:120px;animation:floaty 3s ease-in-out infinite}
+.endc h1{font-size:96px;margin:0}
+.endc .ttl-s{max-width:1100px}
+.slogan{background:var(--acc);color:#fff;font-size:40px;font-weight:700;padding:14px 40px;border-radius:999px}
+.endbtns{display:flex;gap:18px;margin-top:8px}
+.endbtns button{font-size:26px;font-weight:700;padding:14px 30px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.endbtns button.pri{background:var(--ink);color:#fff}
+
+/* ---------- agenda ---------- */
+.agrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:18px}
+.agt{display:flex;align-items:center;gap:18px;padding:18px 22px;font-size:27px;font-weight:700;line-height:1.3}
+.agt .an{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px}
+.agt .ae{font-size:40px;margin-left:auto;flex:none}
+
+/* ---------- chapter card ---------- */
+.chp{height:100%;display:flex;align-items:center;justify-content:center;gap:70px}
+.chp-ring{width:320px;height:320px;border-radius:50%;background:#fff;border:12px solid var(--acc);display:grid;place-items:center;box-shadow:0 0 0 22px var(--soft),0 24px 50px rgba(30,41,68,.12);transition:border-color 1s,box-shadow 1s}
+.chp-ring .emo{font-size:150px;animation:floaty 3.4s ease-in-out infinite}
+.chp-r{max-width:820px}
+.chp-k{font-size:30px;font-weight:700;color:var(--acc);letter-spacing:1px}
+.chp-h{font-size:84px;margin:6px 0 10px;line-height:1.15}
+.chp-s{font-size:31px;color:var(--ink2);line-height:1.45}
+.chp-bar{height:10px;width:0;background:var(--acc);border-radius:6px;margin-top:26px;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.chp-bar.on{width:260px}
+
+/* ---------- cards ---------- */
+.defbox{flex:none;display:flex;gap:18px;align-items:center;background:#fff;border-left:10px solid var(--acc);border-radius:20px;padding:18px 28px;font-size:30px;font-weight:700;line-height:1.45;margin-bottom:20px;box-shadow:0 8px 24px rgba(30,41,68,.06)}
+.defbox .emo{font-size:44px}
+.cgrid{flex:1;min-height:0;display:grid;grid-auto-rows:1fr;gap:20px}
+.kcard{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:22px 20px;overflow:hidden}
+.kcard .ic{width:112px;height:112px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:62px;flex:none;transition:background-color 1s}
+.kcard .ct{font-size:29px;font-weight:700;line-height:1.3}
+.kcard .cd{font-size:22px;color:var(--ink2);line-height:1.45}
+.kcard.big .ct{font-size:44px;color:var(--acc)}
+.kcard.on.cur{border-color:var(--acc);box-shadow:0 0 0 5px var(--soft),0 18px 36px rgba(30,41,68,.12);transform:translateY(-8px)}
+.cgrid.row .kcard{flex-direction:row;text-align:left;justify-content:flex-start;gap:22px}
+.cgrid.row .kcard .ic{width:96px;height:96px;font-size:52px}
+
+/* ---------- story ---------- */
+.story{flex:1;display:grid;gap:22px;min-height:0}
+.panel{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 22px;text-align:center;position:relative}
+.panel .pnum{position:absolute;left:18px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:22px;display:grid;place-items:center}
+.panel .pe{font-size:88px;min-height:150px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px}
+.panel .pc{font-size:26px;line-height:1.5}
+.moral{flex:none;margin-top:20px;background:var(--acc);color:#fff;border-radius:20px;padding:18px 28px;font-size:30px;font-weight:700;display:flex;gap:16px;align-items:center;transition:background-color 1s}
+.moral .emo{font-size:40px}
+
+/* ---------- badges / marks ---------- */
+.marks{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 18px;text-align:center}
+.mkn{font-size:30px;font-weight:700}
+.mkf{font-size:24px;font-weight:700;color:var(--acc)}
+.mke{font-size:20px;color:var(--ink2);line-height:1.45}
+.bd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:176px;height:120px;border-radius:18px;border:6px solid;font-weight:800;letter-spacing:1px;flex:none}
+.bd b{font-family:'Arial Black',Arial,sans-serif;font-weight:900}
+.bd-isi{border-color:#1D4F91;color:#1D4F91;background:#EEF4FD}
+.bd-isi b{font-size:58px;letter-spacing:4px}
+.bd-ag{border-color:#2E7D32;color:#2E7D32;background:#EEF7EE}
+.bd-ag b{font-size:25px}
+.bd-hm{border-color:#B8860B;color:#7F5C05;background:#FFF7E0}
+.bd-hm b{font-size:23px}
+.bd-wm{border-color:#6A3D9A;color:#6A3D9A;background:#F5EEFB;border-radius:50%;width:132px;height:132px}
+.bd-wm b{font-size:17px}
+.bd .emo{font-size:36px}
+.trick{flex:none;margin-top:18px;background:#FFF1BF;border:2px dashed #D9A400;border-radius:18px;padding:14px 24px;font-size:25px;line-height:1.5;display:flex;gap:14px;align-items:center}
+.trick .emo{font-size:34px}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;flex:1;min-height:0;margin-top:24px}
+.tl-line{position:absolute;top:96px;height:8px;border-radius:6px;background:var(--line)}
+.tl-prog{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--acc);transition:width 1.1s cubic-bezier(.2,.8,.2,1),background-color 1s}
+.tl-evs{position:absolute;inset:0;display:grid;gap:20px}
+.tl-ev{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tl-y{font-size:46px;font-weight:700;color:var(--acc);height:72px;line-height:72px}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:#fff;border:7px solid var(--acc);margin:6px 0 22px;position:relative;z-index:2}
+.tl-card{padding:20px 18px;display:flex;flex-direction:column;gap:10px;width:100%}
+.tl-card{padding:24px 20px}
+.tl-card b{font-size:30px;line-height:1.3}
+.tl-card span{font-size:23px;color:var(--ink2);line-height:1.45}
+
+/* ---------- tiers ---------- */
+.tiers{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.tier{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:112px;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.tier b{font-size:32px}
+.tier span{font-size:24px;opacity:.95}
+.tier.tr0{width:52%;background:#123F5C}
+.tier.tr1{width:74%;background:#1F6E8C}
+.tier.tr2{width:96%;background:#3A9BB5}
+.tiers.dim .tier{filter:grayscale(1) opacity(.25)}
+.tiers.dim .tier.lit{filter:none}
+.tiers.mini .tier{height:72px}
+.tiers.mini .tier b{font-size:22px}
+.tiers.mini .tier span{font-size:17px}
+.tierwrap{flex:1;min-height:0;display:flex;align-items:center;gap:40px}
+.tierwrap .tiers{flex:1.25}
+.tierside{flex:1;display:flex;flex-direction:column;gap:14px}
+.tsi{display:flex;gap:14px;align-items:center;padding:16px 20px;font-size:25px;line-height:1.4}
+.tsi .emo{font-size:36px}
+
+/* ---------- MCQ ---------- */
+.qcard{flex:none;padding:24px 34px;border-left:10px solid var(--acc);display:flex;flex-direction:column;gap:10px}
+.qtext{font-size:40px;font-weight:700;line-height:1.38;max-height:118px}
+.opts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.opt{min-height:96px;padding:16px 84px 16px 26px;display:flex;align-items:center;gap:20px;font-size:31px;line-height:1.35;position:relative}
+.opt .onum{width:56px;height:56px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:700;font-size:27px;display:grid;place-items:center;flex:none;transition:all .4s}
+.opt .mark{position:absolute;right:20px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--ok);color:#fff;font-size:30px;display:grid;place-items:center;opacity:0;transform:scale(.3)}
+.c-rev .opt.on.right{background:var(--okSoft);border-color:var(--ok);box-shadow:0 0 0 5px rgba(33,148,90,.18),0 16px 30px rgba(30,41,68,.1);transform:scale(1.02)}
+.c-rev .opt.right .onum{background:var(--ok);color:#fff}
+.c-rev .opt.right .mark{animation:pop .55s cubic-bezier(.3,1.6,.5,1) forwards}
+.c-rev .opt.on:not(.right){opacity:.3}
+.c-think .opt.on .onum{animation:pulse 1s ease-in-out infinite}
+.c-rev .opt .onum{animation:none!important}
+.t-mcq .exbox,.t-fill .exbox,.t-ow .exbox,.t-tf .exbox{margin-top:30px}
+
+/* ---------- fill ---------- */
+.fillcard{flex:none;padding:40px 46px;margin-top:22px}
+.fs{font-size:43px;line-height:1.75;margin:0;font-weight:700;max-height:240px}
+.blank{display:inline-block;min-width:240px;text-align:center;border-bottom:5px dashed var(--acc);margin:0 10px;padding:0 16px;border-radius:8px 8px 0 0;transition:all .5s;line-height:1.35}
+.blank .qm{color:var(--acc);animation:pulse 1.2s ease-in-out infinite}
+.blank .ans{display:none;color:var(--acc)}
+.c-rev .blank{background:var(--soft);border-bottom-style:solid}
+.c-rev .blank .qm{display:none}
+.c-rev .blank .ans{display:inline-block;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+
+/* ---------- true / false ---------- */
+.tfcard{flex:none;padding:34px 44px 44px;margin-top:22px;position:relative;display:flex;flex-direction:column;gap:14px}
+.tfs{font-size:40px;font-weight:700;line-height:1.45;margin:0;max-height:180px}
+.stamp{position:absolute;right:40px;bottom:-34px;font-size:40px;font-weight:700;border:6px solid;border-radius:16px;padding:6px 28px;background:#fff;opacity:0;transform:rotate(-9deg) scale(2)}
+.stamp.t{color:var(--ok);border-color:var(--ok)}
+.stamp.f{color:var(--bad);border-color:var(--bad)}
+.c-rev .stamp{animation:stamp .5s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes stamp{to{opacity:1;transform:rotate(-9deg) scale(1)}}
+.tfopts{flex:none;display:flex;gap:30px;justify-content:center;margin-top:44px}
+.tfo{font-size:34px;font-weight:700;padding:16px 56px;border-radius:999px;border:3px solid var(--line);background:#fff;transition:all .45s}
+.c-think .tfo{border-color:var(--acc)}
+.c-rev .tfo.right.t{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.06)}
+.c-rev .tfo.right.f{background:var(--bad);border-color:var(--bad);color:#fff;transform:scale(1.06)}
+.c-rev .tfo:not(.right){opacity:.28}
+.fixbox{flex:none;margin-top:26px;background:var(--okSoft);border-left:9px solid var(--ok);border-radius:18px;padding:18px 28px;font-size:29px;line-height:1.5}
+.fixbox b{color:var(--ok)}
+
+/* ---------- match ---------- */
+.mhd{flex:none;display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.mhd .h3{font-size:36px;margin:0}
+.mwrap{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:40% 1fr 47%}
+.mcol{display:flex;flex-direction:column;gap:10px;z-index:2}
+.mcol.R{grid-column:3}
+.mh{font-size:24px;font-weight:700;color:var(--acc);text-align:center;height:34px}
+.mi{flex:1;min-height:0;display:flex;align-items:center;gap:14px;padding:6px 18px;font-size:25px;line-height:1.3;background:#fff;border:2px solid var(--line);border-radius:16px;transition:all .45s;position:relative}
+.mwrap.many .mi{font-size:21px;padding:4px 14px}
+.mi .mn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:700;display:grid;place-items:center;font-size:20px;transition:all .45s}
+.mi.m{border-color:var(--pc);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 18%,transparent)}
+.mi.m .mn{background:var(--pc);color:#fff}
+.mi .mb{position:absolute;left:-19px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;background:var(--pc);color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center;animation:pop .5s both}
+.mlines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.mlines path{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.mlines circle{transition:opacity .3s}
+.mans{flex:none;margin-top:14px;background:var(--ink);color:#fff;border-radius:18px;padding:14px 26px;font-size:27px;font-weight:700;text-align:center}
+
+/* ---------- one word ---------- */
+.owq{flex:none;padding:34px 44px;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.owq p{margin:0;font-size:42px;font-weight:700;line-height:1.4;max-height:180px}
+.owa{align-self:center;margin-top:40px;display:inline-flex;align-items:center;gap:20px;background:var(--acc);color:#fff;font-size:52px;font-weight:700;padding:18px 48px;border-radius:999px;box-shadow:0 18px 40px rgba(30,41,68,.18);transition:background-color 1s}
+.owa .emo{font-size:60px}
+.owa small{font-size:26px;opacity:.85;font-weight:700}
+
+/* ---------- answer key ---------- */
+.keygrid{flex:1;display:flex;flex-wrap:wrap;gap:20px;align-content:center;justify-content:center}
+.kchip{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 26px;font-size:30px;opacity:0}
+.kchip b{width:50px;height:50px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.keygrid.on .kchip{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.13s)}
+.keygrid[data-c]{transform:none}
+
+/* ---------- Q&A ---------- */
+.qahd{flex:none;padding:18px 30px;border-left:10px solid var(--acc);display:flex;flex-direction:column;gap:6px;transition:border-color 1s}
+.qatop{display:flex;align-items:center;gap:12px}
+.yr{background:#FFF0BA;color:#7A5600;font-size:19px;font-weight:700;padding:5px 14px;border-radius:999px}
+.qaq{font-size:33px;font-weight:700;line-height:1.38;max-height:94px}
+.qaalt{font-size:22px;color:var(--ink2);line-height:1.4}
+.qaalt i{font-style:normal;font-weight:700;color:var(--acc);margin-right:6px}
+.qabody{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);gap:22px;margin-top:18px}
+.qabody.list{grid-template-columns:35% 1fr}
+.qabody.text{grid-template-columns:57% 1fr}
+.qal{display:flex;flex-direction:column;gap:10px;min-height:0}
+.qalead{flex:none;font-size:22px;line-height:1.5;color:var(--ink2);max-height:100px;padding:2px 4px}
+.qalw{flex:1;min-height:0;overflow:hidden;padding:2px 12px 2px 0;margin-right:-12px}
+.qalist{position:relative;display:flex;flex-direction:column;gap:9px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.qli{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:15px;background:#fff;border:1.5px solid var(--line);font-size:24px;font-weight:700;line-height:1.3}
+.qalist.dense .qli{padding:6px 12px;font-size:21px;gap:10px}
+.qli .qn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:20px;transition:all .4s}
+.qalist.dense .qli .qn{width:32px;height:32px;font-size:17px}
+.qli .xt{margin-left:auto;flex:none;font-size:15px;background:#FFF0BA;color:#7A5600;padding:3px 10px;border-radius:999px}
+.qli.on.cur{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateX(8px);box-shadow:0 10px 24px rgba(30,41,68,.15)}
+.qli.cur .qn{background:#fff;color:var(--acc)}
+.qli.cur .xt{background:#fff}
+.qli.done .qn{background:var(--ok);color:#fff}
+.qad{position:relative;min-height:0}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:22px 28px;animation:dcIn .6s cubic-bezier(.2,.8,.2,1) both}
+.dc.out{animation:dcOut .4s ease both}
+@keyframes dcIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes dcOut{to{opacity:0;transform:translateX(-30px)}}
+.dch{flex:none;display:flex;align-items:center;gap:18px}
+.dce{flex:none;width:90px;height:90px;border-radius:24px;background:var(--soft);display:grid;place-items:center;font-size:56px;transition:background-color 1s}
+.dct{font-size:33px;font-weight:700;color:var(--acc);line-height:1.3}
+.dcb{flex:1;min-height:0;display:flex;gap:22px}
+.dcx{flex:1;font-size:29px;line-height:1.58;min-width:0}
+.dcx .lbl,.qatlbl{display:block;font-size:17px;font-weight:700;color:var(--ink3);letter-spacing:.5px;margin-bottom:4px}
+.dcf{flex:none;width:44%;display:flex;align-items:center;justify-content:center}
+.dcex,.vcex{flex:none;background:var(--soft);border-radius:16px;padding:12px 20px;font-size:23px;line-height:1.5;transition:opacity .5s,transform .6s,background-color 1s}
+.dcex b,.vcex b{color:var(--acc);margin-right:8px}
+.dcex.later,.vcex.later{opacity:0;transform:translateY(12px)}
+.dcex.later.show,.vcex.later.show{opacity:1;transform:none}
+.qat{position:relative;overflow:hidden;padding:20px 26px}
+.qatin{position:relative}
+.qat.scrolled .qatin{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--mt) - 50px),#000 var(--mt));mask-image:linear-gradient(to bottom,transparent calc(var(--mt) - 50px),#000 var(--mt))}
+.qatin{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.qp{font-size:26px;line-height:1.6;margin:0 0 10px;padding:8px 16px;border-radius:12px;border-left:6px solid transparent}
+.qp.on.cur{background:var(--soft);border-left-color:var(--acc)}
+.qav{position:relative;min-height:0}
+.vc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:var(--soft);border-radius:24px;animation:dcIn .6s cubic-bezier(.2,.8,.2,1) both;transition:background-color 1s}
+.vc.out{animation:dcOut .4s ease both}
+.vce{font-size:120px;animation:floaty 3.2s ease-in-out infinite;text-align:center;line-height:1.1}
+.vcap{font-size:29px;font-weight:700;text-align:center;line-height:1.35}
+.vcex{background:#fff;width:100%;text-align:center}
+.vfig{width:100%;display:flex;justify-content:center}
+.tip{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:#fff;border-radius:20px;padding:18px 28px;font-size:25px;line-height:1.5;display:flex;gap:16px;align-items:center;box-shadow:0 -10px 30px rgba(30,41,68,.25)}
+.tip .emo{font-size:36px;flex:none}
+.tip b{color:#FFC48C;margin-right:8px}
+
+/* mini visuals */
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.flw{width:88%;text-align:center;padding:12px 16px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:24px;font-weight:700;opacity:.35;transition:all .5s}
+.flw.lit{opacity:1;border-color:var(--acc);box-shadow:0 8px 20px rgba(30,41,68,.1)}
+.fla{font-size:24px;color:var(--ink3);line-height:1}
+.mrp{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mrp .tag{background:#fff;border:3px solid var(--ink);border-radius:14px 40px 40px 14px;padding:14px 34px;text-align:center;position:relative}
+.mrp .tag small{display:block;font-size:17px;color:var(--ink2)}
+.mrp .tag b{font-size:44px}
+.mrp .ask{background:var(--bad);color:#fff;font-size:30px;font-weight:700;padding:10px 26px;border-radius:22px 22px 22px 4px;animation:pop .6s .5s both}
+.mrp .x{font-size:24px;font-weight:700;color:var(--bad)}
+.stats{display:flex;gap:18px;width:100%}
+.stat{flex:1;background:#fff;border-radius:20px;padding:20px 14px;text-align:center;border:2px solid var(--line)}
+.stat b{display:block;font-size:48px;color:var(--acc);line-height:1.15;white-space:nowrap}
+.stat span{font-size:21px;color:var(--ink2);line-height:1.4}
+.dcf .stat{padding:16px 8px}
+.dcf .stat b{font-size:34px}
+.dcf .stat span{font-size:18px}
+.stat.hi{border-color:var(--acc)}
+.mtl{display:flex;flex-direction:column;gap:10px;width:100%}
+.mtl div{display:flex;gap:16px;align-items:center;background:#fff;border-radius:14px;padding:10px 16px;font-size:22px;border:2px solid var(--line);opacity:.4;transition:all .5s}
+.mtl div.lit{opacity:1;border-color:var(--acc)}
+.mtl b{font-size:28px;color:var(--acc);flex:none;width:76px}
+.mks{display:grid;grid-template-columns:1fr 1fr;gap:14px;justify-items:center}
+.mks .bd{transform:scale(.8)}
+
+/* ---------- photos ---------- */
+.ph{position:relative;overflow:hidden;border-radius:18px;background:#d9d2c5;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-out both}
+@keyframes kb{from{transform:scale(1.01)}to{transform:scale(1.13)}}
+.ph .cr{position:absolute;right:0;bottom:0;left:0;padding:16px 10px 4px;font:12px/1.2 system-ui,sans-serif;color:rgba(255,255,255,.93);text-align:right;background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .phb{position:absolute;left:12px;bottom:22px;transform:scale(.62);transform-origin:left bottom;box-shadow:0 8px 22px rgba(0,0,0,.25);border-radius:18px}
+.ttl-ph{display:flex;gap:26px;margin-top:6px}
+.ttl-ph .tp{transform:rotate(var(--r))}
+.ttl-ph .ph{width:262px;height:172px;border:7px solid #fff;border-radius:14px;box-shadow:0 16px 34px rgba(30,41,68,.2);opacity:0}
+.ttl-ph.on .ph{animation:pop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.18s)}
+.kcard.hasph{justify-content:flex-start;padding:0 16px 18px;gap:10px}
+.kcard.hasph .ph{flex:none;width:calc(100% + 32px);height:56%;border-radius:22px 22px 0 0;margin:0 -16px 4px}
+.mk.hasph{justify-content:flex-start;padding-top:0;overflow:hidden;gap:8px}
+.mk.hasph .ph{flex:none;width:calc(100% + 36px);height:168px;margin:0 -18px;border-radius:0}
+.mk.hasph .bd{margin-top:-62px;position:relative;z-index:2;transform:scale(.82);box-shadow:0 10px 24px rgba(30,41,68,.2)}
+.mk.hasph .mkn{margin-top:-10px}
+.owrow{display:flex;align-items:center;justify-content:center;gap:44px;margin-top:30px}
+.owrow .owa{margin-top:0;align-self:auto}
+.owph{width:380px;height:240px;box-shadow:0 16px 34px rgba(30,41,68,.18);border:6px solid #fff}
+.vc.hasph{justify-content:flex-start;padding:16px 16px 20px;gap:14px}
+.vph{flex:none;width:100%;height:60%}
+.dph{width:100%;aspect-ratio:4/3;max-height:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.pair .ph{aspect-ratio:1}
+.pair b{display:block;text-align:center;font-size:21px;margin-top:6px}
+.pair b.no{color:var(--bad)}
+.vsel{display:flex;align-items:center;gap:12px;margin-top:4px;font-size:24px;font-weight:700;color:var(--ink2)}
+.vb{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);transition:all .25s}
+.vb small{font-size:17px;color:var(--ink3);font-weight:700}
+.vb.sel{border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:0 10px 22px rgba(30,41,68,.2)}
+.vb.sel small{color:#C9D2EA}
+.vb .emo{font-size:28px}
+.crbtn{align-self:flex-start;border:0;background:transparent;color:var(--ink2);font-size:19px;font-weight:700;padding:4px 0;text-decoration:underline}
+#credits{background:rgba(14,19,32,.5);justify-content:center;align-items:center;z-index:45}
+#credits .cp{width:1240px;max-height:800px;background:var(--paper);border-radius:26px;padding:30px 34px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+#credits .cpt{display:flex;justify-content:space-between;align-items:center}
+#credits .cpt h3{margin:0;font-size:32px}
+#credits .cpt button{font-size:26px;width:52px;height:52px;border-radius:50%;border:0;background:var(--line)}
+#credits .cps{font-size:19px;color:var(--ink2);margin:0}
+#crList{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;overflow:auto;padding-right:6px}
+.cri{display:flex;gap:12px;align-items:center;font:15px/1.35 system-ui,sans-serif;color:var(--ink)}
+.cri .ph{width:76px;height:52px;flex:none;border-radius:8px}
+.cri .ph img{animation:none}
+.cri b{display:block;font-size:15px}
+.cri span{color:var(--ink2);word-break:break-all}
+
+/* ---------- captions / countdown ---------- */
+#cap{position:absolute;left:72px;right:72px;bottom:28px;height:86px;display:flex;align-items:center;gap:20px;background:rgba(22,30,52,.93);color:#fff;border-radius:22px;padding:0 28px;transition:opacity .4s,transform .4s;z-index:20}
+#stage.nocap #cap{opacity:0}
+#stage.nocap.thinking #cap{opacity:1}
+#stage.showctl #cap{transform:translateY(-78px)}
+#cap .who{display:flex;align-items:center;gap:12px;flex:none;font-size:19px;color:#FFD3AE;font-weight:700}
+#cap .bars{display:flex;gap:4px;align-items:center;height:30px}
+#cap .bars i{width:5px;height:8px;border-radius:3px;background:#FFB27A}
+#stage.speaking #cap .bars i{animation:eq .8s ease-in-out infinite}
+#cap .bars i:nth-child(2){animation-delay:.15s}#cap .bars i:nth-child(3){animation-delay:.3s}#cap .bars i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:6px}50%{height:28px}}
+#cap .txt{flex:1;font-size:29px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cap .think{display:none;flex:1;align-items:center;gap:22px}
+#stage.thinking #cap .txt,#stage.thinking #cap .who{display:none}
+#stage.thinking #cap .think{display:flex}
+#stage.thinking #cap{background:var(--acc)}
+.ring{position:relative;width:62px;height:62px;flex:none}
+.ring svg{width:62px;height:62px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .rbg{stroke:rgba(255,255,255,.3)}
+.ring .rfg{stroke:#fff;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:0}
+@keyframes ring{to{stroke-dashoffset:170}}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:700}
+.think .tt{font-size:31px;font-weight:700}
+.think .ts{font-size:22px;opacity:.9;margin-left:auto}
+
+/* ---------- progress & controls ---------- */
+#prog{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(30,41,68,.1);z-index:30;cursor:pointer;transition:height .25s}
+#stage.showctl #prog{height:14px}
+#prog .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:background-color 1s}
+#prog .seg{position:absolute;top:0;bottom:0;border-right:3px solid var(--paper)}
+#ctrl{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;gap:12px;padding:0 30px 14px;background:linear-gradient(rgba(14,19,32,0),rgba(14,19,32,.82));opacity:0;pointer-events:none;transition:opacity .35s;z-index:25}
+#stage.showctl #ctrl{opacity:1;pointer-events:auto}
+#ctrl button{width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;transition:background .2s}
+#ctrl button:hover{background:rgba(255,255,255,.3)}
+#ctrl button svg{width:30px;height:30px;fill:#fff}
+#ctrl button.wide{width:auto;padding:0 22px;border-radius:30px;font-size:22px;font-weight:700}
+#ctrl .time{color:#fff;font-size:22px;font-weight:700;margin-left:8px;font-variant-numeric:tabular-nums}
+#ctrl .chn{color:#FFD3AE;font-size:22px;font-weight:700;margin-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
+#ctrl .sp{flex:1}
+#ctrl button.off{opacity:.45}
+
+/* ---------- overlays ---------- */
+.ov{position:absolute;inset:0;z-index:40;display:none}
+.ov.show{display:flex}
+#start{background:var(--paper);align-items:center;justify-content:center;gap:70px;padding:60px 90px}
+#start .stl{flex:1.1;display:flex;flex-direction:column;gap:20px}
+#start .stk{align-self:flex-start;background:var(--acc);color:#fff;font-size:26px;font-weight:700;padding:8px 24px;border-radius:999px}
+#start h1{font-size:92px;margin:0;line-height:1.15}
+#start .sts{font-size:28px;color:var(--ink2);line-height:1.5;margin:0}
+#start .btns{display:flex;flex-direction:column;gap:16px;margin-top:14px;align-items:flex-start}
+#start .go{font-size:40px;font-weight:700;padding:22px 52px;border-radius:999px;border:0;background:var(--ink);color:#fff;display:flex;gap:18px;align-items:center;box-shadow:0 20px 40px rgba(30,41,68,.25);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#start .go svg{width:40px;height:40px;fill:#fff}
+#start .res{font-size:25px;font-weight:700;padding:14px 30px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+#start .hint{font-size:20px;color:var(--ink3);line-height:1.6;margin:8px 0 0}
+#start .rot{display:none;font-size:22px;font-weight:700;color:var(--bad)}
+#start.portrait .rot{display:block}
+#start .str{flex:.9;display:flex;flex-direction:column;gap:9px;padding:24px 26px}
+#start .str h3{margin:0 0 6px;font-size:24px;color:var(--ink2)}
+.chbtn{display:flex;align-items:center;gap:14px;width:100%;border:0;background:transparent;padding:7px 10px;border-radius:14px;font-size:23px;font-weight:700;color:var(--ink);text-align:left;transition:background .2s}
+.chbtn:hover{background:var(--soft)}
+.chbtn .cn{flex:none;width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:18px}
+.chbtn .cd{margin-left:auto;font-size:19px;color:var(--ink3);font-weight:700;font-variant-numeric:tabular-nums}
+.chbtn.cur{background:var(--soft)}
+#menu{background:rgba(14,19,32,.45);justify-content:flex-end}
+#menu .mp{width:600px;height:100%;background:var(--paper);padding:34px 30px;display:flex;flex-direction:column;gap:8px;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+#menu .mpt{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#menu .mpt h3{margin:0;font-size:32px}
+#menu .mpt button{font-size:26px;width:52px;height:52px;border-radius:50%;border:0;background:var(--line)}
+#pausev{position:absolute;inset:0;z-index:22;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:rgba(255,248,238,.55);backdrop-filter:blur(2px)}
+#stage.paused #pausev{display:flex}
+#stage.paused.menuopen #pausev{display:none}
+#pausev .pb{width:150px;height:150px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 20px 50px rgba(30,41,68,.3)}
+#pausev .pb svg{width:64px;height:64px;fill:#fff;margin-left:8px}
+#pausev .pt{font-size:28px;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage" class="nohdr">
+  <div id="bg"><div class="dots"></div><div class="b1"></div><div class="b2"></div></div>
+  <div id="hdr">
+    <div id="chpill"><span class="n">1</span><span class="t"></span></div>
+    <div id="lesson"><span class="emo">📘</span><span>पाठ 23 · उपभोक्ता का अधिकार</span></div>
+  </div>
+  <div id="view"></div>
+  <div id="pausev"><div class="pb"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></div><div class="pt">रुका हुआ — जारी रखने के लिए क्लिक करें या Space दबाएँ</div></div>
+  <div id="cap">
+    <div class="who"><div class="bars"><i></i><i></i><i></i><i></i></div><span class="wn">गुरुजी</span></div>
+    <div class="txt"></div>
+    <div class="think">
+      <div class="ring"><svg viewBox="0 0 62 62"><circle class="rbg" cx="31" cy="31" r="27"/><circle class="rfg" cx="31" cy="31" r="27"/></svg><span class="tn">5</span></div>
+      <div class="tt">सोचिए…</div><div class="ts">✍️ अपनी कॉपी में उत्तर लिखिए</div>
+    </div>
+  </div>
+  <div id="ctrl">
+    <button id="bPrev" title="पिछला दृश्य (←)"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM9.5 12 19 5v14z"/></svg></button>
+    <button id="bPlay" title="रोकें / चलाएँ (Space)"><svg viewBox="0 0 24 24"><path id="pIcon" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <button id="bNext" title="अगला दृश्य (→)"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l9.5 7L5 19z"/></svg></button>
+    <span class="time" id="tTime">0:00 / 0:00</span>
+    <span class="chn" id="tCh"></span>
+    <span class="sp"></span>
+    <button class="wide" id="bVoice" title="आवाज़ बदलें (V)">गुरुजी</button>
+    <button class="wide" id="bCap" title="उपशीर्षक (C)">CC</button>
+    <button class="wide" id="bSpd" title="आवाज़ की गति">1×</button>
+    <button class="wide" id="bMenu" title="खण्ड चुनें (M)">☰ खण्ड</button>
+    <button id="bFs" title="पूर्ण स्क्रीन (F)"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+  </div>
+  <div id="prog"><div class="fill"></div></div>
+  <div id="credits" class="ov"><div class="cp"><div class="cpt"><h3>📷 चित्र साभार</h3><button id="crClose">✕</button></div>
+    <p class="cps">सभी चित्र Wikimedia Commons से हैं और मुक्त लाइसेंस (CC0, Public domain, CC BY, CC BY-SA, FAL, GODL-India) के अंतर्गत उपयोग किए गए हैं। चित्रों को आकार में छोटा किया गया है।</p>
+    <div id="crList"></div></div></div>
+  <div id="menu" class="ov"><div class="mp"><div class="mpt"><h3>खण्ड चुनें</h3><button id="mClose">✕</button></div><div id="mList"></div></div></div>
+  <div id="start" class="ov show">
+    <div class="stl">
+      <div class="stk">पाठ 23 · वीडियो कक्षा</div>
+      <h1>उपभोक्ता का अधिकार</h1>
+      <p class="sts">सम्पूर्ण प्रश्न-उत्तर, उदाहरणों के साथ · हिन्दी आवाज़ में<br>कुल अवधि लगभग <b id="stDur"></b> मिनट</p>
+      <div class="vsel"><span>आवाज़ चुनें:</span>
+        <button class="vb" data-v="m"><span class="emo">👨‍🏫</span>गुरुजी <small>पुरुष</small></button>
+        <button class="vb" data-v="f"><span class="emo">👩‍🏫</span>दीदी <small>महिला</small></button>
+      </div>
+      <div class="btns">
+        <button class="go" id="bGo"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>पाठ शुरू करें</button>
+        <button class="res" id="bRes" hidden></button>
+      </div>
+      <p class="rot">📱 बेहतर देखने के लिए फ़ोन को आड़ा (Landscape) करें</p>
+      <p class="hint">एक बार शुरू करने के बाद पाठ अपने-आप चलता रहेगा।<br>Space — रोकें / चलाएँ &nbsp;·&nbsp; ← → — पिछला / अगला दृश्य &nbsp;·&nbsp; V — आवाज़ बदलें &nbsp;·&nbsp; F — पूर्ण स्क्रीन</p>
+      <button class="crbtn" data-act="credits">📷 चित्र साभार (Photo credits)</button>
+    </div>
+    <div class="str card"><h3>या कोई खण्ड चुनें</h3><div id="sList"></div></div>
+  </div>
+</div>
+</div>
+
+<script>
+const L = {"title":"पाठ 23 · उपभोक्ता का अधिकार","chapters":[{"n":0,"title":"शुरुआत","acc":"#E8772E","soft":"#FDEBDC","icon":"🎬"},{"n":1,"title":"पाठ की मूल बातें","acc":"#1A8F84","soft":"#DDF3F0","icon":"💡"},{"n":2,"title":"बहुविकल्पीय प्रश्न","acc":"#4C56C9","soft":"#E6E8FA","icon":"🔘"},{"n":3,"title":"रिक्त स्थान पूर्ति","acc":"#C2417A","soft":"#F9E2EC","icon":"✏️"},{"n":4,"title":"सत्य / असत्य","acc":"#0E7C9B","soft":"#DDF0F6","icon":"✅"},{"n":5,"title":"सही जोड़ी मिलाइए","acc":"#8A52C2","soft":"#F0E6F9","icon":"🔗"},{"n":6,"title":"एक शब्द / वाक्य में उत्तर","acc":"#D0661C","soft":"#FCE8D9","icon":"🎯"},{"n":7,"title":"अति लघु उत्तरीय प्रश्न","acc":"#2475B8","soft":"#DFECF8","icon":"📝"},{"n":8,"title":"लघु उत्तरीय प्रश्न","acc":"#A2611A","soft":"#F6EADB","icon":"📗"},{"n":9,"title":"दीर्घ उत्तरीय प्रश्न","acc":"#B23A48","soft":"#F8E1E4","icon":"📚"},{"n":10,"title":"पाठ्य पुस्तक अभ्यास","acc":"#1F7A6B","soft":"#DCEFEB","icon":"📖"},{"n":11,"title":"पुनरावृत्ति","acc":"#E8772E","soft":"#FDEBDC","icon":"🔁"}],"scenes":[{"type":"title","kicker":"पाठ 23","title":"उपभोक्ता का अधिकार","sub":"प्रश्न-उत्तर के साथ सम्पूर्ण पाठ","icons":["🛒","🧾","⚖️","🛡️","📢"],"photos":["kirana","scale","spices","gold"],"chip":"अपनी कॉपी और पेन तैयार रखिए","steps":[{"say":"नमस्ते बच्चों! आज की कक्षा में आपका स्वागत है। आज हम पढ़ेंगे — पाठ 23, उपभोक्ता का अधिकार।","c":"t1","fx":"chime","a":"f1e424711b5c","af":"c21b4eba925e","d":11.16,"df":11.208},{"say":"इस पाठ में हम जानेंगे कि उपभोक्ता कौन होता है, बाज़ार में उसका शोषण कैसे होता है, और कानून उसे कौन-कौन से अधिकार देता है।","c":"t2","a":"dfcb5159e45d","af":"5b649d206b41","d":11.664,"df":11.088},{"say":"फिर हम परीक्षा में आने वाले सभी प्रश्नों को, एक-एक करके, उदाहरणों के साथ हल करेंगे।","c":"t3","a":"0b9c2529f14a","af":"6bb6d54af011","d":7.704,"df":7.8},{"say":"तो अपनी कॉपी और पेन तैयार रखिए, और ध्यान से सुनिए। चलिए, शुरू करते हैं!","c":"t4","h":1,"a":"392864836622","af":"6aca0f597fb5","d":8.544,"df":8.616}],"ch":0},{"type":"agenda","title":"आज की कक्षा में","groups":[[1],[2,3,4,5,6],[7,8,9],[10],[11]],"steps":[{"say":"सबसे पहले हम पाठ की मूल बातें समझेंगे।","c":"g0","a":"958388af3eee","af":"71ddff3d5447","d":4.488,"df":4.56},{"say":"फिर वस्तुनिष्ठ प्रश्न — यानी बहुविकल्पीय, रिक्त स्थान, सत्य-असत्य, जोड़ी मिलाइए, और एक शब्द वाले प्रश्न।","c":"g1","a":"d6e1f01ac148","af":"553bfc271aac","d":8.952,"df":10.536},{"say":"उसके बाद अति लघु, लघु और दीर्घ उत्तरीय प्रश्न।","c":"g2","a":"d4c19eb749c0","af":"75b9aaaf0de8","d":5.04,"df":5.256},{"say":"फिर पाठ्य पुस्तक के अभ्यास प्रश्न,","c":"g3","a":"98905cb6dc11","af":"b2b9ac5392a0","d":3.648,"df":3.672},{"say":"और अंत में पूरे पाठ की पुनरावृत्ति, यानी दोहराना।","c":"g4","h":1.5,"a":"65b4e14405fd","af":"f0742523703a","d":5.04,"df":5.448}],"ch":0},{"type":"chapter","n":1,"title":"पाठ की मूल बातें","sub":"उपभोक्ता, शोषण, अधिकार, मानक चिह्न और कानून","icon":"💡","steps":[{"say":"चलिए, सबसे पहले पाठ की मूल बातें समझते हैं। ये बातें समझ में आ गईं, तो आगे के सारे प्रश्न अपने-आप आसान लगेंगे।","c":"a","fx":"ch","h":0.8,"a":"45b5ef415b64","af":"791db7dc13d2","d":11.64,"df":12.144}],"ch":1},{"type":"cards","title":"उपभोक्ता कौन है?","sub":null,"cards":[{"e":"🖊️","img":"stationery","t":"पेन, कॉपी खरीदना","d":"वस्तु का उपभोक्ता"},{"e":"🚌","img":"bus","t":"बस का टिकट लेना","d":"सेवा का उपभोक्ता"},{"e":"🔥","img":"lpg","t":"रसोई गैस, बिजली","d":"ये भी सेवाएँ हैं"},{"e":"🩺","img":"ot","t":"अस्पताल में इलाज","d":"मरीज़ भी उपभोक्ता है"}],"defn":"जो व्यक्ति अपने उपयोग के लिए कोई वस्तु या सेवा खरीदता है, वह उपभोक्ता कहलाता है।","note":"समाज में प्रत्येक व्यक्ति उपभोक्ता होता है — बच्चा हो या बड़ा, अमीर हो या गरीब।","noteE":"👨‍👩‍👧‍👦","cols":null,"big":false,"row":false,"steps":[{"say":"पहला प्रश्न — उपभोक्ता कौन है? जो व्यक्ति अपने उपयोग के लिए कोई वस्तु या सेवा खरीदता है, उसे उपभोक्ता कहते हैं।","c":"def","a":"cfb99db1957c","af":"50aaa65b2abb","d":11.784,"df":11.64},{"say":"जब आप दुकान से पेन या कॉपी खरीदते हैं, तब आप एक वस्तु के उपभोक्ता होते हैं।","c":"k0","a":"968941dd72c8","af":"33c31ade13a8","d":7.872,"df":7.44},{"say":"जब आप टिकट लेकर बस में यात्रा करते हैं, तब आप एक सेवा के उपभोक्ता होते हैं।","c":"k1","a":"95ba3850bf53","af":"41d1b20a2725","d":7.8,"df":6.984},{"say":"रसोई गैस का कनेक्शन लेना, बिजली का बिल भरना — ये भी सेवाएँ हैं।","c":"k2","a":"a192029d2827","af":"0a6cb176d0c9","d":6.816,"df":6.672},{"say":"डॉक्टर या अस्पताल से इलाज कराना भी एक सेवा है। इसलिए मरीज़ भी उपभोक्ता होता है।","c":"k3","a":"0151a182378a","af":"cf635f73a74c","d":9.576,"df":8.52},{"say":"यानी समाज में हर व्यक्ति — बच्चा हो या बड़ा, अमीर हो या गरीब — कुछ न कुछ खरीदता ही है। इसलिए प्रत्येक व्यक्ति उपभोक्ता होता है। यह बात सत्य-असत्य वाले प्रश्न में भी आएगी, याद रखिए!","c":"note","h":1.5,"a":"ccfc2fed2d9d","af":"10d774327543","d":17.904,"df":17.712}],"def":"जो व्यक्ति अपने उपयोग के लिए कोई वस्तु या सेवा खरीदता है, वह उपभोक्ता कहलाता है।","ch":1},{"type":"story","title":"एक छोटी-सी कहानी — रामू ठगा गया","panels":[{"e":"🧑🛒","cap":"रामू किराने की दुकान पर 1 किलो चीनी लेने गया।"},{"e":"⚖️😏","cap":"दुकानदार ने तराज़ू में गड़बड़ी करके केवल 900 ग्राम चीनी दी।"},{"e":"🏷️💸","cap":"छपे हुए दाम (MRP) से ज़्यादा पैसे लिए, और रसीद भी नहीं दी।"},{"e":"😟","cap":"रामू ठगा गया। इसे ही कहते हैं — उपभोक्ता शोषण।"}],"moral":"उपभोक्ता शोषण = उपभोक्ता को किसी भी तरह से ठगना या नुकसान पहुँचाना","steps":[{"say":"अब एक छोटी-सी कहानी सुनिए। रामू किराने की दुकान पर एक किलो चीनी खरीदने गया।","c":"p0","a":"2c01d509ca62","af":"c889703b60cd","d":8.184,"df":7.992},{"say":"दुकानदार ने तराज़ू में गड़बड़ी की, और उसे केवल नौ सौ ग्राम चीनी ही दी।","c":"p1","a":"1026d32a1e81","af":"bc7a15dae865","d":6.84,"df":7.104},{"say":"ऊपर से, उसने पैकेट पर छपी कीमत से ज़्यादा पैसे लिए, और रसीद भी नहीं दी।","c":"p2","a":"df9f7163d747","af":"096e7b87e8a6","d":6.984,"df":7.224},{"say":"बेचारा रामू ठगा गया। बच्चों, इसी को कहते हैं — उपभोक्ता का शोषण।","c":"p3","a":"fb22eb3a4eef","af":"32e4c8091c7c","d":7.392,"df":8.016},{"say":"यानी उपभोक्ता को किसी भी तरह से ठगना, या नुकसान पहुँचाना, उपभोक्ता शोषण है।","c":"moral","h":1.5,"a":"a4914cf90790","af":"32e759471afc","d":7.968,"df":7.896}],"ch":1},{"type":"cards","title":"शोषण के मुख्य तरीके","sub":null,"cards":[{"e":"⚖️","img":"scale","t":"कम तौलना","d":"1 किलो के पैसे, 900 ग्राम सामान"},{"e":"💰","img":"rice","t":"अधिक कीमत","d":"MRP से ज़्यादा पैसे लेना"},{"e":"🧪","img":"lacto","t":"मिलावट","d":"चावल में कंकड़, दूध में पानी"},{"e":"📺","img":"sale","t":"भ्रामक विज्ञापन","d":"झूठे, बढ़ा-चढ़ाकर किए गए दावे"},{"e":"📦","img":"ration","t":"कृत्रिम अभाव","d":"माल छिपाकर कमी बताना, फिर कालाबाज़ारी"}],"defn":null,"note":null,"noteE":null,"cols":5,"big":false,"row":false,"steps":[{"say":"बाज़ार में उपभोक्ता का शोषण कई तरीकों से होता है। आइए इन्हें एक-एक करके देखें।","a":"ef1334587ca2","af":"0f962a90ff47","d":8.856,"df":8.328},{"say":"पहला — कम तौलना, या कम मात्रा देना।","c":"k0","a":"8eb1a0bd3f57","af":"be88742fe044","d":4.104,"df":4.512},{"say":"दूसरा — अधिक कीमत लेना। यानी पैकेट पर छपे अधिकतम खुदरा मूल्य, एम आर पी, से ज़्यादा पैसे वसूलना।","c":"k1","a":"ba4246facc89","af":"e8103571cd9d","d":10.176,"df":11.112},{"say":"तीसरा — मिलावट। सामान में कोई सस्ती या हानिकारक चीज़ मिला देना, जैसे चावल में कंकड़, या दूध में पानी।","c":"k2","a":"d078326b643c","af":"70f2484153f8","d":10.104,"df":10.968},{"say":"चौथा — भ्रामक विज्ञापन। झूठे और बढ़ा-चढ़ाकर बनाए गए विज्ञापन दिखाकर लोगों को गुमराह करना।","c":"k3","a":"155596c97872","af":"bdd77cedee79","d":9.36,"df":9.528},{"say":"और पाँचवाँ — कृत्रिम अभाव और कालाबाज़ारी। माल छिपाकर उसकी कमी बताना, और फिर ऊँचे दाम पर बेचना।","c":"k4","h":1.5,"a":"ba3e121656aa","af":"38ee20671db2","d":9.936,"df":10.632}],"ch":1},{"type":"cards","title":"उपभोक्ता के अधिकार","sub":null,"cards":[{"e":"🛡️","t":"सुरक्षा का अधिकार","d":"खतरनाक वस्तुओं व सेवाओं से सुरक्षा"},{"e":"ℹ️","t":"जानकारी का अधिकार","d":"कीमत, गुणवत्ता, तिथि की जानकारी"},{"e":"🛍️","t":"चयन का अधिकार","d":"अपनी पसंद की वस्तु चुनना"},{"e":"📢","t":"सुनवाई का अधिकार","d":"शिकायत की सुनवाई कराना"},{"e":"⚖️","t":"क्षतिपूर्ति निवारण का अधिकार","d":"नुकसान का मुआवज़ा पाना"},{"e":"🎓","t":"उपभोक्ता शिक्षा का अधिकार","d":"अधिकारों का ज्ञान पाना"}],"defn":null,"note":"याद रखें: अधिकारों के साथ उपभोक्ता के कर्तव्य भी हैं — जैसे बिल लेना और उसे सँभालकर रखना।","noteE":"🤝","cols":3,"big":false,"row":true,"steps":[{"say":"उपभोक्ता को इस शोषण से बचाने के लिए कानून ने उसे कुछ अधिकार दिए हैं। ये छह मुख्य अधिकार हैं।","a":"7afb933d548f","af":"1dba7a5cace6","d":10.488,"df":9.264},{"say":"पहला — सुरक्षा का अधिकार। ऐसी वस्तुओं और सेवाओं से सुरक्षा, जो जीवन या स्वास्थ्य के लिए खतरनाक हों। जैसे खराब इंजन वाला स्कूटर, या नकली दवा।","c":"k0","a":"0b7683658636","af":"fe064e8f2fef","d":14.256,"df":15.48},{"say":"दूसरा — जानकारी का अधिकार। वस्तु की कीमत, गुणवत्ता, बनाने की तारीख और अंतिम तिथि जानने का अधिकार।","c":"k1","a":"4830b38de9df","af":"9f51d7259dc7","d":10.008,"df":11.064},{"say":"तीसरा — चयन का अधिकार। कई विकल्पों में से अपनी पसंद की वस्तु चुनने का अधिकार। कोई दुकानदार ज़बरदस्ती कोई चीज़ हम पर थोप नहीं सकता।","c":"k2","a":"0b9b84e5dde9","af":"55117a371ff4","d":13.08,"df":13.824},{"say":"चौथा — सुनवाई का अधिकार। अपनी शिकायत सही मंच पर रखने, और उसकी सुनवाई कराने का अधिकार।","c":"k3","a":"bd47566d3027","af":"7747d288b520","d":9.312,"df":9.72},{"say":"पाँचवाँ — क्षतिपूर्ति निवारण का अधिकार। अगर धोखे से नुकसान हुआ है, तो उसका मुआवज़ा पाने का अधिकार।","c":"k4","a":"5f73dda37308","af":"0d42f0d8f68a","d":9.72,"df":10.584},{"say":"और छठा — उपभोक्ता शिक्षा का अधिकार। अपने अधिकारों और सही खरीदारी के बारे में ज्ञान पाने का अधिकार।","c":"k5","a":"d4deadaa0102","af":"c85d6405845a","d":9.672,"df":10.08},{"say":"और याद रखिए — अधिकारों के साथ उपभोक्ता के कुछ कर्तव्य भी होते हैं। जैसे बिल लेना, और उसे सँभालकर रखना।","c":"note","h":1.5,"a":"f2a262a3ba5d","af":"1f12669d1644","d":10.992,"df":10.872}],"ch":1},{"type":"marks","title":"मानक चिह्न — गुणवत्ता की पहचान","sub":"परीक्षा में सबसे ज़्यादा पूछे जाते हैं","marks":[{"m":"ISI","img":"cooker","name":"आई. एस. आई.","for":"औद्योगिक एवं उपभोक्ता वस्तुएँ","ex":"बिजली के उपकरण, प्रेशर कुकर, हेलमेट"},{"m":"AG","img":"spices","name":"एगमार्क","for":"कृषि उत्पाद","ex":"दालें, शहद, मसाले, घी, खाद्य तेल"},{"m":"HM","img":"gold","name":"हॉलमार्क","for":"स्वर्ण आभूषण","ex":"सोने के गहनों की शुद्धता"},{"m":"WM","img":"shawl","name":"वूलमार्क","for":"ऊन एवं ऊनी वस्त्र","ex":"स्वेटर, शॉल, कंबल"}],"trick":"ट्रिक: ISI → इंडस्ट्री (उद्योग) · AGMARK → एग्रीकल्चर (कृषि) · HALLMARK → सोना · WOOLMARK → वूल (ऊन)","note":"ISI चिह्न और हॉलमार्क — दोनों भारतीय मानक ब्यूरो (BIS) जारी करता है।","steps":[{"say":"अब बात करते हैं मानक चिह्नों की। ये चिह्न बताते हैं कि वस्तु की गुणवत्ता जाँची-परखी है। परीक्षा में इनसे बहुत प्रश्न आते हैं।","a":"f76eada54920","af":"7e2c3c9f1901","d":13.392,"df":12.744},{"say":"आई एस आई चिह्न औद्योगिक और उपभोक्ता वस्तुओं पर लगता है — जैसे बिजली के उपकरण, प्रेशर कुकर, और हेलमेट।","c":"m0","fx":"pop","a":"91a97ec31f38","af":"6b29d8546a77","d":9.552,"df":9.984},{"say":"एगमार्क कृषि उत्पादों पर लगता है — जैसे दालें, शहद, मसाले, घी और खाद्य तेल।","c":"m1","fx":"pop","a":"cdd716705223","af":"356c1f97a1e2","d":7.728,"df":8.808},{"say":"हॉलमार्क सोने के आभूषणों की शुद्धता बताता है।","c":"m2","fx":"pop","a":"567bcfcecfc0","af":"c241610f7484","d":5.064,"df":4.632},{"say":"और वूलमार्क, ऊन तथा ऊनी कपड़ों की गुणवत्ता प्रमाणित करता है।","c":"m3","fx":"pop","a":"b00ffb5e4440","af":"3eae0fbdcd76","d":6.192,"df":6.024},{"say":"इसे याद रखने की आसान ट्रिक सुनिए। आई एस आई — इंडस्ट्री, यानी उद्योग। एगमार्क — एग्रीकल्चर, यानी खेती। हॉलमार्क — सोना। और वूलमार्क — वूल, यानी ऊन।","c":"trick","a":"1117c8f01deb","af":"1a9cb44991b8","d":17.04,"df":19.344},{"say":"एक अतिरिक्त जानकारी — आई एस आई चिह्न और हॉलमार्क, दोनों भारतीय मानक ब्यूरो, यानी बी आई एस, जारी करता है।","c":"note","h":1.5,"a":"89c9868a2459","af":"143be298a6d9","d":10.32,"df":10.464}],"ch":1},{"type":"timeline","title":"उपभोक्ता की रक्षा के कानून","ev":[{"y":"1955","t":"आवश्यक वस्तु अधिनियम","d":"ज़रूरी वस्तुओं के उत्पादन, वितरण, मूल्य व आपूर्ति पर नियंत्रण"},{"y":"1976","t":"बाँट एवं माप मानक अधिनियम","d":"नाप-तौल को व्यवस्थित करना"},{"y":"1986","t":"उपभोक्ता संरक्षण अधिनियम (COPRA)","d":"24 दिसम्बर को पारित · त्रिस्तरीय न्यायिक तंत्र"},{"y":"2005","t":"सूचना का अधिकार (RTI)","d":"सरकारी विभागों के कामकाज की सूचना पाने का अधिकार"}],"note":"अतिरिक्त जानकारी: 2019 में नया उपभोक्ता संरक्षण अधिनियम भी बना, और 15 मार्च को विश्व उपभोक्ता अधिकार दिवस मनाया जाता है। परीक्षा में पाठ के अनुसार 1986 ही लिखें।","steps":[{"say":"अब देखते हैं कि सरकार ने उपभोक्ताओं की रक्षा के लिए कौन-कौन से कानून बनाए। इन वर्षों को ध्यान से याद रखिए।","a":"0f9761f1854c","af":"1ecbcd77c7f9","d":10.32,"df":10.464},{"say":"सबसे पहले, 1955 में आवश्यक वस्तु अधिनियम बना। इससे ज़रूरी चीज़ों के उत्पादन, वितरण, मूल्य और आपूर्ति पर नियंत्रण रखा गया।","c":"y0","a":"3b6e6031ec74","af":"5efe9f768400","d":12.6,"df":13.776},{"say":"फिर 1976 में बाँट एवं माप मानक अधिनियम आया, ताकि नाप-तौल में कोई धोखा न हो।","c":"y1","a":"80b0625713c1","af":"75a0e5493d72","d":8.28,"df":8.664},{"say":"सबसे महत्वपूर्ण — 1986 में उपभोक्ता संरक्षण अधिनियम, जिसे कोपरा कहते हैं। यह 24 दिसम्बर को पारित हुआ था, इसीलिए हर साल 24 दिसम्बर को राष्ट्रीय उपभोक्ता दिवस मनाया जाता है।","c":"y2","a":"484919720de2","af":"592e90356d88","d":18.12,"df":18.0},{"say":"और 2005 में सूचना का अधिकार कानून बना, जिससे हम सरकारी विभागों के कामकाज की जानकारी माँग सकते हैं।","c":"y3","a":"58e3b01f6621","af":"f3107ab3988f","d":10.344,"df":10.008},{"say":"एक अतिरिक्त जानकारी: 2019 में एक नया उपभोक्ता संरक्षण अधिनियम भी बनाया गया है, और 15 मार्च को विश्व उपभोक्ता अधिकार दिवस मनाया जाता है। लेकिन परीक्षा में, आपकी पुस्तक के अनुसार, उपभोक्ता संरक्षण अधिनियम का वर्ष 1986 ही लिखिए।","c":"note","h":1.5,"a":"c8c48761f621","af":"4a27fac440d0","d":22.8,"df":22.584}],"ch":1},{"type":"tiers","title":"त्रिस्तरीय न्यायिक तंत्र — शिकायत कहाँ करें?","side":[{"c":"r0","e":"🏢","t":"जिला आयोग — ज़िले के स्तर पर, ₹1 करोड़ तक के मामले"},{"c":"r1","e":"🏛️","t":"राज्य आयोग — राज्य के स्तर पर, ₹1 से ₹10 करोड़ तक"},{"c":"r2","e":"⚖️","t":"राष्ट्रीय आयोग — देश के स्तर पर, ₹10 करोड़ से ऊपर"}],"note":"उपभोक्ता आयोग में शिकायत करने के लिए वकील रखना ज़रूरी नहीं — उपभोक्ता स्वयं अपना मामला रख सकता है।","steps":[{"say":"उपभोक्ता संरक्षण अधिनियम के अंतर्गत, उपभोक्ताओं के विवाद सुलझाने के लिए तीन स्तर बनाए गए हैं। इसे त्रिस्तरीय न्यायिक तंत्र कहते हैं।","a":"b11e4b4807e8","af":"a42d47c4e846","d":13.08,"df":12.0},{"say":"सबसे नीचे, ज़िले के स्तर पर — जिला उपभोक्ता आयोग। यहाँ एक करोड़ रुपये तक के मामले सुने जाते हैं।","c":"r0","a":"15db9069042d","af":"9321ab186bcd","d":10.08,"df":10.152},{"say":"उसके ऊपर, राज्य के स्तर पर — राज्य उपभोक्ता आयोग। यहाँ एक करोड़ से दस करोड़ रुपये तक के मामले आते हैं।","c":"r1","a":"d346241a9af7","af":"3803e48586c6","d":10.584,"df":10.728},{"say":"और सबसे ऊपर — राष्ट्रीय उपभोक्ता आयोग, जो दस करोड़ रुपये से ऊपर के मामले देखता है।","c":"r2","a":"fb360da78a07","af":"c237a10ad2e2","d":8.304,"df":8.592},{"say":"अच्छी बात यह है कि यहाँ शिकायत करने के लिए वकील रखना ज़रूरी नहीं होता। उपभोक्ता स्वयं भी अपना मामला रख सकता है।","c":"note","h":1.5,"a":"211bbc790dc6","af":"95b4f4cc22bd","d":11.448,"df":10.632}],"ch":1},{"type":"chapter","n":2,"title":"बहुविकल्पीय प्रश्न","sub":"6 प्रश्न · हर प्रश्न के बाद सोचने का समय","icon":"🔘","steps":[{"say":"अब शुरू करते हैं बहुविकल्पीय प्रश्न। मैं प्रश्न और चारों विकल्प पढ़ूँगा। फिर आपको पाँच सेकंड मिलेंगे — सोचिए, और अपनी कॉपी में उत्तर लिखिए।","c":"a","fx":"ch","sayF":"अब शुरू करते हैं बहुविकल्पीय प्रश्न। मैं प्रश्न और चारों विकल्प पढ़ूँगी। फिर आपको पाँच सेकंड मिलेंगे — सोचिए, और अपनी कॉपी में उत्तर लिखिए।","a":"ed7ef6a9b28d","af":"5a4198e434cb","d":13.896,"df":14.496},{"say":"उसके बाद मैं सही उत्तर बताऊँगा, और उसे समझाऊँगा भी।","h":0.8,"sayF":"उसके बाद मैं सही उत्तर बताऊँगी, और उसे समझाऊँगी भी।","a":"a1ec849dc9a2","af":"5953656af6d4","d":5.592,"df":5.88}],"ch":2},{"type":"mcq","label":"प्रश्न 1 / 6","q":"उपभोक्ता संरक्षण नियम कब लागू किया?","opts":["1986 में","1996 में","1968 में","इनमें से कोई नहीं"],"ans":0,"ex":"उपभोक्ता संरक्षण अधिनियम (COPRA) — 24 दिसम्बर 1986","steps":[{"say":"प्रश्न 1। उपभोक्ता संरक्षण नियम कब लागू किया?","c":"q","a":"b54041f97a4f","af":"7cf061ee3cd8","d":5.616,"df":5.856},{"say":"पहला विकल्प — 1986 में।","c":"o0","a":"4f6c90eb149f","af":"e639279ed3a0","d":3.816,"df":4.2},{"say":"दूसरा विकल्प — 1996 में।","c":"o1","a":"95553736815d","af":"0c8ff81d7d73","d":3.984,"df":4.296},{"say":"तीसरा विकल्प — 1968 में।","c":"o2","a":"6e9cba44c1c4","af":"cc987bfcdd6c","d":3.864,"df":4.272},{"say":"चौथा विकल्प — इनमें से कोई नहीं।","c":"o3","a":"cb640b4d3908","af":"abdade0af7cd","d":3.552,"df":4.2},{"say":"अपनी कॉपी में उत्तर लिखिए।","th":5,"a":"41f626a534b9","af":"6a1f62e4b0e9","d":3.144,"df":3.168},{"say":"सही उत्तर है — पहला विकल्प, 1986 में।","c":"rev","fx":"chime","a":"97854cd2b699","af":"e32b839e10bc","d":5.112,"df":5.592},{"say":"भारतीय संसद ने 24 दिसम्बर 1986 को उपभोक्ता संरक्षण अधिनियम पारित किया था। इसे संक्षेप में कोपरा कहते हैं।","c":"ex","a":"d8df51c8c46d","af":"25543e2d5f20","d":12.288,"df":11.76},{"say":"ध्यान दीजिए — विकल्प में 1968 भी है, जो 1986 के अंकों को उलटकर बनाया गया है। परीक्षा में ऐसे जाल से बचिए!","h":1.2,"a":"2de6546ebefc","af":"1c01d7148429","d":12.84,"df":12.72}],"ch":2},{"type":"mcq","label":"प्रश्न 2 / 6","q":"उपभोक्ता जागरूकता का अर्थ है—","opts":["अपने अधिकारों के प्रति सतर्कता","अपने कर्त्तव्यों के प्रति सतर्कता","अपने अधिकारों एवं कर्त्तव्यों दोनों के प्रति सतर्कता","उपर्युक्त में से कोई नहीं"],"ans":2,"ex":"जागरूक उपभोक्ता = अधिकार ✔ + कर्त्तव्य ✔","steps":[{"say":"प्रश्न 2। उपभोक्ता जागरूकता का अर्थ है —","c":"q","a":"6fb734633dfb","af":"1f1c0dd55f95","d":5.208,"df":5.376},{"say":"पहला विकल्प — अपने अधिकारों के प्रति सतर्कता।","c":"o0","a":"02a248801514","af":"ad1102844d5c","d":4.464,"df":5.112},{"say":"दूसरा विकल्प — अपने कर्त्तव्यों के प्रति सतर्कता।","c":"o1","a":"f1e2a8c67a17","af":"99429ace1897","d":4.608,"df":5.016},{"say":"तीसरा विकल्प — अपने अधिकारों एवं कर्त्तव्यों दोनों के प्रति सतर्कता।","c":"o2","a":"8f0b08d12cd5","af":"1bb6f0d87851","d":6.12,"df":6.624},{"say":"चौथा विकल्प — उपर्युक्त में से कोई नहीं।","c":"o3","a":"86b928ff5f4a","af":"a4d5ef87ba23","d":3.984,"df":4.488},{"say":"ज़रा सोचिए।","th":5,"a":"1347111c503d","af":"4e16e6d1fb07","d":2.112,"df":2.304},{"say":"सही उत्तर है — तीसरा विकल्प, अपने अधिकारों एवं कर्त्तव्यों दोनों के प्रति सतर्कता।","c":"rev","fx":"chime","a":"2f03c80de5f5","af":"31536bcfe859","d":7.416,"df":8.112},{"say":"एक जागरूक उपभोक्ता को केवल अपने अधिकार ही नहीं, बल्कि अपने कर्तव्य भी पता होने चाहिए।","c":"ex","a":"28a41921792a","af":"598034f1d7a3","d":8.208,"df":8.256},{"say":"जैसे — सही कीमत पर सामान पाना उसका अधिकार है, और बिल लेना तथा उसे सँभालकर रखना उसका कर्तव्य है। इसलिए दोनों के प्रति सतर्कता ही सही उत्तर है।","h":1.2,"a":"6b32d8fc16a2","af":"1bb4d72e0321","d":14.472,"df":13.944}],"ch":2},{"type":"mcq","label":"प्रश्न 3 / 6","q":"उपभोक्ता जागरूकता आवश्यक है—","opts":["शोषण से बचाव के लिए","उच्च जीवन-स्तर के लिए","हानिकारक उपभोग रोकने के लिए","उक्त सभी"],"ans":3,"ex":"शोषण से बचाव + ऊँचा जीवन-स्तर + हानिकारक उपभोग पर रोक = उक्त सभी","steps":[{"say":"प्रश्न 3। उपभोक्ता जागरूकता आवश्यक है —","c":"q","a":"a1bc7c49babb","af":"08c1eb0c4796","d":5.496,"df":5.568},{"say":"पहला विकल्प — शोषण से बचाव के लिए।","c":"o0","a":"f0ab9a92c363","af":"b7d3f45b7124","d":3.816,"df":4.536},{"say":"दूसरा विकल्प — उच्च जीवन-स्तर के लिए।","c":"o1","a":"e40180d608de","af":"7a799e6f949a","d":3.864,"df":4.368},{"say":"तीसरा विकल्प — हानिकारक उपभोग रोकने के लिए।","c":"o2","a":"5d599e13fa91","af":"7cd18dc052b9","d":4.392,"df":5.064},{"say":"चौथा विकल्प — उक्त सभी।","c":"o3","a":"bba58333a3c8","af":"9bf53c668e2b","d":3.0,"df":3.528},{"say":"सोचिए, और उत्तर लिखिए।","th":5,"a":"1d4532860e46","af":"e3e52175ff79","d":3.192,"df":3.456},{"say":"सही उत्तर है — चौथा विकल्प, उक्त सभी।","c":"rev","fx":"chime","a":"82d428c8b206","af":"56d04159778c","d":4.272,"df":4.848},{"say":"जागरूक उपभोक्ता ठगा नहीं जाता, इसलिए उसका शोषण से बचाव होता है। वह पैसा सोच-समझकर खर्च करता है, जिससे उसका जीवन-स्तर ऊँचा होता है। और वह सिगरेट, तंबाकू जैसी हानिकारक चीज़ों से दूर रहता है।","c":"ex","a":"fb8f6757c7b6","af":"a104ecbf0eb2","d":20.064,"df":19.656},{"say":"तीनों बातें सही हैं, इसलिए उत्तर है — उक्त सभी। याद रखिए, जब हर विकल्प सही लगे, तो उक्त सभी पर ध्यान दीजिए।","h":1.2,"a":"39898d1311f4","af":"a17963536cb2","d":11.232,"df":11.52}],"ch":2},{"type":"mcq","label":"प्रश्न 4 / 6","q":"उत्पादक वस्तु की गुणवत्ता एवं कीमत के सम्बन्ध में मनमानी कर सकते हैं—","opts":["प्रतियोगी बाजार में","एकाधिकार में","कृषि उत्पादों में","इनमें से कोई नहीं"],"ans":1,"ex":"एकाधिकार = केवल एक उत्पादक → कोई प्रतियोगी नहीं → मनमानी","steps":[{"say":"प्रश्न 4। उत्पादक, वस्तु की गुणवत्ता एवं कीमत के सम्बन्ध में मनमानी कर सकते हैं —","c":"q","a":"22c7e564709b","af":"976ae6c0ed70","d":8.448,"df":8.664},{"say":"पहला विकल्प — प्रतियोगी बाजार में।","c":"o0","a":"bdbe8f3e3de0","af":"d23bdbabb886","d":3.6,"df":4.08},{"say":"दूसरा विकल्प — एकाधिकार में।","c":"o1","a":"94ee0d4f9178","af":"63f083d3851e","d":3.528,"df":3.816},{"say":"तीसरा विकल्प — कृषि उत्पादों में।","c":"o2","a":"001854d01d69","af":"e17424df816a","d":3.528,"df":4.056},{"say":"चौथा विकल्प — इनमें से कोई नहीं।","c":"o3","a":"cb640b4d3908","af":"abdade0af7cd","d":3.552,"df":4.2},{"say":"सोचिए, सही उत्तर क्या होगा?","th":5,"a":"f150423869f7","af":"f04df935e3c8","d":3.312,"df":3.768},{"say":"सही उत्तर है — दूसरा विकल्प, एकाधिकार में।","c":"rev","fx":"chime","a":"165c86eaa4b2","af":"1ed8622c83f9","d":4.704,"df":5.232},{"say":"एकाधिकार का मतलब है — किसी वस्तु को बनाने और बेचने वाला केवल एक ही उत्पादक हो। तब ग्राहक के पास कोई दूसरा विकल्प नहीं होता, इसलिए वह कीमत और गुणवत्ता में मनमानी कर सकता है।","c":"ex","a":"dcf6034cdc0b","af":"0e5502da3a0e","d":16.56,"df":16.392},{"say":"जबकि प्रतियोगी बाज़ार में कई विक्रेता होते हैं। अगर एक ने दाम बढ़ाए, तो ग्राहक दूसरे के पास चला जाएगा। इसलिए वहाँ मनमानी नहीं चलती।","h":1.2,"a":"69a3dbd4b036","af":"3fc5bc7e4f70","d":13.776,"df":13.488}],"ch":2},{"type":"mcq","label":"प्रश्न 5 / 6","q":"एगमार्क सुरक्षा चिह्न है—","opts":["आभूषणों के लिए","कृषि उत्पादों के लिए","ऊनी वस्त्रों के लिए","बिजली उपकरणों के लिए"],"ans":1,"ex":"AGMARK → एग्रीकल्चर → कृषि उत्पाद (दाल, शहद, घी, मसाले)","steps":[{"say":"प्रश्न 5। एगमार्क सुरक्षा चिह्न है —","c":"q","a":"99feb5fdc28d","af":"dbe1d2c57045","d":4.992,"df":5.112},{"say":"पहला विकल्प — आभूषणों के लिए।","c":"o0","a":"7f9a879e06e4","af":"f5f98b09220c","d":3.408,"df":3.912},{"say":"दूसरा विकल्प — कृषि उत्पादों के लिए।","c":"o1","a":"fabe97cef54d","af":"07f28af0fe80","d":3.864,"df":4.392},{"say":"तीसरा विकल्प — ऊनी वस्त्रों के लिए।","c":"o2","a":"4fbadc11f526","af":"98748f14803b","d":3.576,"df":4.128},{"say":"चौथा विकल्प — बिजली उपकरणों के लिए।","c":"o3","a":"d5676056741e","af":"a6b342aac08d","d":3.888,"df":4.344},{"say":"अपनी कॉपी में उत्तर लिखिए।","th":5,"a":"41f626a534b9","af":"6a1f62e4b0e9","d":3.144,"df":3.168},{"say":"सही उत्तर है — दूसरा विकल्प, कृषि उत्पादों के लिए।","c":"rev","fx":"chime","a":"85b8ad81c4f7","af":"8187cca8a699","d":5.112,"df":5.808},{"say":"एगमार्क कृषि उत्पादों की गुणवत्ता प्रमाणित करता है — जैसे दालें, शहद, घी और मसाले। ट्रिक याद है न? एगमार्क — एग्रीकल्चर।","c":"ex","a":"e20e31b2a29d","af":"20cbcfbd84e6","d":12.624,"df":13.68},{"say":"बाकी विकल्प भी देख लीजिए: आभूषणों के लिए हॉलमार्क, ऊनी वस्त्रों के लिए वूलमार्क, और बिजली उपकरणों के लिए आई एस आई चिह्न होता है।","h":1.2,"a":"bee5e1274bd3","af":"8247a39f33f1","d":11.688,"df":11.736}],"ch":2},{"type":"mcq","label":"प्रश्न 6 / 6","q":"आवश्यक वस्तु अधिनियम किस वर्ष में पारित किया गया?","opts":["सन् 1949 में","सन् 1952 में","सन् 1955 में","सन् 1960 में"],"ans":2,"ex":"आवश्यक वस्तु अधिनियम — 1955 (उपभोक्ता सुरक्षा का पहला बड़ा कानून)","steps":[{"say":"प्रश्न 6। आवश्यक वस्तु अधिनियम किस वर्ष में पारित किया गया?","c":"q","a":"5a3f272eb7e1","af":"b7ec5892c631","d":6.36,"df":6.456},{"say":"पहला विकल्प — सन् 1949 में।","c":"o0","a":"d2fc5ba0bfc9","af":"61d782f90972","d":4.248,"df":4.512},{"say":"दूसरा विकल्प — सन् 1952 में।","c":"o1","a":"6be56de1e298","af":"7cded77a05a8","d":4.224,"df":4.488},{"say":"तीसरा विकल्प — सन् 1955 में।","c":"o2","a":"b4c381066557","af":"af322702e732","d":4.176,"df":4.608},{"say":"चौथा विकल्प — सन् 1960 में।","c":"o3","a":"ef1cb47e38f3","af":"83f46ed0c076","d":4.176,"df":4.536},{"say":"ज़रा सोचिए।","th":5,"a":"1347111c503d","af":"4e16e6d1fb07","d":2.112,"df":2.304},{"say":"सही उत्तर है — तीसरा विकल्प, सन् 1955 में।","c":"rev","fx":"chime","a":"a20ae4fbd72d","af":"535af2a93e13","d":5.544,"df":6.024},{"say":"आवश्यक वस्तु अधिनियम सन् 1955 में पारित हुआ। उपभोक्ताओं की सुरक्षा के लिए यह सबसे पहला बड़ा कानून था।","c":"ex","a":"04cfec2389ce","af":"905757c50d6d","d":10.776,"df":10.944},{"say":"इससे ज़रूरी चीज़ों — जैसे अनाज, दाल और तेल — के उत्पादन, वितरण और मूल्य पर नियंत्रण रखा गया, ताकि जमाखोरी और कालाबाज़ारी रोकी जा सके।","h":1.2,"a":"8b06ed367d53","af":"6ab976871b2c","d":12.0,"df":13.848}],"ch":2},{"type":"key","title":"बहुविकल्पीय प्रश्न — उत्तर-सूची","sub":"अपनी कॉपी से मिलाइए","items":[["1","(1) 1986 में"],["2","(3) अधिकार एवं कर्त्तव्य दोनों"],["3","(4) उक्त सभी"],["4","(2) एकाधिकार में"],["5","(2) कृषि उत्पादों के लिए"],["6","(3) सन् 1955 में"]],"steps":[{"say":"एक बार पूरी उत्तर-सूची देख लीजिए, और अपनी कॉपी से मिलाइए।","c":"a","h":5,"a":"6d14efe4224f","af":"1291dbe97745","d":6.096,"df":6.24}],"ch":2},{"type":"chapter","n":3,"title":"रिक्त स्थान पूर्ति","sub":"5 वाक्य · खाली स्थान भरिए","icon":"✏️","steps":[{"say":"अब रिक्त स्थान भरिए। मैं वाक्य पढ़ूँगा। खाली जगह पर क्या आएगा, यह आप सोचिए।","c":"a","fx":"ch","h":0.8,"sayF":"अब रिक्त स्थान भरिए। मैं वाक्य पढ़ूँगी। खाली जगह पर क्या आएगा, यह आप सोचिए।","a":"6a88395dd9e6","af":"0c49f15407ad","d":9.24,"df":9.864}],"ch":3},{"type":"fill","label":"रिक्त स्थान 1 / 5","pre":"आई. एस. आई.","post":"स्तर का मानक है।","ans":"गुणवत्ता","ex":"ISI चिह्न बताता है कि वस्तु तय गुणवत्ता-मानकों पर खरी उतरी है।","steps":[{"say":"वाक्य 1। आई. एस. आई. — खाली स्थान — स्तर का मानक है।","c":"q","a":"1fe7ae599f2c","af":"c702c6c7c1fb","d":6.936,"df":6.936},{"say":"खाली स्थान में क्या आएगा? सोचिए।","th":5,"a":"951668f2219e","af":"4757ec79d54e","d":4.512,"df":4.92},{"say":"सही उत्तर है — गुणवत्ता।","c":"rev","fx":"chime","a":"8d1233e7f474","af":"39ecd15a66ea","d":3.24,"df":3.408},{"say":"पूरा वाक्य होगा — आई एस आई गुणवत्ता स्तर का मानक है। यानी आई एस आई चिह्न बताता है कि वस्तु की गुणवत्ता तय मानकों पर खरी उतरी है।","c":"ex","h":1.2,"a":"f3e7aaf8a7d3","af":"d155a94ecc3c","d":13.584,"df":12.624}],"ch":3},{"type":"fill","label":"रिक्त स्थान 2 / 5","pre":"बिजली के उपकरणों पर","post":"का चिह्न रहता है।","ans":"आई. एस. आई.","ex":"पंखा, प्रेस, हीटर, तार, स्विच — इन पर ISI चिह्न ज़रूर देखें।","steps":[{"say":"वाक्य 2। बिजली के उपकरणों पर — खाली स्थान — का चिह्न रहता है।","c":"q","a":"7581d651cd17","af":"dd8b4fe53661","d":7.344,"df":7.464},{"say":"खाली स्थान में क्या आएगा? सोचिए।","th":5,"a":"951668f2219e","af":"4757ec79d54e","d":4.512,"df":4.92},{"say":"सही उत्तर है — आई. एस. आई.।","c":"rev","fx":"chime","a":"a0757f525ba6","af":"a01614c09c68","d":3.576,"df":3.624},{"say":"बिजली के उपकरण — जैसे पंखा, प्रेस, हीटर, तार और स्विच — इन पर आई एस आई चिह्न ज़रूर देखिए। इससे बिजली के झटके और आग जैसे खतरों से सुरक्षा मिलती है।","c":"ex","h":1.2,"a":"8de78de1f7c4","af":"3131d3ee5615","d":14.808,"df":15.624}],"ch":3},{"type":"fill","label":"रिक्त स्थान 3 / 5","pre":"मिलावटी खाद्य पदार्थ के विरुद्ध उपभोक्ताओं को","post":"अधिकार प्राप्त है।","ans":"वस्तुओं और सेवाओं की जानकारी का","ex":"पैकेट पर सामग्री, निर्माण तिथि, अंतिम तिथि छापना ज़रूरी है — ताकि उपभोक्ता जान सके कि वह क्या खरीद रहा है।","steps":[{"say":"वाक्य 3। मिलावटी खाद्य पदार्थ के विरुद्ध उपभोक्ताओं को — खाली स्थान — अधिकार प्राप्त है।","c":"q","a":"e03caa7b8021","af":"0e956e08c0f9","d":9.288,"df":9.432},{"say":"खाली स्थान में क्या आएगा? सोचिए।","th":5,"a":"951668f2219e","af":"4757ec79d54e","d":4.512,"df":4.92},{"say":"सही उत्तर है — वस्तुओं और सेवाओं की जानकारी का।","c":"rev","fx":"chime","a":"bdfa7583d46a","af":"8ee54b5ec21f","d":5.064,"df":5.184},{"say":"मिलावट से बचने के लिए उपभोक्ता को यह जानने का अधिकार है कि वह क्या खरीद रहा है — उसमें कौन-सी सामग्री है, वह कब बनी, और कब तक उपयोग की जा सकती है। इसीलिए पैकेट पर ये जानकारियाँ छापना ज़रूरी है।","c":"ex","h":1.2,"a":"83784e521e35","af":"21112819f260","d":18.456,"df":17.52}],"ch":3},{"type":"fill","label":"रिक्त स्थान 4 / 5","pre":"वस्तु की पूर्ति होते हुए उसका अभाव बताना","post":"कहलाता है।","ans":"कृत्रिम अभाव","ex":"कृत्रिम = नकली / बनावटी। माल भरा है, फिर भी कहना “माल खत्म है”।","steps":[{"say":"वाक्य 4। वस्तु की पूर्ति होते हुए उसका अभाव बताना — खाली स्थान — कहलाता है।","c":"q","a":"605c095150bb","af":"9c59a6b7f27a","d":8.832,"df":9.048},{"say":"खाली स्थान में क्या आएगा? सोचिए।","th":5,"a":"951668f2219e","af":"4757ec79d54e","d":4.512,"df":4.92},{"say":"सही उत्तर है — कृत्रिम अभाव।","c":"rev","fx":"chime","a":"d116e7459c70","af":"0f52a0915a0a","d":3.432,"df":3.888},{"say":"कृत्रिम का अर्थ है — नकली, या बनावटी। जब गोदाम में सामान भरा हो, फिर भी व्यापारी कहे कि माल खत्म है — यह कृत्रिम अभाव है।","c":"ex","a":"38b8f98e2ecd","af":"e7fcfda3a7ad","d":12.552,"df":12.168},{"say":"जैसे त्योहार के समय व्यापारी चीनी या तेल छिपा लेते हैं, फिर कमी बताकर ऊँचे दाम पर बेचते हैं। यहीं से कालाबाज़ारी शुरू होती है।","h":1.2,"a":"1f4388a385b1","af":"0dadf68b97c2","d":12.864,"df":12.072}],"ch":3},{"type":"fill","label":"रिक्त स्थान 5 / 5","pre":"उपभोक्ताओं को अनुचित सौदेबाजी और शोषण के विरुद्ध","post":"है।","ans":"क्षतिपूर्ति निवारण का अधिकार","ex":"धोखा या नुकसान होने पर मुआवज़ा पाने का अधिकार।","steps":[{"say":"वाक्य 5। उपभोक्ताओं को अनुचित सौदेबाजी और शोषण के विरुद्ध — खाली स्थान — है।","c":"q","a":"daba72ba22ea","af":"04cee1d9f5d4","d":8.736,"df":8.952},{"say":"खाली स्थान में क्या आएगा? सोचिए।","th":5,"a":"951668f2219e","af":"4757ec79d54e","d":4.512,"df":4.92},{"say":"सही उत्तर है — क्षतिपूर्ति निवारण का अधिकार।","c":"rev","fx":"chime","a":"6d85572d7075","af":"a0ea045f78c6","d":4.632,"df":4.872},{"say":"अगर किसी उपभोक्ता के साथ धोखा हुआ है, या उसे नुकसान पहुँचा है, तो उसे मुआवज़ा पाने का अधिकार है। इसे ही क्षतिपूर्ति निवारण का अधिकार कहते हैं।","c":"ex","h":1.2,"a":"1e0ed6d4d973","af":"74c6405f6a13","d":14.544,"df":13.704}],"ch":3},{"type":"key","title":"रिक्त स्थान — उत्तर-सूची","sub":"अपनी कॉपी से मिलाइए","items":[["1","गुणवत्ता"],["2","आई. एस. आई."],["3","वस्तुओं और सेवाओं की जानकारी का"],["4","कृत्रिम अभाव"],["5","क्षतिपूर्ति निवारण का अधिकार"]],"steps":[{"say":"एक बार पूरी उत्तर-सूची देख लीजिए, और अपनी कॉपी से मिलाइए।","c":"a","h":5,"a":"6d14efe4224f","af":"1291dbe97745","d":6.096,"df":6.24}],"ch":3},{"type":"chapter","n":4,"title":"सत्य / असत्य","sub":"7 कथन · ध्यान से सुनिए","icon":"✅","steps":[{"say":"अब सत्य या असत्य बताइए। हर कथन ध्यान से सुनिए — कई बार एक छोटा-सा शब्द ही पूरे कथन को गलत बना देता है।","c":"a","fx":"ch","h":0.8,"a":"4566bc63dfdc","af":"3bebbaaa6dc6","d":11.16,"df":10.944}],"ch":4},{"type":"tf","label":"कथन 1 / 7","st":"24 दिसम्बर को भारत में राष्ट्रीय उपभोक्ता दिवस के रूप में मनाया जाता है।","truth":true,"fix":null,"ex":"24 दिसम्बर = राष्ट्रीय उपभोक्ता दिवस · 15 मार्च = विश्व उपभोक्ता अधिकार दिवस","steps":[{"say":"कथन 1। 24 दिसम्बर को भारत में राष्ट्रीय उपभोक्ता दिवस के रूप में मनाया जाता है।","c":"q","a":"ba8c95fc493d","af":"a4b043a5ac9f","d":8.76,"df":8.904},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"24 दिसम्बर 1986 को उपभोक्ता संरक्षण अधिनियम पारित हुआ था, इसीलिए यह दिन राष्ट्रीय उपभोक्ता दिवस है।","c":"ex","a":"fdf2e412458a","af":"102e6ca045dc","d":10.656,"df":10.704},{"say":"इसे 15 मार्च से मत मिलाइए — 15 मार्च को विश्व उपभोक्ता अधिकार दिवस मनाया जाता है।","h":1.2,"a":"bfdd614dc935","af":"589ad8cd36f5","d":8.376,"df":8.184}],"ch":4},{"type":"tf","label":"कथन 2 / 7","st":"एगमार्क कृषि उत्पादों के लिए सुरक्षा चिह्न है।","truth":true,"fix":null,"ex":"AGMARK → एग्रीकल्चर → कृषि उत्पाद","steps":[{"say":"कथन 2। एगमार्क कृषि उत्पादों के लिए सुरक्षा चिह्न है।","c":"q","a":"e3d64b035efb","af":"f5e2720f43ec","d":6.6,"df":6.312},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"एगमार्क — एग्रीकल्चर, यानी कृषि। दाल, शहद, घी, मसाले जैसे कृषि उत्पादों पर यह चिह्न होता है।","c":"ex","h":1.2,"a":"c3c5df6da2e5","af":"1fa6e24cb5cb","d":10.248,"df":11.256}],"ch":4},{"type":"tf","label":"कथन 3 / 7","st":"स्वर्ण आभूषणों की गुणवत्ता को प्रमाणित करने वाला चिह्न हॉलमार्क कहलाता है।","truth":true,"fix":null,"ex":"हॉलमार्क = सोने के गहनों की शुद्धता की गारंटी","steps":[{"say":"कथन 3। स्वर्ण आभूषणों की गुणवत्ता को प्रमाणित करने वाला चिह्न हॉलमार्क कहलाता है।","c":"q","a":"067b1d9ebe57","af":"d0af4bdeebbe","d":8.736,"df":8.4},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"हॉलमार्क सोने की शुद्धता की गारंटी देता है। सोना खरीदते समय हमेशा हॉलमार्क देखिए।","c":"ex","h":1.2,"a":"d9a6f5639aad","af":"b12a5a899363","d":9.048,"df":8.88}],"ch":4},{"type":"tf","label":"कथन 4 / 7","st":"उपभोक्ता सुरक्षा अधिनियम, 1955 में पारित किया।","truth":false,"fix":"उपभोक्ता सुरक्षा अधिनियम 1986 में पारित हुआ। 1955 में आवश्यक वस्तु अधिनियम पारित हुआ था।","ex":null,"steps":[{"say":"कथन 4। उपभोक्ता सुरक्षा अधिनियम, 1955 में पारित किया।","c":"q","a":"a85857a9e748","af":"fcb538d527cd","d":7.176,"df":7.536},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन असत्य है।","c":"rev","fx":"chime","a":"05168f5be811","af":"42557abc285d","d":3.12,"df":2.616},{"say":"यहाँ वर्ष गलत है। 1955 में आवश्यक वस्तु अधिनियम पारित हुआ था, जबकि उपभोक्ता सुरक्षा अधिनियम 1986 में आया।","c":"fix","h":1.2,"a":"abe0cb57157f","af":"1223defd5f11","d":12.672,"df":12.456}],"ch":4},{"type":"tf","label":"कथन 5 / 7","st":"उपभोक्ता संरक्षण अधिनियम वर्ष 1986 में लागू हुआ।","truth":true,"fix":null,"ex":"1986 — इस पाठ का सबसे ज़रूरी वर्ष","steps":[{"say":"कथन 5। उपभोक्ता संरक्षण अधिनियम वर्ष 1986 में लागू हुआ।","c":"q","a":"066d34705c61","af":"207a3adc0ec7","d":7.632,"df":7.968},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"बिलकुल सही! 1986 — यह वर्ष इस पाठ में सबसे ज़्यादा पूछा जाता है।","c":"ex","h":1.2,"a":"418bba3e2808","af":"8ee02f0e59b4","d":8.664,"df":8.616}],"ch":4},{"type":"tf","label":"कथन 6 / 7","st":"उपभोक्ता प्रत्येक व्यक्ति नहीं होता है।","truth":false,"fix":"समाज में प्रत्येक व्यक्ति उपभोक्ता होता है।","ex":null,"steps":[{"say":"कथन 6। उपभोक्ता प्रत्येक व्यक्ति नहीं होता है।","c":"q","a":"fe55c9d15d39","af":"2ff14ca63fb2","d":6.12,"df":5.472},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन असत्य है।","c":"rev","fx":"chime","a":"05168f5be811","af":"42557abc285d","d":3.12,"df":2.616},{"say":"याद है? हर व्यक्ति कुछ न कुछ खरीदता या उपयोग करता है — भोजन, कपड़े, बिजली, बस की यात्रा। इसलिए प्रत्येक व्यक्ति उपभोक्ता होता है। यहाँ “नहीं” शब्द ने कथन को गलत बना दिया।","c":"fix","h":1.2,"a":"9ad4f0743a9c","af":"7f57587954bb","d":18.048,"df":17.904}],"ch":4},{"type":"tf","label":"कथन 7 / 7","st":"औद्योगिक तथा उपभोक्ता वस्तुओं के लिए हॉलमार्क चिह्न दिया जाता है।","truth":false,"fix":"औद्योगिक तथा उपभोक्ता वस्तुओं के लिए आई. एस. आई. चिह्न दिया जाता है। हॉलमार्क स्वर्ण आभूषणों के लिए है।","ex":null,"steps":[{"say":"कथन 7। औद्योगिक तथा उपभोक्ता वस्तुओं के लिए हॉलमार्क चिह्न दिया जाता है।","c":"q","a":"f9565c9ea3ac","af":"267b5654d4fe","d":7.992,"df":7.68},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन असत्य है।","c":"rev","fx":"chime","a":"05168f5be811","af":"42557abc285d","d":3.12,"df":2.616},{"say":"औद्योगिक और उपभोक्ता वस्तुओं के लिए आई एस आई चिह्न होता है। हॉलमार्क तो केवल सोने के आभूषणों के लिए है।","c":"fix","h":1.2,"a":"e94997cd642a","af":"8e90c865ed6c","d":11.16,"df":9.696}],"ch":4},{"type":"key","title":"सत्य / असत्य — उत्तर-सूची","sub":"अपनी कॉपी से मिलाइए","items":[["1","सत्य"],["2","सत्य"],["3","सत्य"],["4","असत्य"],["5","सत्य"],["6","असत्य"],["7","असत्य"]],"steps":[{"say":"एक बार पूरी उत्तर-सूची देख लीजिए, और अपनी कॉपी से मिलाइए।","c":"a","h":5,"a":"6d14efe4224f","af":"1291dbe97745","d":6.096,"df":6.24}],"ch":4},{"type":"chapter","n":5,"title":"सही जोड़ी मिलाइए","sub":"कॉलम ‘अ’ को कॉलम ‘ब’ से मिलाइए","icon":"🔗","steps":[{"say":"अब सही जोड़ी मिलाइए। बाईं ओर कॉलम अ है, और दाईं ओर कॉलम ब।","c":"a","fx":"ch","h":0.8,"a":"396e501bd9d6","af":"03c7019d8794","d":7.08,"df":7.488}],"ch":5},{"type":"match","label":"जोड़ी मिलाइए","title":"कॉलम ‘अ’ और ‘ब’ का मिलान","L":["मानकीकरण","आई. एस. आई. (2022)","उपभोक्ता शोषण","उपभोक्ता जागरूकता","उपभोक्ता संरक्षण अधिनियम"],"R":["(क) औद्योगिक वस्तुएँ","(ख) त्रिस्तरीय व्यवस्था","(ग) भारतीय मानक संस्थान","(घ) कालाबाजारी","(ङ) जीवन-स्तर में वृद्धि"],"P":[2,0,3,4,1],"tag":null,"steps":[{"say":"पहले दोनों कॉलम ध्यान से पढ़िए, और अपनी कॉपी में जोड़ियाँ बनाने की कोशिश कीजिए।","c":"cols","th":10,"a":"cae2b57352c4","af":"8e39d2804c38","d":7.224,"df":7.44},{"say":"पहला — मानकीकरण। इसका संबंध है भारतीय मानक संस्थान से, क्योंकि वस्तुओं के मानक तय करने का काम यही संस्था करती है।","c":"p0","fx":"pop","a":"e2261ac5cd1f","af":"c0dd4a75ab09","d":11.616,"df":11.712},{"say":"दूसरा — आई एस आई। इसका संबंध है औद्योगिक वस्तुओं से, क्योंकि आई एस आई चिह्न औद्योगिक वस्तुओं पर लगता है। यह जोड़ी 2022 की परीक्षा में भी आई थी।","c":"p1","fx":"pop","a":"d35c5b1e2317","af":"7e902720b8e6","d":16.2,"df":15.96},{"say":"तीसरा — उपभोक्ता शोषण। इसका संबंध है कालाबाज़ारी से, क्योंकि कालाबाज़ारी शोषण का ही एक तरीका है।","c":"p2","fx":"pop","a":"07ce5d20f8e1","af":"8a559d2d55bb","d":10.632,"df":10.44},{"say":"चौथा — उपभोक्ता जागरूकता। इससे जीवन-स्तर में वृद्धि होती है, क्योंकि जागरूक उपभोक्ता सही चीज़ सही दाम पर खरीदता है।","c":"p3","fx":"pop","a":"eb3582e58952","af":"96610ef69f60","d":11.808,"df":11.592},{"say":"और पाँचवाँ — उपभोक्ता संरक्षण अधिनियम। इसका संबंध है त्रिस्तरीय व्यवस्था से, क्योंकि इसी कानून ने जिला, राज्य और राष्ट्रीय — ये तीन स्तर बनाए।","c":"p4","fx":"pop","a":"b8a6c926fadf","af":"198a08d62010","d":13.56,"df":14.304},{"say":"तो उत्तर हुआ — एक से ग, दो से क, तीन से घ, चार से ङ, और पाँच से ख।","c":"done","h":2,"a":"fafa6fe31305","af":"c58c28f93089","d":6.936,"df":8.304}],"ch":5},{"type":"chapter","n":6,"title":"एक शब्द / वाक्य में उत्तर","sub":"5 छोटे प्रश्न · पूरे अंक","icon":"🎯","steps":[{"say":"अब एक शब्द, या एक वाक्य में उत्तर दीजिए। ये प्रश्न छोटे हैं, लेकिन परीक्षा में पूरे अंक दिलाते हैं।","c":"a","fx":"ch","h":0.8,"a":"18675b70d0a8","af":"7e11b69e34d5","d":10.248,"df":10.08}],"ch":6},{"type":"ow","label":"प्रश्न 1 / 5","q":"वस्तु या सेवा के खरीददार को क्या कहते हैं?","ans":"उपभोक्ता","e":"🛒","ex":"अपने उपयोग के लिए वस्तु या सेवा खरीदने वाला — उपभोक्ता।","img":"kirana","steps":[{"say":"प्रश्न 1। वस्तु या सेवा के खरीददार को क्या कहते हैं?","c":"q","a":"7d9ff6586d58","af":"cec801093ded","d":6.36,"df":6.264},{"say":"सोचिए, और उत्तर लिखिए।","th":4,"a":"1d4532860e46","af":"e3e52175ff79","d":3.192,"df":3.456},{"say":"उत्तर है — उपभोक्ता।","c":"rev","fx":"chime","a":"9ecee7673779","af":"7fb5f5cbc1d5","d":2.808,"df":2.904},{"say":"जो भी व्यक्ति अपने उपयोग के लिए कोई वस्तु या सेवा खरीदता है, वह उपभोक्ता कहलाता है।","c":"ex","h":1.2,"a":"83d6f8affc4a","af":"9b560433bf4d","d":8.424,"df":8.16}],"ch":6},{"type":"ow","label":"प्रश्न 2 / 5","q":"राष्ट्रीय उपभोक्ता दिवस कब मनाया जाता है?","ans":"24 दिसम्बर","e":"📅","ex":"क्योंकि 24 दिसम्बर 1986 को उपभोक्ता संरक्षण अधिनियम पारित हुआ था।","img":"sansad","steps":[{"say":"प्रश्न 2। राष्ट्रीय उपभोक्ता दिवस कब मनाया जाता है?","c":"q","a":"5857e1e5bdd0","af":"f165fe7875a1","d":6.336,"df":6.12},{"say":"सोचिए, सही उत्तर क्या होगा?","th":4,"a":"f150423869f7","af":"f04df935e3c8","d":3.312,"df":3.768},{"say":"उत्तर है — 24 दिसम्बर।","c":"rev","fx":"chime","a":"5f1e053227ce","af":"f450dd42265e","d":3.144,"df":3.384},{"say":"हर साल 24 दिसम्बर को — क्योंकि इसी दिन 1986 में उपभोक्ता संरक्षण अधिनियम पारित हुआ था।","c":"ex","h":1.2,"a":"97c8bcbc4aba","af":"005bd216c9b5","d":9.096,"df":9.624}],"ch":6},{"type":"ow","label":"प्रश्न 3 / 5","q":"सूचना प्राप्त करने का अधिकार (राइट टू इन्फॉर्मेशन) किस वर्ष में पारित किया गया?","ans":"वर्ष 2005 में","e":"📄","ex":"RTI — इससे कोई भी नागरिक सरकारी विभागों से जानकारी माँग सकता है।","img":"govt","steps":[{"say":"प्रश्न 3। सूचना प्राप्त करने का अधिकार (राइट टू इन्फॉर्मेशन) किस वर्ष में पारित किया गया?","c":"q","a":"048ca9f6a292","af":"4ac260c4a0e2","d":8.76,"df":9.36},{"say":"अपनी कॉपी में उत्तर लिखिए।","th":4,"a":"41f626a534b9","af":"6a1f62e4b0e9","d":3.144,"df":3.168},{"say":"उत्तर है — वर्ष 2005 में।","c":"rev","fx":"chime","a":"ab112442bfdc","af":"cbaa4b4de0cd","d":3.888,"df":3.864},{"say":"सूचना का अधिकार, यानी आर टी आई, 2005 में बना। इससे कोई भी नागरिक सरकारी विभागों से जानकारी माँग सकता है।","c":"ex","h":1.2,"a":"1f2e8b691902","af":"d75f8dc20dbc","d":11.952,"df":11.952}],"ch":6},{"type":"ow","label":"प्रश्न 4 / 5","q":"हॉलमार्क के द्वारा किसकी गुणवत्ता को प्रमाणित किया जाता है?","ans":"स्वर्ण आभूषणों की","e":"💍","ex":"हॉलमार्क = सोने के गहनों की शुद्धता।","img":"gold","steps":[{"say":"प्रश्न 4। हॉलमार्क के द्वारा किसकी गुणवत्ता को प्रमाणित किया जाता है?","c":"q","a":"6fe4ec0ed711","af":"e8ee039eec3e","d":7.248,"df":7.128},{"say":"ज़रा सोचिए।","th":4,"a":"1347111c503d","af":"4e16e6d1fb07","d":2.112,"df":2.304},{"say":"उत्तर है — स्वर्ण आभूषणों की।","c":"rev","fx":"chime","a":"130634c328e6","af":"26c9ba41d6d6","d":3.576,"df":3.696},{"say":"हॉलमार्क सोने के गहनों की शुद्धता प्रमाणित करता है।","c":"ex","h":1.2,"a":"1127ddb89646","af":"d675e2888779","d":5.136,"df":4.728}],"ch":6},{"type":"ow","label":"प्रश्न 5 / 5","q":"वूलमार्क किसकी गुणवत्ता को प्रमाणित करता है?","ans":"ऊन एवं ऊनी वस्त्रों की","e":"🧶","ex":"वूल = ऊन, इसलिए वूलमार्क = ऊन और ऊनी कपड़े।","img":"shawl","steps":[{"say":"प्रश्न 5। वूलमार्क किसकी गुणवत्ता को प्रमाणित करता है?","c":"q","a":"091563de3778","af":"60c0c951abc3","d":6.552,"df":6.36},{"say":"सोचिए, और उत्तर लिखिए।","th":4,"a":"1d4532860e46","af":"e3e52175ff79","d":3.192,"df":3.456},{"say":"उत्तर है — ऊन एवं ऊनी वस्त्रों की।","c":"rev","fx":"chime","a":"6a9caf495ee1","af":"372aa75bc804","d":3.936,"df":3.84},{"say":"वूल यानी ऊन — इसलिए वूलमार्क ऊन और ऊनी कपड़ों की गुणवत्ता बताता है।","c":"ex","h":1.2,"a":"13fe6db8c816","af":"28a85606ef94","d":7.104,"df":6.84}],"ch":6},{"type":"key","title":"एक शब्द / वाक्य — उत्तर-सूची","sub":"अपनी कॉपी से मिलाइए","items":[["1","उपभोक्ता"],["2","24 दिसम्बर"],["3","वर्ष 2005 में"],["4","स्वर्ण आभूषणों की"],["5","ऊन एवं ऊनी वस्त्रों की"]],"steps":[{"say":"एक बार पूरी उत्तर-सूची देख लीजिए, और अपनी कॉपी से मिलाइए।","c":"a","h":5,"a":"6d14efe4224f","af":"1291dbe97745","d":6.096,"df":6.24}],"ch":6},{"type":"chapter","n":7,"title":"अति लघु उत्तरीय प्रश्न","sub":"8 प्रश्न · 2–3 वाक्यों में उत्तर","icon":"📝","steps":[{"say":"अब अति लघु उत्तरीय प्रश्न। इनके उत्तर दो-तीन वाक्यों में लिखे जाते हैं।","c":"a","fx":"ch","a":"3484598570c4","af":"1ce7e129e981","d":7.824,"df":7.128},{"say":"स्क्रीन पर परीक्षा में लिखने लायक उत्तर दिखेगा, और मैं उसे उदाहरण के साथ समझाऊँगा।","h":0.8,"sayF":"स्क्रीन पर परीक्षा में लिखने लायक उत्तर दिखेगा, और मैं उसे उदाहरण के साथ समझाऊँगी।","a":"3729b451c705","af":"0f404b626326","d":7.776,"df":7.68}],"ch":7},{"type":"qa","label":"प्रश्न 1","q":"उपभोक्ता शोषण से क्या आशय है?","alt":[],"tag":null,"layout":"list","lead":"उपभोक्ता शोषण से आशय है कि उपभोक्ताओं को—","items":[{"t":"कम वजन तौलना","e":"⚖️","img":"scale","x":"कम वजन तौलना, या कम मात्रा में वस्तु देना।","ex":"1 किलो के पैसे लेकर 900 ग्राम सामान देना","n":"1","exc":false},{"t":"अधिक कीमत वसूलना","e":"💰","x":"निर्धारित कीमत से अधिक कीमत वसूलना।","vis":{"k":"mrp","mrp":"20","ask":"25"},"n":"2","exc":false},{"t":"मिलावटी एवं दोषपूर्ण वस्तुएँ बेचना","e":"🧪","img":"lacto","x":"मिलावटी एवं दोषपूर्ण (खराब) वस्तुएँ बेचना।","ex":"दूध में पानी, मिर्च पाउडर में रंग","n":"3","exc":false},{"t":"भ्रमित विज्ञापन से गुमराह करना","e":"📺","img":"sale","x":"भ्रमित विज्ञापन देकर उपभोक्ताओं को गुमराह करना आदि।","ex":"“7 दिन में लंबाई बढ़ाइए!” जैसे झूठे दावे","n":"4","exc":false}],"tip":"उत्तर में ये चारों बिंदु लिखिए और अंत में “आदि” लिख दीजिए।","steps":[{"say":"प्रश्न 1। उपभोक्ता शोषण से क्या आशय है?","c":"q","a":"3efd66faeaca","af":"a9c4303d0d3b","d":5.76,"df":5.448},{"say":"जब विक्रेता या उत्पादक, उपभोक्ता को किसी भी तरह ठगते हैं, तो उसे उपभोक्ता शोषण कहते हैं। इसके चार मुख्य रूप हैं।","c":"lead","a":"96ad06ecb873","af":"2ebe7b47a974","d":12.024,"df":11.784},{"say":"पहला — कम वजन तौलना। जैसे एक किलो के पैसे लेकर नौ सौ ग्राम सामान देना।","c":"i0","a":"499d2b183614","af":"425bcf4988fd","d":8.016,"df":8.448},{"say":"दूसरा — अधिक कीमत वसूलना। जैसे बीस रुपये एम आर पी वाली पानी की बोतल के पच्चीस रुपये लेना।","c":"i1","a":"366e17218300","af":"423756c8583d","d":9.6,"df":9.936},{"say":"तीसरा — मिलावटी और खराब वस्तुएँ बेचना। जैसे दूध में पानी, या मिर्च पाउडर में रंग मिलाना।","c":"i2","a":"f70fa93cbf78","af":"be34159fd312","d":9.072,"df":9.672},{"say":"और चौथा — भ्रामक विज्ञापन देकर गुमराह करना। जैसे, सात दिन में लंबाई बढ़ाइए — ऐसे झूठे दावे।","c":"i3","a":"93c9c4a5f51b","af":"1127e8761b8e","d":9.888,"df":10.656},{"say":"परीक्षा में ये चारों बिंदु लिखिए, और अंत में आदि शब्द लिख दीजिए।","c":"tip","h":2,"a":"c253c3c5244c","af":"f35d8bc58691","d":6.12,"df":6.312}],"ch":7},{"type":"qa","label":"प्रश्न 2","q":"उपभोक्ता शोषण के दो प्रकार बताइए।","alt":[],"tag":null,"layout":"list","lead":null,"items":[{"t":"ऊँची कीमतें","e":"💰","vis":{"k":"mrp","mrp":"40","ask":"50"},"x":"प्रायः दुकानदार निर्धारित फुटकर कीमत से अधिक मनमानी कीमत ले लेते हैं।","n":"1","exc":false},{"t":"मिलावट एवं अशुद्धता","e":"🧪","ex":"चावल में कंकड़ · दूध में पानी","img":"lacto","x":"मिलावट का आशय है वस्तु में कुछ सस्ती वस्तु को मिला देना। इससे कई बार उपभोक्ता के स्वास्थ्य को हानि होती है।","n":"2","exc":true}],"tip":null,"steps":[{"say":"प्रश्न 2। उपभोक्ता शोषण के दो प्रकार बताइए।","c":"q","a":"b79db2249a28","af":"8e94d885412e","d":5.64,"df":5.856},{"say":"पहला प्रकार — ऊँची कीमतें। हर पैकेट पर अधिकतम खुदरा मूल्य, यानी एम आर पी, छपा होता है। फिर भी कई दुकानदार उससे ज़्यादा पैसे ले लेते हैं।","c":"i0","a":"05c30881399c","af":"72ad495a5637","d":14.856,"df":14.448},{"say":"जैसे किसी बिस्कुट के पैकेट पर चालीस रुपये लिखा है, और दुकानदार पचास रुपये माँगे — तो यह शोषण है।","a":"517f6c47fbb2","af":"2878dc7d2200","d":9.288,"df":9.384},{"say":"दूसरा प्रकार — मिलावट और अशुद्धता। ज़्यादा मुनाफे के लिए अच्छी वस्तु में कोई सस्ती चीज़ मिला दी जाती है।","c":"i1","a":"181db6ed2f27","af":"8c08f6a4f925","d":10.368,"df":10.488},{"say":"जैसे चावल में सफेद कंकड़, या दूध में पानी। ऐसी मिलावट से हमारे स्वास्थ्य को भी नुकसान होता है।","c":"i1x","h":1.5,"a":"4bc314c9faa8","af":"853c6450ac8b","d":9.912,"df":9.816}],"ch":7},{"type":"qa","label":"प्रश्न 3","q":"सिनेमा की टिकट को उसकी निर्धारित कीमत से अधिक कीमत पर बेचना क्या कहलाता है?","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"टिकट की कालाबाजारी द्वारा उपभोक्ता का शोषण।","e":"🎟️","cap":"टिकट की कालाबाज़ारी","img":"cinema","ex":"₹150 का टिकट → ₹400 में","exc":true}],"tip":null,"steps":[{"say":"प्रश्न 3। सिनेमा की टिकट को उसकी निर्धारित कीमत से अधिक कीमत पर बेचना क्या कहलाता है?","c":"q","a":"7bf02574570a","af":"d2408bd89ccb","d":9.048,"df":8.832},{"say":"जब किसी नई फ़िल्म के टिकट खिड़की पर खत्म बता दिए जाते हैं, और वही टिकट बाहर ऊँचे दामों पर बेचे जाते हैं — इसे कालाबाज़ारी कहते हैं।","c":"i0","a":"2514bc6f1051","af":"0546a4e07181","d":11.616,"df":11.64},{"say":"जैसे डेढ़ सौ रुपये का टिकट चार सौ रुपये में बेचना। तो उत्तर है — टिकट की कालाबाज़ारी द्वारा उपभोक्ता का शोषण।","c":"i0x","h":1.5,"a":"ec55d1a50cad","af":"cdf6e0c04413","d":10.296,"df":10.824}],"ch":7},{"type":"qa","label":"प्रश्न 4","q":"वस्तु के सम्बन्ध में सीमित जानकारी प्राप्त होने का क्या परिणाम होता है?","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"वैश्वीकरण के इस युग में बाजार अनेक प्रकार के उत्पादों से भरा पड़ा है।","e":"🏬","cap":"बाज़ार में अनगिनत उत्पाद","img":"hyper","exc":false},{"x":"उत्पादक उत्पादन करने हेतु स्वतन्त्र है। गुणवत्ता एवं मूल्य निर्धारण के कोई निश्चित नियम नहीं हैं।","e":"🏭","cap":"उत्पादक स्वतंत्र","exc":false},{"x":"वस्तु के अनेक पहलुओं, जैसे— मूल्य, गुण, संरचना, प्रयोग की शर्तें, क्रय के नियम आदि की उपयुक्त एवं पूर्ण जानकारी का अभाव होता है।","e":"🔍","cap":"पूरी जानकारी नहीं मिलती","exc":false},{"x":"अतः उपभोक्ता गलत चुनाव करके अपना आर्थिक नुकसान कर बैठते हैं।","e":"📉","cap":"गलत चुनाव = आर्थिक नुकसान","ex":"बिना जाँचे सस्ता चार्जर खरीदा — दो दिन में खराब!","exc":true}],"tip":null,"steps":[{"say":"प्रश्न 4। वस्तु के सम्बन्ध में सीमित जानकारी प्राप्त होने का क्या परिणाम होता है?","c":"q","a":"d05eb30c9255","af":"0ba769368e7f","d":8.112,"df":8.016},{"say":"आज वैश्वीकरण का युग है। बाज़ार में एक ही वस्तु के सैकड़ों ब्रांड मौजूद हैं।","c":"i0","a":"21f9f4ee31b6","af":"0e686f4c7b85","d":8.664,"df":7.8},{"say":"उत्पादक कुछ भी बनाने के लिए स्वतंत्र हैं, और गुणवत्ता तथा मूल्य तय करने के कोई पक्के नियम नहीं होते।","c":"i1","a":"6ec6f3db6db3","af":"7f73d12f3c5c","d":8.952,"df":8.568},{"say":"ऐसे में उपभोक्ता को वस्तु की कीमत, गुण, बनावट, उपयोग की शर्तें और खरीदने के नियम — इनकी पूरी जानकारी नहीं मिल पाती।","c":"i2","a":"999fe1902c12","af":"4b714f2df48b","d":10.296,"df":11.568},{"say":"परिणाम यह होता है कि उपभोक्ता गलत चुनाव कर बैठता है, और उसे आर्थिक नुकसान होता है।","c":"i3","a":"067baa5d94fa","af":"4c49526cbed1","d":8.472,"df":8.016},{"say":"जैसे कोई बिना जानकारी के सस्ता चार्जर खरीद ले, और वह दो दिन में खराब हो जाए। इसलिए खरीदने से पहले पूरी जानकारी लेना ज़रूरी है।","c":"i3x","h":1.5,"a":"cbe52e14014a","af":"9a5dbdd222a2","d":12.576,"df":12.768}],"ch":7},{"type":"qa","label":"प्रश्न 5","q":"एकाधिकार क्या है?","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"एकाधिकार का आशय है किसी वस्तु के उत्पादन एवं वितरण पर किसी एक उत्पादक या एक उत्पादक समूह का अधिकार होना।","e":"🏭👑","cap":"एक + अधिकार = एकाधिकार","exc":false},{"x":"एकाधिकार की स्थिति में उत्पादक कीमतों एवं वस्तु की गुणवत्ता तथा उपलब्धता के सम्बन्ध में मनमानी करते हैं।","e":"🤷","cap":"ग्राहक के पास दूसरा विकल्प नहीं","img":"mill","ex":"गाँव में एक ही आटा चक्की हो, तो वह जो चाहे दाम ले","exc":true},{"x":"फलतः वे उपभोक्ताओं का शोषण करने में सफल हो जाते हैं।","e":"😟","cap":"परिणाम — उपभोक्ता का शोषण","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 5। एकाधिकार क्या है?","c":"q","a":"3b26d106ef50","af":"d3f91b62ed76","d":4.896,"df":4.68},{"say":"एकाधिकार का अर्थ है — एक का अधिकार। जब किसी वस्तु को बनाने और बेचने पर केवल एक उत्पादक, या एक ही समूह का नियंत्रण हो, तो उसे एकाधिकार कहते हैं।","c":"i0","a":"6cd5ffb4a549","af":"3472e6709538","d":14.472,"df":14.424},{"say":"ऐसे में ग्राहक के पास कोई दूसरा विकल्प नहीं होता, इसलिए उत्पादक कीमत, गुणवत्ता और उपलब्धता में मनमानी करते हैं।","c":"i1","a":"d67ebacbc7c9","af":"d58d1837642e","d":10.488,"df":10.32},{"say":"सोचिए, अगर गाँव में एक ही आटा चक्की हो, तो वह जितना चाहे पैसा ले सकती है, और जैसा चाहे वैसा आटा दे सकती है।","c":"i1x","a":"2052c154516e","af":"fc82d7248d6d","d":10.728,"df":10.92},{"say":"इस तरह एकाधिकार वाले उत्पादक उपभोक्ताओं का शोषण करने में सफल हो जाते हैं।","c":"i2","h":1.5,"a":"1d0bc7427f49","af":"2f2707b0cff0","d":7.56,"df":6.768}],"ch":7},{"type":"qa","label":"प्रश्न 6","q":"कालाबाजारी किसे कहते हैं?","alt":[],"tag":"2022","layout":"text","lead":null,"items":[{"x":"जब उत्पादक एवं व्यापारी आवश्यक वस्तुओं की जमाखोरी कर लेते हैं तो इन वस्तुओं का मूल्य बाजार में बढ़ जाता है।","vis":{"k":"flow","s":["📦 जमाखोरी","📉 बाज़ार में कमी","📈 ऊँचे दाम","🕶️ कालाबाज़ारी"],"hl":1},"exc":false},{"x":"विवशतापूर्ण उपभोक्ताओं को इन्हीं ऊँचे मूल्यों पर वस्तुओं को खरीदना पड़ता है","vis":{"k":"flow","s":["📦 जमाखोरी","📉 बाज़ार में कमी","📈 ऊँचे दाम","🕶️ कालाबाज़ारी"],"hl":2},"exc":false},{"x":"और यदि सरकार इन वस्तुओं की राशनिंग कर देती है तो यही वस्तुएँ काले बाजार में बिकने के लिए आ जाती हैं, इसे ही कालाबाजारी कहते हैं।","vis":{"k":"flow","s":["📦 जमाखोरी","📉 बाज़ार में कमी","📈 ऊँचे दाम","🕶️ कालाबाज़ारी"],"hl":3},"exc":false}],"tip":null,"steps":[{"say":"प्रश्न 6। कालाबाजारी किसे कहते हैं?","c":"q","a":"f6c7e833492b","af":"ff730a10b4fa","d":5.28,"df":4.944},{"say":"यह प्रश्न 2022 की परीक्षा में आ चुका है। ध्यान से समझिए।","a":"2042caa45f01","af":"71666f16f9c9","d":7.488,"df":7.128},{"say":"सबसे पहले होती है जमाखोरी — यानी व्यापारी ज़रूरी चीज़ें गोदाम में छिपाकर जमा कर लेते हैं। बाज़ार में माल कम हो जाता है, और दाम बढ़ जाते हैं।","c":"i0","a":"45b2be11e442","af":"882ec3832ead","d":13.944,"df":12.96},{"say":"उपभोक्ता मजबूर होता है। उसे ज़रूरी चीज़ खरीदनी ही है, इसलिए वह ऊँचे दाम चुकाता है।","c":"i1","a":"6a37220f716c","af":"688fb04cfaf4","d":9.792,"df":8.928},{"say":"और जब सरकार इन चीज़ों की राशनिंग करती है — यानी हर व्यक्ति के लिए सीमित मात्रा तय कर देती है — तब यही छिपाई हुई चीज़ें चोरी-छिपे ऊँचे दामों पर बिकने लगती हैं। इसे ही कालाबाज़ारी कहते हैं।","c":"i2","h":1.5,"a":"f3486dc7cc8f","af":"54005a97e2c7","d":17.448,"df":16.2}],"ch":7},{"type":"qa","label":"प्रश्न 7","q":"उपभोक्ता शिक्षा से क्या अभिप्राय है?","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"उपभोक्ता अपनी सीमित आय से अधिकतम सन्तुष्टि प्राप्त कर सके और बाजार में व्याप्त बुराइयों से अपने आपको शोषण से बचा सके।","e":"🎓","cap":"कम पैसे में ज़्यादा संतुष्टि","exc":false},{"x":"उपभोक्ता शिक्षा से उन्हें ऐसा ज्ञान प्राप्त होगा जिससे उनमें वस्तुओं को गुण-दोषों के आधार पर परखने की क्षमता पैदा होगी","e":"🔍","cap":"गुण-दोष परखने की क्षमता","img":"rice","ex":"दो साबुनों की कीमत, वज़न और गुणवत्ता की तुलना करके बेहतर चुनना","exc":false},{"x":"और इस ज्ञान से वे उचित समय पर उचित वस्तुएँ क्रय कर सकेंगे।","e":"✅","cap":"सही समय · सही वस्तु · सही दाम","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 7। उपभोक्ता शिक्षा से क्या अभिप्राय है?","c":"q","a":"4eea920a7490","af":"7a12fc0f779c","d":6.0,"df":5.904},{"say":"उपभोक्ता शिक्षा का उद्देश्य है कि उपभोक्ता अपनी सीमित आय से अधिकतम संतुष्टि पा सके, और बाज़ार की बुराइयों से खुद को शोषण से बचा सके।","c":"i0","a":"bb731076fdfc","af":"4c01751d59cb","d":11.904,"df":12.168},{"say":"इस शिक्षा से उपभोक्ता वस्तुओं को उनके गुण और दोष के आधार पर परखना सीखता है। जैसे — दो साबुनों की कीमत, वज़न और गुणवत्ता की तुलना करके बेहतर साबुन चुनना।","c":"i1","a":"fdda9732a212","af":"eff8afd2abb5","d":14.616,"df":14.856},{"say":"और इस ज्ञान से वह सही समय पर, सही वस्तु, सही दाम पर खरीद पाता है।","c":"i2","h":1.5,"a":"0c64969d2432","af":"c239ee7b19f2","d":7.176,"df":7.08}],"ch":7},{"type":"qa","label":"प्रश्न 8","q":"सूचना का अधिकार क्या है?","alt":[],"tag":"2022, 26","layout":"text","lead":null,"items":[{"x":"भारत सरकार ने वर्ष 2005 को सूचना प्राप्त करने का अधिकार (राइट टू इन्फॉर्मेशन) के नाम से जानने वाला कानून बनाया है।","e":"📄","cap":"RTI — 2005","exc":false},{"x":"यह कानून सरकारी विभागों के कार्य-कलापों की सभी सूचनाएँ पाने के अधिकार को सुनिश्चित करता है।","e":"🏛️","cap":"सरकारी कामकाज की जानकारी","img":"govt","ex":"गाँव की सड़क के लिए कितना पैसा आया, और कहाँ खर्च हुआ?","exc":true}],"tip":null,"steps":[{"say":"प्रश्न 8। सूचना का अधिकार क्या है?","c":"q","a":"2d61706a5d14","af":"26ede89d4de8","d":5.4,"df":5.136},{"say":"यह प्रश्न परीक्षा में दो बार पूछा जा चुका है — 2022 और 2026 में।","a":"c50b90e49df9","af":"f20b8080c898","d":7.656,"df":8.064},{"say":"भारत सरकार ने सन् 2005 में सूचना का अधिकार कानून बनाया, जिसे अंग्रेज़ी में राइट टू इन्फॉर्मेशन, यानी आर टी आई कहते हैं।","c":"i0","a":"3453da1f9c50","af":"b9ce87d04bdb","d":11.736,"df":11.4},{"say":"इस कानून से कोई भी नागरिक सरकारी विभागों से उनके कामकाज की जानकारी माँग सकता है।","c":"i1","a":"9343c830a10f","af":"364fda78f84c","d":8.016,"df":7.584},{"say":"जैसे — आपके गाँव की सड़क के लिए कितना पैसा आया, और वह कहाँ खर्च हुआ। एक अतिरिक्त जानकारी — विभाग को आमतौर पर तीस दिन के भीतर जवाब देना होता है।","c":"i1x","h":1.5,"a":"ef3d8a068e40","af":"394dd11a91cd","d":13.992,"df":14.352}],"ch":7},{"type":"chapter","n":8,"title":"लघु उत्तरीय प्रश्न","sub":"4 प्रश्न · 5–6 वाक्यों में उत्तर","icon":"📗","steps":[{"say":"अब लघु उत्तरीय प्रश्न। इनके उत्तर थोड़े विस्तार से, लगभग पाँच-छह वाक्यों में लिखे जाते हैं।","c":"a","fx":"ch","h":0.8,"a":"a6f53359bb24","af":"294a037df5fd","d":9.48,"df":8.904}],"ch":8},{"type":"qa","label":"प्रश्न 1","q":"उपभोक्ता जागरूकता का आशय उदाहरणों द्वारा स्पष्ट कीजिए।","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"पूँजीवाद एवं वैश्वीकरण के इस युग में प्रत्येक उत्पादक का प्रमुख उद्देश्य अपने लाभ को अधिकतम करना होता है। उत्पादक हर सम्भव तरीके से अपने उत्पाद की बिक्री बढ़ाने में लगे हुए हैं।","e":"🏭💰","cap":"उत्पादक का लक्ष्य — अधिकतम लाभ","img":"sale","exc":false},{"x":"अतः अपने उद्देश्य की पूर्ति करते हुए वे उपभोक्ताओं के पक्ष को भूल जाते हैं और उनका शोषण करते हैं। उदाहरण के लिये— कम वजन तौलना, अधिक कीमत वसूलना, मिलावटी एवं दोषपूर्ण वस्तुएँ बेचना, भ्रमित विज्ञापन देकर उपभोक्ताओं को गुमराह करना आदि।","e":"⚖️💸🧪","cap":"मुनाफे की दौड़ में उपभोक्ता का शोषण","img":"scale","exc":false},{"x":"इस प्रकार उपभोक्ता बाजार में ठगा न जा सके इसके लिए उसे जागरूक बनाना आवश्यक है। इस प्रकार उपभोक्ता जागरूकता से आशय उपभोक्ता का अपने अधिकारों एवं कर्त्तव्यों के प्रति जागरूक करने से है।","e":"💡","cap":"जागरूकता = अधिकार + कर्त्तव्य","ex":"जागरूक ग्राहक MRP देखता है, बिल माँगता है, मानक चिह्न और अंतिम तिथि जाँचता है","exc":true}],"tip":null,"steps":[{"say":"प्रश्न 1। उपभोक्ता जागरूकता का आशय उदाहरणों द्वारा स्पष्ट कीजिए।","c":"q","a":"6bf5f054c79e","af":"52eb790e46f3","d":7.152,"df":7.464},{"say":"आज के पूँजीवाद और वैश्वीकरण के युग में हर उत्पादक का मुख्य लक्ष्य है — ज़्यादा से ज़्यादा मुनाफा कमाना। इसके लिए वे हर तरीके से अपनी बिक्री बढ़ाना चाहते हैं।","c":"i0","a":"eaf7c3cd00ad","af":"13c386bdeffe","d":14.376,"df":13.848},{"say":"मुनाफे की इस दौड़ में वे उपभोक्ता के हित को भूल जाते हैं, और उसका शोषण करते हैं। उदाहरण — कम तौलना, ज़्यादा कीमत लेना, मिलावटी सामान बेचना, और झूठे विज्ञापनों से गुमराह करना।","c":"i1","a":"04435abb6cde","af":"447dde3d1fe1","d":16.752,"df":17.04},{"say":"इसलिए उपभोक्ता को जागरूक बनाना ज़रूरी है, ताकि वह बाज़ार में ठगा न जाए। उपभोक्ता जागरूकता का अर्थ है — उपभोक्ता को अपने अधिकारों और कर्तव्यों के प्रति सचेत करना।","c":"i2","a":"2ec1e1a27424","af":"3d75a47187b9","d":14.952,"df":15.192},{"say":"उदाहरण के लिए, एक जागरूक ग्राहक एम आर पी देखता है, बिल माँगता है, मानक चिह्न देखता है, और अंतिम तिथि जाँचता है।","c":"i2x","h":1.5,"a":"774ebaf78ec7","af":"7172386c3097","d":11.016,"df":10.464}],"ch":8},{"type":"qa","label":"प्रश्न 2","q":"उपभोक्ता जागरूकता अराजकता तथा हानिकारक उपभोग पर रोक लगाने में किस प्रकार सहायक है?","alt":[],"tag":null,"layout":"list","lead":"उपभोक्ता की जागरूकता हानिकारक उपभोग तथा अराजकता पर नियन्त्रण लगाने में निम्न प्रकार सहायक है—","items":[{"t":"हानिकारक वस्तुओं के उपभोग पर रोक","e":"🚭","img":"tobacco","x":"बाजार में अनेक ऐसी वस्तुएँ भी उपलब्ध रहती हैं जो कुछ उपभोक्ताओं को हानि पहुँचाती हैं। उदाहरण के लिए, सिगरेट, तम्बाकू, शराब आदि को लिया जा सकता है। उपभोक्ता शिक्षा एवं जागरूकता ऐसी वस्तुओं को न खरीदने की प्रेरणा देती है।","n":"1","exc":false},{"t":"अराजकता पर नियन्त्रण","e":"👨‍👩‍👧‍👦","x":"समाज में प्रत्येक व्यक्ति उपभोक्ता होता है। अतः यदि उपभोक्ता जागरूक एवं विवेकशील है तब सम्पूर्ण समाज भी स्वस्थ और अपने अधिकारों के प्रति सचेत हो जाता है। ऐसी स्थिति में समाज में अराजकता पर नियन्त्रण रहता है।","n":"2","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 2। उपभोक्ता जागरूकता अराजकता तथा हानिकारक उपभोग पर रोक लगाने में किस प्रकार सहायक है?","c":"q","a":"2ec41c45cc64","af":"99ed4b08407d","d":9.96,"df":9.624},{"say":"उपभोक्ता की जागरूकता दो तरह से सहायक है।","c":"lead","a":"9e4619ce1053","af":"15d876dc62dd","d":4.968,"df":4.536},{"say":"पहला — हानिकारक वस्तुओं के उपभोग पर रोक। बाज़ार में सिगरेट, तंबाकू, शराब जैसी चीज़ें भी बिकती हैं, जो स्वास्थ्य को नुकसान पहुँचाती हैं।","c":"i0","a":"654da2ea5733","af":"3c1e8522b8e9","d":13.104,"df":13.704},{"say":"जागरूक उपभोक्ता जानता है कि इनके पैकेट पर भी चेतावनी लिखी होती है। इसलिए वह इन्हें खरीदता ही नहीं।","a":"23cdb1ea43cc","af":"b9cdb6f5fe8a","d":10.488,"df":9.84},{"say":"दूसरा — अराजकता पर नियंत्रण। अराजकता का अर्थ है — अव्यवस्था, यानी जब कोई नियम न माने।","c":"i1","a":"6a60abe6bd38","af":"1354261dc9ea","d":9.072,"df":9.984},{"say":"समाज में हर व्यक्ति उपभोक्ता है। अगर सभी जागरूक और समझदार होंगे, तो कोई उन्हें आसानी से ठग नहीं पाएगा। पूरा समाज स्वस्थ और अपने अधिकारों के प्रति सचेत रहेगा, और अव्यवस्था नहीं फैलेगी।","h":1.5,"a":"f72dc932640b","af":"c20c336e8aa8","d":18.504,"df":18.792}],"ch":8},{"type":"qa","label":"प्रश्न 3","q":"आई. एस. आई. क्या है?","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"भारत सरकार ने कुछ ऐसी संस्थाओं का गठन किया है जो वस्तुओं की गुणवत्ता को प्रमाणित करती हैं।","e":"🏛️","cap":"गुणवत्ता प्रमाणित करने वाली संस्थाएँ","exc":false},{"x":"औद्योगिक तथा उपभोक्ता वस्तुओं के लिए आई. एस. आई. चिह्न दिया गया है।","vis":{"k":"badge","m":"ISI"},"cap":"औद्योगिक एवं उपभोक्ता वस्तुएँ","img":"fan","ex":"पंखा, प्रेस, हेलमेट, प्रेशर कुकर","exc":false},{"x":"धोखाधड़ी से बचने के लिए उपभोक्ताओं को इस चिह्न वाली वस्तुओं का प्रयोग करना चाहिए।","e":"✅","cap":"ISI चिह्न देखकर ही खरीदें","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 3। आई. एस. आई. क्या है?","c":"q","a":"792d231be851","af":"1b37af314d8a","d":5.064,"df":4.488},{"say":"भारत सरकार ने कुछ ऐसी संस्थाएँ बनाई हैं, जो वस्तुओं की गुणवत्ता जाँचकर उसे प्रमाणित करती हैं। आज यह काम भारतीय मानक ब्यूरो, यानी बी आई एस, करता है।","c":"i0","a":"f4006954c1c7","af":"4c3280ca933a","d":15.12,"df":14.184},{"say":"औद्योगिक और उपभोक्ता वस्तुओं के लिए आई एस आई चिह्न दिया जाता है। जैसे — पंखा, प्रेस, हेलमेट और प्रेशर कुकर।","c":"i1","a":"fd93eca8a6b9","af":"f254de2ebc5e","d":10.992,"df":11.112},{"say":"धोखाधड़ी से बचने के लिए हमें आई एस आई चिह्न वाली वस्तुएँ ही खरीदनी चाहिए।","c":"i2","h":1.5,"a":"3d647d4e7570","af":"9b5060b3c001","d":7.032,"df":7.008}],"ch":8},{"type":"qa","label":"प्रश्न 4","q":"क्षतिपूर्ति का अधिकार क्या है? उदाहरण द्वारा स्पष्ट कीजिए।","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"क्षतिपूर्ति का अधिकार— उपभोक्ता को अनुचित सौदेबाजी और शोषण के विरुद्ध क्षतिपूर्ति निवारण का अधिकार है।","e":"⚖️","cap":"क्षति (नुकसान) + पूर्ति (भरपाई)","exc":false},{"x":"उदाहरण— एक व्यक्ति केरल के एक निजी चिकित्सालय में टॉन्सिल निकलवाने के लिए भर्ती हुआ। एक ई.एन.टी. सर्जन ने सामान्य बेहोशी की दवा देकर टॉन्सिल निकालने के लिए ऑपरेशन किया।","e":"🏥","cap":"केरल का एक सच्चा मामला","img":"ot","exc":false},{"x":"अनुचित बेहोशी के कारण व्यक्ति में दिमागी असामान्यता के लक्षण आ गए, जिसके कारण वह जीवन भर के लिए अपंग हो गया।","e":"😔","cap":"लापरवाही से भारी नुकसान","exc":false},{"x":"उपभोक्ता निवारण समिति ने अस्पताल को चिकित्सा में लापरवाही का दोषी पाया और क्षतिपूर्ति देने का निर्देश दिया।","e":"👨‍⚖️","cap":"अस्पताल दोषी — मुआवज़े का आदेश","exc":false},{"x":"इस प्रकार स्पष्ट है कि यदि एक उपभोक्ता को कोई क्षति पहुँचाई जाती है तो उसे क्षति की मात्रा के आधार पर क्षतिपूर्ति पाने का अधिकार होता है।","e":"✅","cap":"जितना नुकसान, उसी आधार पर मुआवज़ा","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 4। क्षतिपूर्ति का अधिकार क्या है? उदाहरण द्वारा स्पष्ट कीजिए।","c":"q","a":"fe2eedc6da90","af":"3d81f5ba473a","d":8.568,"df":8.472},{"say":"क्षति का अर्थ है नुकसान, और पूर्ति का अर्थ है उसे पूरा करना। यानी, अगर उपभोक्ता को धोखे या शोषण से नुकसान हुआ है, तो उसे उस नुकसान की भरपाई, यानी मुआवज़ा पाने का अधिकार है।","c":"i0","a":"443c548e2751","af":"117e31c0596c","d":16.968,"df":17.424},{"say":"अब एक सच्चा उदाहरण। केरल में एक व्यक्ति टॉन्सिल का ऑपरेशन कराने एक निजी अस्पताल में भर्ती हुआ। नाक, कान, गले के डॉक्टर, यानी ई एन टी सर्जन ने, उसे बेहोशी की दवा देकर ऑपरेशन किया।","c":"i1","a":"b4c767f30038","af":"53ad3c44895a","d":17.88,"df":18.408},{"say":"लेकिन बेहोशी की दवा सही तरीके से नहीं दी गई। इससे उसके दिमाग पर बुरा असर पड़ा, और वह जीवन भर के लिए अपंग हो गया।","c":"i2","a":"c71262fd59c5","af":"be9ae1e9c852","d":11.304,"df":11.352},{"say":"परिवार ने उपभोक्ता अदालत में शिकायत की। अदालत ने अस्पताल को इलाज में लापरवाही का दोषी पाया, और मुआवज़ा देने का आदेश दिया।","c":"i3","a":"12e37889a9f8","af":"406a5038456f","d":12.024,"df":12.456},{"say":"इससे स्पष्ट है कि अगर किसी उपभोक्ता को नुकसान पहुँचाया जाए, तो नुकसान की मात्रा के आधार पर उसे क्षतिपूर्ति मिलती है। ध्यान दीजिए — डॉक्टर और अस्पताल की सेवा भी उपभोक्ता कानून के दायरे में आती है।","c":"i4","h":1.5,"a":"b32d57374635","af":"dcf4b5164e1a","d":18.264,"df":18.0}],"ch":8},{"type":"chapter","n":9,"title":"दीर्घ उत्तरीय प्रश्न","sub":"4 प्रश्न · बिंदुवार उत्तर लिखें","icon":"📚","steps":[{"say":"अब दीर्घ उत्तरीय प्रश्न। ये सबसे ज़्यादा अंकों वाले प्रश्न हैं।","c":"a","fx":"ch","a":"662571f2407b","af":"d3a720976f11","d":7.08,"df":6.624},{"say":"इनके उत्तर बिंदुवार, यानी पॉइंट बनाकर लिखिए — पहले एक छोटी भूमिका, फिर हर बिंदु का शीर्षक, और फिर उसकी व्याख्या।","h":0.8,"a":"b1579352dfed","af":"f062ea07585c","d":10.344,"df":11.232}],"ch":9},{"type":"qa","label":"प्रश्न 1","q":"उपभोक्ता जागरूकता की आवश्यकता एवं महत्त्व बताइए।","alt":["उपभोक्ता जागरूकता का महत्त्व चार बिन्दुओं में लिखिए। (2022)"],"tag":"2022","layout":"list","lead":null,"items":[{"t":"भूमिका","nonum":true,"e":"🛒","x":"अधिकांशतः उपभोक्ता को बाजार में सही वस्तुएँ एवं सेवाएँ प्राप्त नहीं होती हैं। उससे बहुत ही अधिक कीमत ले ली जाती है या मिलावटी तथा कम गुणवत्ता वाली वस्तुएँ बेच दी जाती हैं। परिणामस्वरूप यह आवश्यक है कि उसे जागरूक किया जाए।","n":"","exc":false},{"t":"बचत को प्रोत्साहन","e":"🐷","img":"sale","ex":"“एक के साथ एक मुफ़्त” देखकर बेकार चीज़ न खरीदना","x":"जागरूकता व्यक्तियों को फिजूलखर्ची तथा अपव्यय से रोकती है और उसे सही निर्णय लेने की प्रेरणा देती है। ऐसे उपभोक्ता सेल, छूट, मुफ्त उपहार, आकर्षक पैकिंग आदि के लालच में नहीं फँसते। इससे वे अपनी आय का सही उपयोग करने एवं अधिक बचत करने में सफल रहते हैं।","n":"1","exc":true},{"t":"हानिकारक वस्तुओं के उपयोग पर रोक","e":"🚭","img":"tobacco","x":"बाजार में अनेक ऐसी वस्तुएँ भी उपलब्ध रहती हैं जो कुछ उपभोक्ताओं को हानि पहुँचाती हैं। उदाहरण के लिए, सिगरेट, शराब, तम्बाकू आदि को लिया जा सकता है। उपभोक्ता की जागरूकता एवं शिक्षा ऐसी वस्तुओं को न खरीदने की प्रेरणा देती है। इससे उन्हें बहुत लाभ होता है।","n":"2","exc":false},{"t":"शोषण से बचाव","e":"🛡️","extra":true,"x":"जागरूक उपभोक्ता कम तौल, अधिक कीमत, मिलावट और भ्रामक विज्ञापनों को पहचान लेता है, इसलिए वह बाजार में ठगा नहीं जाता।","n":"3","exc":false},{"t":"जीवन-स्तर में वृद्धि","e":"📈","extra":true,"x":"सही वस्तु, सही कीमत पर खरीदने से उपभोक्ता को अधिकतम संतुष्टि मिलती है और उसका जीवन-स्तर ऊँचा होता है।","n":"4","exc":false}],"tip":"“चार बिन्दु” माँगे जाएँ तो — बचत, हानिकारक वस्तुओं पर रोक, शोषण से बचाव और जीवन-स्तर में वृद्धि लिखें।","steps":[{"say":"प्रश्न 1। उपभोक्ता जागरूकता की आवश्यकता एवं महत्त्व बताइए। अथवा — उपभोक्ता जागरूकता का महत्त्व चार बिन्दुओं में लिखिए। (2022)","c":"q","a":"125c66c2caf5","af":"f1742a647c12","d":14.568,"df":15.288},{"say":"पहले भूमिका लिखिए — कि बाज़ार में अक्सर उपभोक्ता को सही वस्तुएँ नहीं मिलतीं। उससे ज़्यादा कीमत ली जाती है, या मिलावटी और घटिया सामान बेचा जाता है। इसलिए उसे जागरूक बनाना ज़रूरी है।","c":"i0","a":"cf52aab6b354","af":"d3b3958fd5db","d":18.288,"df":17.712},{"say":"पहला बिंदु — बचत को प्रोत्साहन। जागरूक उपभोक्ता फिज़ूलखर्ची नहीं करता। वह सेल, छूट, मुफ़्त उपहार या चमकदार पैकिंग के लालच में नहीं फँसता।","c":"i1","a":"130ee0c09ed0","af":"2deb8e774e89","d":13.8,"df":15.144},{"say":"जैसे, एक के साथ एक मुफ़्त देखकर वह ऐसी चीज़ नहीं खरीदता, जिसकी उसे ज़रूरत ही नहीं। इससे उसकी आय का सही उपयोग होता है, और बचत बढ़ती है।","c":"i1x","a":"1be3ea8c26b7","af":"6ddf39dc07fc","d":14.28,"df":14.376},{"say":"दूसरा बिंदु — हानिकारक वस्तुओं के उपयोग पर रोक। सिगरेट, शराब, तंबाकू जैसी चीज़ें स्वास्थ्य के लिए हानिकारक हैं। जागरूक उपभोक्ता इन्हें नहीं खरीदता, जिससे उसका स्वास्थ्य और पैसा, दोनों बचते हैं।","c":"i2","a":"e66b80b57f63","af":"71eb7ebee38d","d":18.888,"df":20.232},{"say":"अगर परीक्षा में चार बिंदु माँगे जाएँ, तो ये दो अतिरिक्त बिंदु भी लिखिए। तीसरा — शोषण से बचाव। जागरूक उपभोक्ता कम तौल, ज़्यादा कीमत, मिलावट और झूठे विज्ञापनों को पहचान लेता है, इसलिए वह ठगा नहीं जाता।","c":"i3","a":"821fefbea0a8","af":"49e7f2db246d","d":18.912,"df":20.52},{"say":"चौथा — जीवन-स्तर में वृद्धि। जब उपभोक्ता सही दाम पर अच्छी गुणवत्ता की चीज़ें खरीदता है, तो उसे अधिकतम संतुष्टि मिलती है, और उसका जीवन-स्तर ऊँचा होता है।","c":"i4","a":"153e4bf1d3f7","af":"ac24ea2ced46","d":14.76,"df":14.976},{"say":"तो चार बिंदु माँगे जाएँ, तो लिखिए — बचत को प्रोत्साहन, हानिकारक वस्तुओं पर रोक, शोषण से बचाव, और जीवन-स्तर में वृद्धि।","c":"tip","h":2,"a":"5a6922b95367","af":"0b6de5358491","d":10.344,"df":12.12}],"ch":9},{"type":"qa","label":"प्रश्न 2","q":"उत्पादक एवं व्यापारी उपभोक्ताओं का शोषण किस प्रकार करते हैं?","alt":["उपभोक्ता शोषण के किन्हीं पाँच प्रकारों का वर्णन कीजिए।"],"tag":null,"layout":"list","lead":"सामान्यतः उत्पादक एवं व्यापारी उपभोक्ताओं का शोषण अग्रलिखित प्रकार से करते हैं—","items":[{"t":"मिलावट एवं अशुद्धता","e":"🧪","ex":"चावल में कंकड़ · मसालों में रंग · तुअर दाल में खेसरी दाल","vis":{"k":"pair","a":"toor","la":"तुअर दाल ✔","b":"khesari","lb":"खेसरी दाल ✘ (मिलावट)"},"x":"मिलावट का आशय है वस्तु में कुछ सस्ती वस्तु का मिला देना। इससे कई बार उपभोक्ता के स्वास्थ्य को हानि होती है। चावल में सफेद कंकड़, मसालों में रंग, तुअर दाल में खेसरी दाल तथा अन्य महँगे खाद्य पदार्थ में हानिकारक वस्तुओं की मिलावट अधिक लाभ अर्जन के उद्देश्य से की जाती है।","n":"1","exc":true},{"t":"अधिक मूल्य","e":"💰","vis":{"k":"mrp","mrp":"30","ask":"35"},"x":"प्रायः दुकानदार निर्धारित फुटकर कीमत से अधिक मनमानी कीमत ले लेते हैं। अक्सर देखा गया है कि जब हम एक दुकान से महँगी वस्तु खरीद लेते हैं और वही वस्तु दूसरी किसी दुकान में कम कीमत में मिल जाती है। यदि हम अंकित मूल्य दिखाते हैं तो वह कई कारण बता देता है; जैसे— स्थानीय कर आदि।","n":"2","exc":false},{"t":"अनावश्यक शर्तें","e":"📋","img":"lpg","ex":"“गैस कनेक्शन तभी मिलेगा, जब चूल्हा भी हमसे खरीदोगे!”","x":"बैंक, ऋण देने वाली संस्थाएँ आदि उपभोक्ताओं को वित्तीय सेवाएँ देती हैं परन्तु जमाकर्ताओं एवं ऋणदाताओं के साथ बैंक स्टाफ सहयोग नहीं करता। इसी प्रकार गैस कनैक्शन, नई टेलीफोन लाइन, लाइसेन्स शुदा सामान आदि प्राप्त करते समय विक्रेता अनावश्यक शर्तें लगाकर उपभोक्ताओं को परेशान करते हैं।","n":"3","exc":true},{"t":"कृत्रिम अभाव","e":"📦","img":"ration","ex":"दिवाली से पहले चीनी और तेल छिपाकर कमी बताना","x":"कभी-कभी त्योहार, पर्व आदि के समय व्यापारी अनुचित लाभ अर्जित करने के लिए वस्तुओं की जमाखोरी कर वस्तु का कृत्रिम अभाव उत्पन्न कर देते हैं और फिर कालाबाजारी के द्वारा अधिक कीमतें वसूलते हैं।","n":"4","exc":false},{"t":"कम तौल एवं माप","e":"⚖️","extra":true,"img":"scale","x":"दुकानदार तराजू या बाँट में गड़बड़ी करके कम मात्रा में वस्तु देते हैं; जैसे— 1 किलो के स्थान पर 900 ग्राम।","n":"5","exc":false},{"t":"भ्रामक विज्ञापन","e":"📺","extra":true,"x":"झूठे और बढ़ा-चढ़ाकर बनाए गए विज्ञापनों से उपभोक्ताओं को गुमराह करके घटिया वस्तुएँ बेचना।","n":"6","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 2। उत्पादक एवं व्यापारी उपभोक्ताओं का शोषण किस प्रकार करते हैं? अथवा — उपभोक्ता शोषण के किन्हीं पाँच प्रकारों का वर्णन कीजिए।","c":"q","a":"cc403d0c2c71","af":"ad8a45e638a6","d":13.56,"df":13.392},{"say":"उत्तर की शुरुआत ऐसे कीजिए — सामान्यतः उत्पादक एवं व्यापारी, उपभोक्ताओं का शोषण अग्रलिखित प्रकार से करते हैं।","c":"lead","a":"cba6b2d558a8","af":"04fcce9996dc","d":10.392,"df":10.008},{"say":"पहला — मिलावट एवं अशुद्धता। ज़्यादा मुनाफे के लिए महँगी चीज़ में सस्ती चीज़ मिला दी जाती है।","c":"i0","a":"c1e61e07112d","af":"a836ec916375","d":9.576,"df":9.384},{"say":"जैसे चावल में सफेद कंकड़, मसालों में रंग, और तुअर दाल में खेसरी दाल। खेसरी दाल ज़्यादा खाने से पैरों में लकवे जैसी बीमारी तक हो सकती है। इसलिए मिलावट स्वास्थ्य के लिए बहुत खतरनाक है।","c":"i0x","a":"44673cbb8933","af":"5d5d9ca0e234","d":18.024,"df":18.024},{"say":"दूसरा — अधिक मूल्य। दुकानदार छपे हुए मूल्य से ज़्यादा पैसे ले लेते हैं। एक ही चीज़ एक दुकान पर महँगी, और दूसरी पर सस्ती मिलती है।","c":"i1","a":"61bccf17cf4c","af":"d3877d26736a","d":14.016,"df":13.656},{"say":"और जब हम पैकेट पर छपा मूल्य दिखाते हैं, तो दुकानदार बहाने बनाता है — जैसे ठंडा करने का खर्च, या स्थानीय कर। याद रखिए, एम आर पी में सभी कर पहले से शामिल होते हैं।","a":"39c027cc3337","af":"d9865777664f","d":15.768,"df":15.624},{"say":"तीसरा — अनावश्यक शर्तें। कई बार बैंक या ऋण देने वाली संस्थाओं के कर्मचारी ग्राहकों का सहयोग नहीं करते।","c":"i2","a":"bc6f2c19e5e8","af":"cf03aee37923","d":9.744,"df":9.864},{"say":"इसी तरह गैस कनेक्शन या नई टेलीफोन लाइन देते समय विक्रेता बेकार की शर्तें लगाते हैं — जैसे, कनेक्शन तभी मिलेगा, जब चूल्हा भी हमसे खरीदोगे। यह उपभोक्ता को परेशान करना है।","c":"i2x","a":"bb551437d031","af":"96e7b1d15389","d":16.08,"df":16.44},{"say":"चौथा — कृत्रिम अभाव। त्योहारों के समय व्यापारी सामान छिपाकर जमा कर लेते हैं, और बाज़ार में उसकी नकली कमी पैदा कर देते हैं। फिर वही सामान कालाबाज़ारी से ऊँचे दामों पर बेचते हैं।","c":"i3","a":"f36a5e3233f1","af":"1dc5a3a27e26","d":17.376,"df":16.92},{"say":"अगर पाँच प्रकार माँगे जाएँ, तो यह पाँचवाँ बिंदु लिखिए — कम तौल एवं माप। तराज़ू या बाँट में गड़बड़ी करके कम सामान देना, जैसे एक किलो की जगह नौ सौ ग्राम।","c":"i4","a":"301c84a0cf9b","af":"8e52261b43a0","d":13.944,"df":15.192},{"say":"और एक और बिंदु — भ्रामक विज्ञापन। झूठे दावे वाले विज्ञापन दिखाकर घटिया सामान बेचना भी शोषण है।","c":"i5","h":1.5,"a":"cae9edc5e66e","af":"0aadaebb6fd5","d":10.368,"df":10.368}],"ch":9},{"type":"qa","label":"प्रश्न 3","q":"वस्तुओं के मानकीकरण का क्या अर्थ है? विभिन्न उत्पादों के मानकीकरण बताइए।","alt":[],"tag":null,"layout":"list","lead":null,"items":[{"t":"मानकीकरण का अर्थ","nonum":true,"e":"📏","x":"उत्पादों की गुणवत्ता देखकर उनके लिए मानक निर्धारित करना वस्तुओं का मानकीकरण कहलाता है। बाजार में अनेक प्रकार की वस्तुएँ उपलब्ध रहती हैं किन्तु शोषण से बचने के लिए उपभोक्ता को सदैव मानकीकृत वस्तुएँ ही खरीदना चाहिए। भारत सरकार ने कुछ ऐसी संस्थाओं का गठन किया है जो वस्तुओं की गुणवत्ता को प्रमाणित करती है।","n":"","exc":false},{"t":"एगमार्क","e":"🌾","vis":{"k":"badge","m":"AG"},"img":"agstall","x":"कृषि उत्पादों की गुणवत्ता को प्रमाणित करने वाला चिह्न।","n":"1","exc":false},{"t":"आई. एस. आई.","e":"🔌","vis":{"k":"badge","m":"ISI"},"img":"cooker","x":"औद्योगिक एवं उपभोक्ता वस्तुओं की गुणवत्ता को प्रमाणित करने वाला चिह्न।","n":"2","exc":false},{"t":"वूलमार्क","e":"🧶","vis":{"k":"badge","m":"WM"},"img":"shawl","x":"ऊन या ऊनी वस्त्रों की गुणवत्ता को प्रमाणित करने वाला चिह्न।","n":"3","exc":false},{"t":"हॉलमार्क","e":"💍","vis":{"k":"badge","m":"HM"},"img":"gold","x":"स्वर्ण आभूषणों की गुणवत्ता को प्रमाणित करने वाला चिह्न।","n":"4","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 3। वस्तुओं के मानकीकरण का क्या अर्थ है? विभिन्न उत्पादों के मानकीकरण बताइए।","c":"q","a":"5601a8e7a181","af":"2b965957945c","d":10.056,"df":9.528},{"say":"मानक का अर्थ है — एक तय पैमाना, या स्टैंडर्ड। जब उत्पादों की गुणवत्ता जाँचकर उनके लिए मानक तय किए जाते हैं, तो इसे वस्तुओं का मानकीकरण कहते हैं।","c":"i0","a":"7f14d7452757","af":"33b429c51eb1","d":14.064,"df":13.992},{"say":"शोषण से बचने के लिए हमें हमेशा मानकीकृत वस्तुएँ ही खरीदनी चाहिए। इसके लिए भारत सरकार ने कुछ संस्थाएँ बनाई हैं, जो गुणवत्ता प्रमाणित करती हैं। विभिन्न उत्पादों के मानक चिह्न इस प्रकार हैं।","a":"76c216e6068f","af":"43a1c8dc3d10","d":18.48,"df":17.448},{"say":"पहला — एगमार्क, कृषि उत्पादों के लिए। जैसे दाल, शहद, घी और मसाले।","c":"i1","a":"c059092fe6e9","af":"c20c968a53ea","d":7.776,"df":9.12},{"say":"दूसरा — आई एस आई, औद्योगिक और उपभोक्ता वस्तुओं के लिए। जैसे पंखा, प्रेस और हेलमेट।","c":"i2","a":"596ce54abb7d","af":"80e6f01762e0","d":9.216,"df":9.768},{"say":"तीसरा — वूलमार्क, ऊन और ऊनी कपड़ों के लिए। जैसे स्वेटर और शॉल।","c":"i3","a":"a5126034d03e","af":"89a774549c36","d":7.2,"df":7.776},{"say":"और चौथा — हॉलमार्क, सोने के आभूषणों की शुद्धता के लिए।","c":"i4","h":1.5,"a":"10f78d2f4fc5","af":"955be7769c98","d":5.52,"df":6.336}],"ch":9},{"type":"qa","label":"प्रश्न 4","q":"एक उपभोक्ता होने के नाते आप बाजार में ठगे न जायें इस हेतु आप क्या उपाय अपनायेंगे साथ ही संरक्षण हेतु कानूनी उपायों की चर्चा कीजिए।","alt":["उपभोक्ता को शोषण से बचाने के लिए कोई पाँच उपाय लिखिए।","जागरूक उपभोक्ता बनने के लिए आवश्यक बातें (कोई दो) लिखिए। (2025)"],"tag":"2025","layout":"list","lead":"एक उपभोक्ता होने के नाते हम बाजार में ठगे न जायें इसके लिए निम्नलिखित उपाय अपनाने चाहिए—","items":[{"t":"रसीद प्राप्त करना","e":"🧾","ex":"बिना बिल के शिकायत करना बहुत मुश्किल होता है","x":"किसी वस्तु को खरीदने के साथ ही उसका कैश मेमो लेना बहुत आवश्यक है। इससे वस्तु खराब निकलने या घटिया होने या निर्धारित समय के पूर्व ही खराब हो जाने की स्थिति में कानूनी कार्यवाही की जा सकती है।","n":"1","exc":true},{"t":"मानकीकृत वस्तुओं का क्रय","e":"✅","vis":{"k":"marks"},"x":"बाजार में अनेक प्रकार की वस्तुएँ उपलब्ध रहती हैं किन्तु शोषण से बचने के लिये उपभोक्ताओं को हमेशा मानकीकृत वस्तुएँ ही खरीदना चाहिए। आई. एस. आई., एगमार्क एवं हॉलमार्क वाले चिह्नों की वस्तुएँ मानकीकृत होती हैं।","n":"2","exc":false},{"t":"उपभोक्ता शिक्षा","e":"🎓","x":"शोषण से निदान का सबसे महत्त्वपूर्ण उपाय उपभोक्ता शिक्षा एवं जागरूकता है। सरकार ने उपभोक्ता के संरक्षण के अनेक कानून बनाये हैं। किन्तु यह देखा गया है कि जन-सामान्य को इनकी जानकारी नहीं होती है। अतः उपभोक्ताओं को इन अधिकारों की शिक्षा दी जानी चाहिए।","n":"3","exc":false},{"t":"विज्ञापनों के बहकावे में न आना","e":"📺","x":"बड़ी-बड़ी कम्पनियाँ अपने उत्पादों का दूरदर्शन एवं अन्य माध्यमों से आकर्षक विज्ञापन करते हैं। इसका उपभोक्ता पर मनोवैज्ञानिक प्रभाव पड़ता है और वह वस्तुएँ खरीदने के लिए तैयार हो जाते हैं परन्तु उपभोक्ताओं को विज्ञापनों से सावधान रहना चाहिए। वस्तु खरीदने से पहले उसकी गुणवत्ता, कीमत, मात्रा आदि की जाँच कर लेनी चाहिए।","n":"4","exc":false},{"t":"खराब होने की तिथि की जाँच","e":"📅","ex":"दवाएँ, डिब्बाबंद पदार्थ, खाद्य सामग्री","x":"हमें सदैव वस्तु की निर्माण तिथि एवं खराब होने की तिथि अवश्य देख लेनी चाहिए, क्योंकि इस तिथि के बाद वह वस्तु प्रभावी नहीं रहती है और उसके बुरे प्रभाव होने की सम्भावना रहती है। उदाहरणार्थ— दवाएँ, डिब्बाबन्द पदार्थ, खाद्य सामग्री आदि।","n":"5","exc":false},{"t":"सामूहिक रूप से शिकायत करना","e":"📢","ex":"राष्ट्रीय उपभोक्ता हेल्पलाइन: 1915","x":"एक अकेला उपभोक्ता, उत्पादक या विक्रेता के विरुद्ध कुछ नहीं कर सकता है परन्तु यदि सामूहिक रूप से शिकायत की जाती है तो वह प्रभावी होती है।","n":"6","exc":true},{"t":"कानूनी उपाय: 1955 और 1976","e":"📜","vis":{"k":"tl","ev":[["1955","आवश्यक वस्तु अधिनियम"],["1976","बाँट एवं माप मानक अधिनियम"],["1986","उपभोक्ता सुरक्षा अधिनियम"],["24 दिसं.","राष्ट्रीय उपभोक्ता दिवस"]],"hl":[0,1]},"x":"उपभोक्ताओं के संरक्षण हेतु सन् 1955 में आवश्यक वस्तु अधिनियम पारित किया गया। इसके पश्चात् सन् 1976 में नाप-तौल को व्यवस्थित करने के लिए बाँट एवं माप मानक अधिनियम पारित किया गया।","n":"7","exc":false},{"t":"उपभोक्ता सुरक्षा अधिनियम, 1986","e":"🏛️","vis":{"k":"tiers","hl":3},"x":"सन् 1986 में भारत सरकार द्वारा उपभोक्ता सुरक्षा अधिनियम पारित किया गया। इस कानून का प्रमुख उद्देश्य उपभोक्ता की शिकायतों को तुरन्त निपटाने तथा कानूनी प्रक्रिया को सरल बनाने से है। इसके अन्तर्गत उपभोक्ता विवादों के निपटारे के लिये जिला, राज्य एवं राष्ट्रीय स्तरों पर एक त्रिस्तरीय न्यायिक तन्त्र स्थापित किया गया है।","n":"8","exc":false},{"t":"उपभोक्ता दिवस एवं संगठन","e":"📅","vis":{"k":"stats","s":[["24 दिसं.","राष्ट्रीय उपभोक्ता दिवस"],["2000+","उपभोक्ता संगठन"]]},"x":"24 दिसम्बर भारत में ‘राष्ट्रीय उपभोक्ता दिवस’ के रूप में मनाया जाता है। आज देश में 2000 से अधिक उपभोक्ता संगठन कार्यरत हैं।","n":"9","exc":false}],"tip":"2025 में केवल “कोई दो बातें” पूछी गई थीं — तब रसीद लेना और मानक चिह्न देखना, ये दो बिंदु विस्तार से लिखिए।","steps":[{"say":"प्रश्न 4। एक उपभोक्ता होने के नाते आप बाजार में ठगे न जायें इस हेतु आप क्या उपाय अपनायेंगे साथ ही संरक्षण हेतु कानूनी उपायों की चर्चा कीजिए। अथवा — उपभोक्ता को शोषण से बचाने के लिए कोई पाँच उपाय लिखिए। अथवा — जागरूक उपभोक्ता बनने के लिए आवश्यक बातें (कोई दो) लिखिए। (2025)","c":"q","a":"f87c4af6f535","af":"a3c09bf66025","d":28.296,"df":29.712},{"say":"यह प्रश्न 2025 की परीक्षा में आया है। इसके दो भाग हैं — पहले ठगी से बचने के उपाय, फिर कानूनी उपाय।","a":"cec7164f56c3","af":"406cecfac9f0","d":10.944,"df":11.328},{"say":"उत्तर की शुरुआत ऐसे कीजिए — एक उपभोक्ता होने के नाते हम बाजार में ठगे न जायें इसके लिए निम्नलिखित उपाय अपनाने चाहिए—","c":"lead","a":"10dea8d1faf5","af":"78f4baf70695","d":10.32,"df":10.56},{"say":"पहला उपाय — रसीद लेना। कोई भी चीज़ खरीदें, उसका बिल, या कैश मेमो, ज़रूर लें।","c":"i0","a":"9f1456b932a4","af":"9bf6c340c9ce","d":8.496,"df":9.528},{"say":"अगर वस्तु खराब निकले, या समय से पहले खराब हो जाए, तो यही रसीद सबूत बनती है, और हम कानूनी कार्यवाही कर सकते हैं। बिना बिल के शिकायत करना बहुत मुश्किल होता है।","c":"i0x","a":"719fe28c3421","af":"38dbbd0eed08","d":15.528,"df":15.24},{"say":"दूसरा — मानकीकृत वस्तुएँ खरीदना। आई एस आई, एगमार्क और हॉलमार्क जैसे चिह्न देखकर ही सामान खरीदिए।","c":"i1","a":"11a763de3bf5","af":"4b22ce936ce9","d":10.272,"df":10.752},{"say":"तीसरा — उपभोक्ता शिक्षा। सरकार ने कई कानून बनाए हैं, लेकिन आम लोगों को उनकी जानकारी ही नहीं होती। इसलिए उपभोक्ताओं को उनके अधिकारों की शिक्षा देना, शोषण रोकने का सबसे महत्वपूर्ण उपाय है। सरकार का जागो ग्राहक जागो अभियान इसी का एक उदाहरण है।","c":"i2","a":"3e2214a2823e","af":"46f5a17ff63f","d":24.936,"df":23.592},{"say":"चौथा — विज्ञापनों के बहकावे में न आना। टीवी और मोबाइल पर आकर्षक विज्ञापन हमारे मन पर असर डालते हैं। लेकिन खरीदने से पहले वस्तु की गुणवत्ता, कीमत और मात्रा खुद जाँचिए।","c":"i3","a":"abe66691a807","af":"92e37a9b557a","d":16.896,"df":16.992},{"say":"पाँचवाँ — खराब होने की तिथि जाँचना। दवा, डिब्बाबंद खाना, या कोई भी खाद्य सामग्री खरीदें, तो पैकेट पर बनाने की तारीख और एक्सपायरी डेट, यानी अंतिम तिथि, ज़रूर देखिए। तारीख निकल जाने के बाद वह चीज़ नुकसान कर सकती है।","c":"i4","a":"af7eeabdf0eb","af":"88743c906942","d":20.928,"df":21.792},{"say":"छठा — मिलकर शिकायत करना। एक अकेला उपभोक्ता बड़ी कंपनी के सामने कमज़ोर पड़ जाता है। लेकिन जब कई लोग मिलकर शिकायत करते हैं, तो उसका असर होता है।","c":"i5","a":"0df1ef1c8a45","af":"1c53a6527b7c","d":15.528,"df":14.784},{"say":"एक अतिरिक्त जानकारी — आज आप राष्ट्रीय उपभोक्ता हेल्पलाइन, 1915, पर फ़ोन करके भी शिकायत कर सकते हैं।","c":"i5x","a":"c23950ed9053","af":"4a6724b722c1","d":10.248,"df":10.344},{"say":"अब प्रश्न का दूसरा भाग — संरक्षण के कानूनी उपाय। उपभोक्ताओं की रक्षा के लिए सन् 1955 में आवश्यक वस्तु अधिनियम, और फिर 1976 में, नाप-तौल को सही रखने के लिए, बाँट एवं माप मानक अधिनियम पारित किया गया।","c":"i6","a":"bd96ff06779b","af":"6cc7800e513e","d":19.152,"df":20.376},{"say":"सन् 1986 में उपभोक्ता सुरक्षा अधिनियम पारित हुआ। इसका मुख्य उद्देश्य है — शिकायतों का जल्दी निपटारा, और कानूनी प्रक्रिया को सरल बनाना। इसके अंतर्गत जिला, राज्य और राष्ट्रीय — तीन स्तरों पर न्यायिक तंत्र बनाया गया।","c":"i7","a":"051e2d9c0249","af":"30f79d9721e0","d":20.184,"df":21.312},{"say":"हर साल 24 दिसम्बर को राष्ट्रीय उपभोक्ता दिवस मनाया जाता है, और आज देश में 2000 से अधिक उपभोक्ता संगठन काम कर रहे हैं।","c":"i8","a":"5a4bab232518","af":"242b70241737","d":11.712,"df":11.208},{"say":"परीक्षा टिप — 2025 में केवल कोई दो बातें पूछी गई थीं। तब रसीद लेना, और मानक चिह्न देखना — ये दो बिंदु विस्तार से लिखिए।","c":"tip","h":2,"a":"f815b77f7c7e","af":"47c55bc6fb52","d":12.288,"df":13.92}],"ch":9},{"type":"chapter","n":10,"title":"पाठ्य पुस्तक अभ्यास","sub":"पुस्तक के प्रश्न 1 से 8, 12 और 13","icon":"📖","steps":[{"say":"अब पाठ्य पुस्तक के अभ्यास प्रश्न। इनमें से कई प्रश्न सीधे परीक्षा में आते हैं, इसलिए इन्हें ध्यान से समझिए।","c":"a","fx":"ch","h":0.8,"a":"507b8ec4aa63","af":"f1950ebefddf","d":10.104,"df":10.128}],"ch":10},{"type":"qa","label":"प्रश्न 1","q":"बाजार में नियमों तथा विनियमों की आवश्यकता क्यों पड़ती है? कुछ उदाहरणों के द्वारा समझाइए।","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"बाजार में भी उपभोक्ताओं की सुरक्षा के लिए नियम एवं विनियमों की आवश्यकता होती है, क्योंकि अकेला उपभोक्ता प्रायः स्वयं को कमजोर स्थिति में पाता है।","e":"🚦","cap":"जैसे सड़क पर यातायात के नियम","exc":false},{"x":"खरीदी गयी वस्तु या सेवा के बारे में जब भी कोई शिकायत होती है, तो विक्रेता सारा उत्तरदायित्व क्रेता पर डालने का प्रयास करता है।","e":"🙅","cap":"विक्रेता ज़िम्मेदारी टालता है","ex":"“आपने ही ठीक से नहीं चलाया होगा!”","exc":false},{"x":"जब उत्पादक थोड़े और शक्तिशाली होते हैं और उपभोक्ता कम मात्रा में खरीददारी करते हैं और बिखरे हुए होते हैं, तो बाजार उचित तरीके से कार्य नहीं करता है। विशेष रूप से यह स्थिति तब होती है, जब इन वस्तुओं का उत्पादन बड़ी कम्पनियाँ कर रही हों।","e":"🏢🆚🧍","cap":"शक्तिशाली कंपनी बनाम अकेला ग्राहक","exc":false},{"x":"उदाहरण— यदि नियम न हों, तो कम्पनियाँ बिना जाँचे दवाएँ बेच सकती हैं, और दुकानदार मनमाने दाम ले सकते हैं तथा कम तौल सकते हैं।","e":"💊","cap":"नियम न हों तो क्या होगा?","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 1। बाजार में नियमों तथा विनियमों की आवश्यकता क्यों पड़ती है? कुछ उदाहरणों के द्वारा समझाइए।","c":"q","a":"7a0879c96df5","af":"6a51d4ed5711","d":10.488,"df":10.632},{"say":"जैसे सड़क पर सुरक्षा के लिए यातायात के नियम ज़रूरी हैं, वैसे ही बाज़ार में उपभोक्ता की सुरक्षा के लिए नियम ज़रूरी हैं। क्योंकि अकेला उपभोक्ता अक्सर खुद को कमज़ोर स्थिति में पाता है।","c":"i0","a":"caaa826b4fef","af":"735f3d738b13","d":16.416,"df":15.48},{"say":"जब किसी खरीदी हुई चीज़ में खराबी आती है, तो विक्रेता सारी ज़िम्मेदारी खरीदार पर डाल देता है। जैसे — आपने ही ठीक से नहीं चलाया होगा!","c":"i1","a":"aa5949373ce4","af":"c011b1763bf8","d":12.768,"df":13.08},{"say":"और जब उत्पादक कम संख्या में, लेकिन बहुत शक्तिशाली होते हैं, जबकि उपभोक्ता थोड़ी-थोड़ी खरीदारी करते हैं और बिखरे हुए होते हैं — तब बाज़ार ठीक से काम नहीं करता। खासकर तब, जब सामान बड़ी कंपनियाँ बना रही हों।","c":"i2","a":"3cef65eb45e5","af":"8b83028c2f8c","d":18.792,"df":19.2},{"say":"सोचिए, अगर नियम न होते तो क्या होता? कंपनियाँ बिना जाँच की दवाएँ बेच देतीं, और दुकानदार मनमाने दाम लेते और कम तौलते। नियम ही उपभोक्ता को इन सबसे बचाते हैं।","c":"i3","h":1.5,"a":"dbe19ea02577","af":"49fe78fe30ae","d":16.176,"df":16.248}],"ch":10},{"type":"qa","label":"प्रश्न 2","q":"भारत में उपभोक्ता आन्दोलन की शुरुआत किन कारणों से हुई? इसके विकास के बारे में पता लगाएँ।","alt":[],"tag":null,"layout":"list","lead":null,"items":[{"t":"आन्दोलन के कारण","e":"😠","img":"ration","x":"उपभोक्ता आन्दोलन का प्रारम्भ उपभोक्ताओं के असन्तोष के कारण हुआ है। उपभोक्ताओं में असन्तोष के अनेक कारण थे जैसे— खाद्य पदार्थों की कमी, जमाखोरी, कालाबाजारी, मिलावट आदि।","n":"1","exc":false},{"t":"विकास — कानून बने","e":"📜","vis":{"k":"tl","ev":[["1955","आवश्यक वस्तु अधिनियम"],["1976","बाँट एवं माप मानक अधिनियम"],["1986","उपभोक्ता सुरक्षा अधिनियम"]]},"x":"इन समस्याओं से निपटने के लिए सबसे पहले सन् 1955 में आवश्यक वस्तु अधिनियम पारित किया गया। इस अधिनियम के द्वारा आवश्यक वस्तुओं के उत्पादन, वितरण, मूल्य एवं आपूर्ति को नियन्त्रित करने का प्रयास किया गया। इसके बाद सन् 1976 में बाँट एवं माप मानक अधिनियम पारित किया गया। सन् 1986 में उपभोक्ता सुरक्षा अधिनियम पारित किया गया।","n":"2","exc":false},{"t":"आज की स्थिति","e":"👥","vis":{"k":"stats","s":[["2000+","उपभोक्ता संगठन"],["कम","प्रभावी व मान्यता प्राप्त"]]},"x":"भारत में उपभोक्ता आन्दोलन के परिणामस्वरूप उपभोक्ताओं में अपने अधिकारों के प्रति काफी जागृति आई है। आज राष्ट्र में 2000 से अधिक उपभोक्ता संगठन कार्यरत हैं। किन्तु उपभोक्ताओं की उदासीनता के कारण प्रभावी एवं मान्यता प्राप्त संगठनों की संख्या अपेक्षाकृत कम है।","n":"3","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 2। भारत में उपभोक्ता आन्दोलन की शुरुआत किन कारणों से हुई? इसके विकास के बारे में पता लगाएँ।","c":"q","a":"3a2ee98576ec","af":"981f77cdfb76","d":10.272,"df":10.632},{"say":"उपभोक्ता आंदोलन की शुरुआत उपभोक्ताओं के असंतोष, यानी नाराज़गी, से हुई। उस समय खाने की चीज़ों की कमी थी, और जमाखोरी, कालाबाज़ारी तथा मिलावट बहुत होती थी।","c":"i0","a":"bd1c81efdc14","af":"a46469639483","d":15.216,"df":16.368},{"say":"इन समस्याओं से निपटने के लिए कानून बने। सबसे पहले 1955 में आवश्यक वस्तु अधिनियम, जिससे ज़रूरी चीज़ों के उत्पादन, वितरण, मूल्य और आपूर्ति पर नियंत्रण रखा गया। फिर 1976 में बाँट एवं माप मानक अधिनियम, और 1986 में उपभोक्ता सुरक्षा अधिनियम।","c":"i1","a":"3b2cf1de3fed","af":"3408c597576f","d":24.24,"df":25.584},{"say":"इस आंदोलन से उपभोक्ताओं में अपने अधिकारों के प्रति जागृति आई है। आज देश में 2000 से अधिक उपभोक्ता संगठन हैं। लेकिन लोगों की उदासीनता के कारण, प्रभावी और मान्यता प्राप्त संगठन कम ही हैं।","c":"i2","h":1.5,"a":"981226849cdb","af":"f0c1b32eb444","d":19.728,"df":18.264}],"ch":10},{"type":"qa","label":"प्रश्न 3","q":"कुछ ऐसे कारकों की चर्चा करें, जिनमें उपभोक्ताओं का शोषण होता है?","alt":["उपभोक्ता शोषण के चार बिन्दु लिखिए। (2022)","वे कौन-कौन से तरीके हैं जिनसे बाजार में लोगों का शोषण हो सकता है?"],"tag":"2022","layout":"list","lead":null,"items":[{"t":"भूमिका","nonum":true,"e":"🤔","x":"बाजार में उपभोक्ता क्यों ठगा जाता है, क्योंकि वह शोषण का शिकार हो जाता है, यह एक गम्भीर प्रश्न है। हमारा शोषण न हो सके, इसके लिए यह जानना आवश्यक हो जाता है कि शोषण के कारण क्या हैं? इन कारणों की जानकारी के बाद ही हम उनसे बचने का तरीका ढूँढ़ सकते हैं।","n":"","exc":false},{"t":"अज्ञानता","e":"❓","x":"यह उपभोक्ताओं के शोषण का प्रमुख कारण है। कई उपभोक्ताओं को वस्तु की कीमत, गुणवत्ता, उससे सम्बन्धित सेवा आदि के विषय में जानकारी ही नहीं होती है और वे विक्रेताओं की बताई बातों पर विश्वास कर वस्तु खरीदकर फँस जाते हैं और शोषित होते हैं।","n":"1","exc":false},{"t":"उदासीनता","e":"🤷","ex":"“रसीद लेकर क्या करना है?” · “सब ठीक है!”","x":"उपभोक्ताओं की एक बड़ी संख्या ऐसी भी होती है जो खरीददारी के प्रति उदासीनता बरतते हैं; जैसे— क्या करना है, सब ठीक है, रसीद लेकर क्या करना है, दुकानदार ने जो दिया है वह अच्छा ही होगा, आई. एस. आई. और एगमार्क जैसे चिह्न की क्या आवश्यकता है, आदि। इसका पूरा लाभ विक्रेता उठाते हैं और उपभोक्ताओं का शोषण करने में सफल हो जाते हैं।","n":"2","exc":true},{"t":"टेली मार्केटिंग","e":"📞","img":"callc","x":"वैश्वीकरण के युग में टेली मार्केटिंग और ई-कॉमर्स का चलन हो गया है। टी. वी. पर कई प्रकार के विज्ञापन आते हैं। उपभोक्ता पैसे भेजकर पार्सल द्वारा वस्तु प्राप्त करता है परन्तु कई बार इस सौदे से उपभोक्ता स्वयं को ठगा महसूस करता है। महँगे-महँगे उत्पाद वह झाँसे में आकर मँगा लेता है परन्तु उसका उसे उचित लाभ नहीं मिल पाता है।","n":"3","exc":false},{"t":"सीमित प्रतिस्पर्धा (एकाधिकार)","e":"🏭","extra":true,"x":"जब किसी वस्तु का उत्पादन एक या कुछ ही उत्पादक करते हैं, तो वे कीमत और गुणवत्ता के सम्बन्ध में मनमानी करते हैं।","n":"4","exc":false},{"t":"सीमित आपूर्ति","e":"📦","extra":true,"x":"जब वस्तु की आपूर्ति माँग से कम होती है, तो जमाखोरी और कालाबाजारी बढ़ जाती है।","n":"5","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 3। कुछ ऐसे कारकों की चर्चा करें, जिनमें उपभोक्ताओं का शोषण होता है? अथवा — उपभोक्ता शोषण के चार बिन्दु लिखिए। (2022) अथवा — वे कौन-कौन से तरीके हैं जिनसे बाजार में लोगों का शोषण हो सकता है?","c":"q","a":"ef8bb9ad10b2","af":"d2399b59cddd","d":21.288,"df":21.48},{"say":"उपभोक्ता बाज़ार में ठगा क्यों जाता है? इसके कारण जानना ज़रूरी है, क्योंकि कारण जानकर ही हम बचने का तरीका ढूँढ सकते हैं। उपभोक्ता शोषण के प्रमुख कारण ये हैं।","c":"i0","a":"397010b0f0da","af":"4c498ab3b9cb","d":16.32,"df":14.832},{"say":"पहला कारण — अज्ञानता, यानी जानकारी की कमी। यह शोषण का सबसे बड़ा कारण है। कई उपभोक्ताओं को कीमत और गुणवत्ता की जानकारी ही नहीं होती, और वे दुकानदार की बातों पर भरोसा करके फँस जाते हैं।","c":"i1","a":"d1ab4a484238","af":"0168c24047d9","d":18.816,"df":18.432},{"say":"दूसरा — उदासीनता, यानी लापरवाही। बहुत से लोग सोचते हैं — छोड़ो, सब ठीक है। रसीद लेकर क्या करना है? आई एस आई चिह्न की क्या ज़रूरत है?","c":"i2","a":"6da9f1294aef","af":"87c9f9940092","d":16.632,"df":15.672},{"say":"इसी लापरवाही का पूरा फायदा विक्रेता उठाते हैं, और उपभोक्ताओं का शोषण करते हैं।","c":"i2x","a":"6aa907685755","af":"37f38e1a212f","d":7.92,"df":7.656},{"say":"तीसरा — टेली मार्केटिंग और ऑनलाइन खरीदारी। टीवी या फ़ोन पर विज्ञापन देखकर लोग पैसे भेजकर पार्सल से सामान मँगाते हैं। कई बार सामान वैसा नहीं निकलता, और उपभोक्ता खुद को ठगा हुआ महसूस करता है।","c":"i3","a":"74eb77b345fe","af":"f8e83ca979f8","d":19.44,"df":18.72},{"say":"अगर चार बिंदु माँगे जाएँ, तो यह अतिरिक्त बिंदु लिखिए — सीमित प्रतिस्पर्धा, यानी एकाधिकार। जब कोई वस्तु एक या कुछ ही उत्पादक बनाते हैं, तो वे कीमत और गुणवत्ता में मनमानी करते हैं।","c":"i4","a":"ce1be669b090","af":"34cc5e793712","d":16.608,"df":17.016},{"say":"और एक और — सीमित आपूर्ति। जब किसी वस्तु की आपूर्ति माँग से कम होती है, तो जमाखोरी और कालाबाज़ारी बढ़ जाती है।","c":"i5","h":1.5,"a":"4a59e3265d56","af":"52591dc973cf","d":11.712,"df":11.784}],"ch":10},{"type":"qa","label":"प्रश्न 4","q":"उपभोक्ता सुरक्षा अधिनियम, 1986 के निर्माण की जरूरत क्यों पड़ी?","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"देश के उपभोक्ता आन्दोलन में उपभोक्ता संरक्षण अधिनियम, 1986 का बनाया जाना एक मील का पत्थर है। यह अधिनियम कोपरा (COPRA) के नाम से प्रसिद्ध है।","e":"🏛️","cap":"COPRA — एक मील का पत्थर","img":"sansad","exc":false},{"x":"इस कानून का मुख्य उद्देश्य उपभोक्ता की शिकायतों को तुरन्त निपटाने तथा कानूनी प्रक्रिया को सरल बनाना है।","e":"⏱️","cap":"जल्दी निपटारा · सरल प्रक्रिया","exc":false},{"x":"कोपरा के अन्तर्गत उपभोक्ता विवादों के निपटारे के लिए जिला, राज्य एवं राष्ट्रीय स्तरों पर एक त्रिस्तरीय न्यायिक तन्त्र स्थापित किया गया है।","vis":{"k":"tiers","hl":3},"cap":"त्रिस्तरीय न्यायिक तंत्र","exc":false},{"x":"जिला आयोग ₹1 करोड़ तक, राज्य आयोग ₹1 करोड़ से ₹10 करोड़ तक, और राष्ट्रीय आयोग ₹10 करोड़ से ऊपर की दावेदारी से सम्बन्धित मुकदमों को देखता है।","vis":{"k":"tiers","hl":3},"cap":"कौन-सा आयोग, कितनी राशि","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 4। उपभोक्ता सुरक्षा अधिनियम, 1986 के निर्माण की जरूरत क्यों पड़ी?","c":"q","a":"659295cbb168","af":"f765251dfc8f","d":8.28,"df":9.024},{"say":"उपभोक्ता आंदोलन में उपभोक्ता संरक्षण अधिनियम, 1986 का बनना एक मील का पत्थर, यानी एक बहुत बड़ी उपलब्धि, माना जाता है। इसे कोपरा के नाम से जाना जाता है।","c":"i0","a":"1f1cc36dfbe5","af":"1327c2627c2a","d":16.248,"df":15.768},{"say":"इसकी ज़रूरत इसलिए पड़ी, क्योंकि सामान्य अदालतों में मुकदमे सालों चलते थे, और खर्च भी बहुत होता था। इस कानून का मुख्य उद्देश्य है — उपभोक्ता की शिकायतों का तुरंत निपटारा, और कानूनी प्रक्रिया को सरल बनाना।","c":"i1","a":"2fd5b2048d25","af":"6013dfbcee00","d":17.856,"df":18.792},{"say":"कोपरा के अंतर्गत जिला, राज्य और राष्ट्रीय — तीन स्तरों पर न्यायिक तंत्र बनाया गया।","c":"i2","a":"23a1fda7481e","af":"16f73d0a18b7","d":7.2,"df":7.68},{"say":"जिला आयोग एक करोड़ रुपये तक के, राज्य आयोग एक करोड़ से दस करोड़ रुपये तक के, और राष्ट्रीय आयोग दस करोड़ रुपये से ऊपर के दावों वाले मामले देखता है।","c":"i3","h":1.5,"a":"ff0ecaa9d9cf","af":"9ea54fecc0c0","d":13.368,"df":13.08}],"ch":10},{"type":"qa","label":"प्रश्न 5","q":"अपने क्षेत्र के बाजार में जाने पर उपभोक्ता के रूप में अपने कुछ कर्त्तव्यों का वर्णन करें।","alt":[],"tag":null,"layout":"list","lead":null,"items":[{"t":"भूमिका","nonum":true,"e":"🙋","x":"शासन के प्रयासों के अतिरिक्त उपभोक्ता को स्वयं भी कुछ कर्त्तव्यों का पालन करना चाहिए। उपभोक्ताओं के अग्र कर्त्तव्य हैं—","n":"","exc":false},{"t":"बिल, रसीद, गारण्टी कार्ड लेना","e":"🧾","x":"बिल, रसीद, गारण्टी कार्ड आदि लेना एवं उन्हें सुरक्षित रखना।","n":"1","exc":false},{"t":"पूर्ति के अनुसार उपभोग","e":"🔄","x":"वस्तु की पूर्ति के अनुसार ही उपभोग में वृद्धि या कमी करना।","ex":"कमी के समय घबराकर ज़्यादा सामान जमा न करें","n":"2","exc":true},{"t":"अन्य कर्त्तव्य","e":"✅","extra":true,"x":"मानक चिह्न (ISI, एगमार्क, हॉलमार्क) देखकर वस्तु खरीदना; निर्माण एवं अंतिम तिथि जाँचना; ठगे जाने पर चुप न रहकर शिकायत अवश्य करना।","n":"3","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 5। अपने क्षेत्र के बाजार में जाने पर उपभोक्ता के रूप में अपने कुछ कर्त्तव्यों का वर्णन करें।","c":"q","a":"7c32d55e7b8b","af":"6eb36be845b2","d":9.408,"df":9.432},{"say":"केवल सरकार के प्रयास काफी नहीं हैं। उपभोक्ता को भी अपने कुछ कर्तव्य निभाने चाहिए।","c":"i0","a":"172296111065","af":"95510a545aab","d":8.88,"df":8.28},{"say":"पहला कर्तव्य — बिल, रसीद और गारंटी कार्ड लेना, और उन्हें सँभालकर रखना।","c":"i1","a":"b267025383fb","af":"f7cf8a0d9313","d":6.912,"df":7.56},{"say":"दूसरा — वस्तु की उपलब्धता के अनुसार उपभोग घटाना या बढ़ाना।","c":"i2","a":"37cc397aee87","af":"d2e6eef21e48","d":5.952,"df":6.384},{"say":"जैसे अगर बाज़ार में किसी चीज़ की कमी है, तो घबराकर ज़्यादा मात्रा में खरीदकर जमा न करें। इससे कमी और बढ़ जाती है।","c":"i2x","a":"6b0ce9169693","af":"edf0eef045a9","d":11.688,"df":11.304},{"say":"इसके अलावा — मानक चिह्न देखकर वस्तु खरीदना, अंतिम तिथि जाँचना, और ठगे जाने पर चुप न रहकर शिकायत करना भी हमारे कर्तव्य हैं।","c":"i3","h":1.5,"a":"fa62b3cffcc4","af":"3b5f796d4b5b","d":11.688,"df":11.736}],"ch":10},{"type":"qa","label":"प्रश्न 6","q":"उपभोक्ताओं के कुछ अधिकारों को बताएँ और प्रत्येक अधिकार पर कुछ पंक्तियाँ लिखें।","alt":[],"tag":null,"layout":"list","lead":null,"items":[{"t":"भूमिका","nonum":true,"e":"⚖️","x":"उपभोक्ताओं को बाजार से श्रेष्ठ वस्तु एवं सेवाएँ क्रय करने का अधिकार है। उत्पादक या विक्रेता उसे किसी भी प्रकार का धोखा न दे सके, इसके लिए उसे कानून द्वारा संरक्षण दिया गया है। सामान्यतः उपभोक्ता को निम्नलिखित अधिकार प्राप्त हैं—","n":"","exc":false},{"t":"चयन का अधिकार","e":"🛍️","img":"lpg","ex":"गैस कनेक्शन ✔ · ज़बरदस्ती चूल्हा ✘","x":"जब कोई उपभोक्ता किसी वस्तु या सेवा को खरीदता है तो उसे चुनने का अधिकार होता है। उदाहरण के लिए, यदि हम गैस कनेक्शन लेते हैं और गैस डीलर साथ में चूल्हा खरीदने के लिए दबाव डालता है किन्तु हम केवल गैस कनेक्शन लेना चाहते हैं और चूल्हे की हमें आवश्यकता नहीं है।","n":"1","exc":true},{"t":"जानकारी का अधिकार","e":"📦","img":"rice","ex":"बैच नं. · निर्माण तिथि · अंतिम तिथि · निर्माता का पता · MRP","x":"जब हम कोई वस्तु खरीदते हैं तब यह पाते हैं कि उसकी पैकिंग पर कुछ खास जानकारियाँ लिखी हुई होती हैं; जैसे— उस वस्तु की बैच संख्या, निर्माण की तारीख, उपयोग करने की अन्तिम तिथि और उसके निर्माण स्थल का पता आदि।","n":"2","exc":false},{"t":"सूचना का अधिकार","e":"📄","x":"भारत सरकार ने वर्ष 2005 को सूचना प्राप्त करने का अधिकार (राइट टू इन्फॉर्मेशन) के नाम से कानून बनाया है। यह कानून सरकारी विभागों के कार्य-कलापों की सभी सूचनाएँ पाने का अधिकार सुनिश्चित करता है।","n":"3","exc":false},{"t":"उपभोक्ता शिक्षा का अधिकार","e":"🎓","x":"उपभोक्ताओं को उपभोक्ता शिक्षा प्राप्त करने का भी अधिकार है।","n":"4","exc":false},{"t":"अन्य अधिकार","e":"🛡️","extra":true,"x":"सुरक्षा का अधिकार, सुनवाई का अधिकार (शिकायत रखने का), और क्षतिपूर्ति निवारण का अधिकार।","n":"5","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 6। उपभोक्ताओं के कुछ अधिकारों को बताएँ और प्रत्येक अधिकार पर कुछ पंक्तियाँ लिखें।","c":"q","a":"b826ce71ed37","af":"ae40ce8526f2","d":8.784,"df":8.448},{"say":"उपभोक्ता को बाज़ार से अच्छी वस्तुएँ और सेवाएँ खरीदने का अधिकार है, और कोई उसे धोखा न दे, इसके लिए कानून उसकी रक्षा करता है।","c":"i0","a":"bd062bb8c070","af":"975c915df8bd","d":11.808,"df":11.424},{"say":"पहला — चयन का अधिकार। हमें अपनी पसंद की वस्तु चुनने का अधिकार है।","c":"i1","a":"14354c72db9f","af":"939bc9122d46","d":7.656,"df":7.632},{"say":"जैसे हम गैस कनेक्शन लेने जाएँ, और डीलर कहे कि साथ में चूल्हा भी खरीदना पड़ेगा। अगर हमें चूल्हे की ज़रूरत नहीं है, तो हम मना कर सकते हैं। यही चयन का अधिकार है।","c":"i1x","a":"4ac4c8d7ef54","af":"2db7497dbb2e","d":16.488,"df":16.104},{"say":"दूसरा — जानकारी का अधिकार। किसी भी पैकेट को पलटकर देखिए — उस पर बैच नंबर, बनाने की तारीख, उपयोग की अंतिम तिथि, और बनाने वाले का पता लिखा होता है। यह जानकारी पाना हमारा अधिकार है।","c":"i2","a":"118a61e7b427","af":"ea681ab0840b","d":18.576,"df":19.128},{"say":"तीसरा — सूचना का अधिकार। 2005 में बने इस कानून से हम सरकारी विभागों के कामकाज की जानकारी माँग सकते हैं।","c":"i3","a":"3b00fa268028","af":"860712b015e0","d":11.52,"df":11.352},{"say":"और चौथा — उपभोक्ताओं को उपभोक्ता शिक्षा पाने का भी अधिकार है।","c":"i4","a":"e94a24a885c9","af":"1d9043196a40","d":6.576,"df":6.312},{"say":"अतिरिक्त अंकों के लिए आप सुरक्षा का अधिकार, सुनवाई का अधिकार, और क्षतिपूर्ति निवारण का अधिकार भी लिख सकते हैं, जो हमने पाठ की शुरुआत में पढ़े थे।","c":"i5","h":1.5,"a":"c0eb6c8438bc","af":"7879b2f27f96","d":12.384,"df":12.984}],"ch":10},{"type":"qa","label":"प्रश्न 7","q":"उपभोक्ता अपनी एकजुटता का प्रदर्शन कैसे कर सकते हैं?","alt":[],"tag":null,"layout":"list","lead":"उपभोक्ता अपनी एकजुटता का प्रदर्शन निम्नलिखित प्रकार से कर सकते हैं—","items":[{"t":"उपभोक्ता संघ का गठन करके","e":"👥","x":"उपभोक्ता संघ का गठन करके।","n":"1","exc":false},{"t":"सक्रिय भागीदारी","e":"🙋","x":"उपभोक्ताओं की सक्रिय भागीदारी से ही उपभोक्ता आन्दोलन प्रभावी हो सकता है।","n":"2","exc":false},{"t":"स्वैच्छिक प्रयास और साझेदारी","e":"🤝","x":"इसके लिए स्वैच्छिक प्रयास और सबकी साझेदारी से युक्त संघर्ष की जरूरत है।","n":"3","exc":false},{"t":"उपभोक्ता न्यायालय में शिकायत","e":"👨‍⚖️","x":"उपभोक्ता न्यायालय में शिकायत दर्ज करके।","n":"4","exc":false},{"t":"संयुक्त रूप से आवाज उठाना","e":"📢","x":"धोखा देने वाली कम्पनियों के विरुद्ध संयुक्त रूप से आवाज उठाकर।","ex":"पूरी कॉलोनी मिलकर खराब पानी की सप्लाई की शिकायत करे","n":"5","exc":true}],"tip":null,"steps":[{"say":"प्रश्न 7। उपभोक्ता अपनी एकजुटता का प्रदर्शन कैसे कर सकते हैं?","c":"q","a":"4f9c331b757e","af":"39c2963a2713","d":7.272,"df":7.056},{"say":"एकजुटता का अर्थ है — एक साथ मिलकर रहना। कहते हैं न, एकता में बल है। उपभोक्ता अपनी एकजुटता इन तरीकों से दिखा सकते हैं।","c":"lead","a":"78d422f5fb8d","af":"7f81aba250a3","d":13.752,"df":12.528},{"say":"पहला — उपभोक्ता संघ बनाकर। जब लोग एक संगठन बनाते हैं, तो उनकी आवाज़ मज़बूत होती है।","c":"i0","a":"7a6963bc47f7","af":"453e4af6a36b","d":9.936,"df":9.576},{"say":"दूसरा — सक्रिय भागीदारी। सभी उपभोक्ता आगे आकर हिस्सा लेंगे, तभी आंदोलन प्रभावी होगा।","c":"i1","a":"160cf71b7ca0","af":"9e26466e6581","d":9.384,"df":10.176},{"say":"तीसरा — अपनी इच्छा से प्रयास करना, और सबका मिलकर संघर्ष करना।","c":"i2","a":"8db7c6a5aeee","af":"65fad38b0a75","d":6.144,"df":6.648},{"say":"चौथा — उपभोक्ता अदालत में शिकायत दर्ज करके।","c":"i3","a":"d6a8262c3f91","af":"e043d7a0296b","d":4.776,"df":5.064},{"say":"और पाँचवाँ — धोखा देने वाली कंपनियों के खिलाफ़ मिलकर आवाज़ उठाकर।","c":"i4","a":"f58059ffa343","af":"590d63db2bda","d":6.264,"df":6.384},{"say":"जैसे, किसी कॉलोनी के सभी लोग मिलकर खराब पानी की सप्लाई की शिकायत करें, तो सुनवाई जल्दी होती है।","c":"i4x","h":1.5,"a":"b508b42a2ec3","af":"1f20b3e9961b","d":9.144,"df":9.336}],"ch":10},{"type":"qa","label":"प्रश्न 8","q":"भारत में उपभोक्ता आन्दोलन की प्रगति की समीक्षा करें।","alt":[],"tag":null,"layout":"text","lead":null,"items":[{"x":"24 दिसम्बर को भारत में राष्ट्रीय उपभोक्ता दिवस के रूप में मनाया जाता रहा है। 1986 में इसी दिन भारतीय संसद ने उपभोक्ता संरक्षण अधिनियम पारित किया था।","e":"📅","cap":"24 दिसम्बर — राष्ट्रीय उपभोक्ता दिवस","img":"sansad","exc":false},{"x":"भारत उन राष्ट्रों में से एक है— जहाँ उपभोक्ता सम्बन्धित समस्याओं के निवारण के लिए विशिष्ट न्यायालय हैं।","e":"🏛️","cap":"उपभोक्ताओं के लिए विशेष अदालतें","exc":false},{"x":"भारत में उपभोक्ता आन्दोलन ने संगठित समूहों की संख्या और उनकी कार्य विधियों के मामले में कुछ प्रगति की है। आज देश में 2000 से अधिक उपभोक्ता संगठन हैं, जिनमें से केवल 50-60 ही अपने कार्यों के लिए पूर्ण संगठित और मान्यता प्राप्त हैं।","vis":{"k":"stats","s":[["2000+","उपभोक्ता संगठन"],["50–60","पूर्ण संगठित व मान्यता प्राप्त"]],"hl":1},"cap":"अभी और प्रगति की ज़रूरत","exc":false}],"tip":null,"steps":[{"say":"प्रश्न 8। भारत में उपभोक्ता आन्दोलन की प्रगति की समीक्षा करें।","c":"q","a":"e2642690e012","af":"b49360025521","d":6.96,"df":7.2},{"say":"समीक्षा का अर्थ है — जाँच-परख करना, कि अब तक क्या हुआ। भारत में हर साल 24 दिसम्बर को राष्ट्रीय उपभोक्ता दिवस मनाया जाता है, क्योंकि 1986 में इसी दिन संसद ने उपभोक्ता संरक्षण अधिनियम पारित किया था।","c":"i0","a":"d65f00bcd6a4","af":"222b4f786f8a","d":18.624,"df":19.44},{"say":"भारत दुनिया के उन देशों में है, जहाँ उपभोक्ताओं की समस्याओं के लिए अलग से विशेष अदालतें हैं।","c":"i1","a":"54733782b06b","af":"311678e1e2ea","d":8.664,"df":8.112},{"say":"संगठनों की संख्या के मामले में भी कुछ प्रगति हुई है। आज देश में 2000 से अधिक उपभोक्ता संगठन हैं, लेकिन इनमें से केवल 50-60 ही पूरी तरह संगठित और मान्यता प्राप्त हैं। यानी अभी और प्रगति की ज़रूरत है।","c":"i2","h":1.5,"a":"4e53eaedf7f6","af":"6a0c8da4ed6c","d":20.856,"df":19.536}],"ch":10},{"type":"match","label":"प्रश्न 12","title":"सही जोड़ी मिलाइए","L":["एक उत्पाद के घटकों का विवरण","एगमार्क","स्कूटर में खराब इंजन के कारण हुई दुर्घटना","जिला उपभोक्ता आयोग","फूड फोर्टिफिकेशन","उपभोक्ता इंटरनेशनल","भारतीय मानक ब्यूरो"],"R":["(क) सुरक्षा का अधिकार","(ख) उपभोक्ता मामलों में सम्बन्ध","(ग) अनाजों और खाद्य तेल का प्रमाण","(घ) उपभोक्ता कल्याण संगठनों की अन्तर्राष्ट्रीय संस्था","(ङ) सूचना का अधिकार","(च) वस्तुओं और सेवाओं के लिए मानक विकसित करने वाली एजेंसी","(छ) खाद्य पदार्थ में मुख्य पोषक तत्वों को मिलाना"],"P":[4,2,0,1,6,3,5],"tag":null,"steps":[{"say":"अब पाठ्य पुस्तक का प्रश्न बारह — सही जोड़ी मिलाइए। इसमें सात जोड़ियाँ हैं। पहले दोनों कॉलम ध्यान से पढ़ लीजिए।","c":"cols","th":12,"a":"bc1a8a6da3fb","af":"2f91082e2c2a","d":11.736,"df":11.832},{"say":"पहला — एक उत्पाद के घटकों का विवरण, यानी पैकेट पर लिखी सामग्री की जानकारी। इसका संबंध है सूचना के अधिकार से।","c":"p0","fx":"pop","a":"d8dd1e8756d5","af":"c11c9f6fa8e2","d":11.016,"df":11.256},{"say":"दूसरा — एगमार्क। यह अनाजों और खाद्य तेल का प्रमाण है।","c":"p1","fx":"pop","a":"d4bfc998b43a","af":"35f4a018e0f6","d":6.864,"df":7.08},{"say":"तीसरा — स्कूटर में खराब इंजन के कारण दुर्घटना। यह सुरक्षा के अधिकार का मामला है।","c":"p2","fx":"pop","a":"fe385ceecbfb","af":"87c056ac9c97","d":8.448,"df":8.64},{"say":"चौथा — जिला उपभोक्ता आयोग। इसका संबंध उपभोक्ता मामलों से है, क्योंकि यह उपभोक्ता मामलों की सुनवाई करता है।","c":"p3","fx":"pop","a":"42f96f2c0ca0","af":"988e9e3ba29c","d":11.16,"df":11.4},{"say":"पाँचवाँ — फूड फोर्टिफिकेशन, यानी खाद्य पदार्थ में मुख्य पोषक तत्व मिलाना। जैसे नमक में आयोडीन मिलाना।","c":"p4","fx":"pop","a":"86ac479120ba","af":"ac2bec1b8745","d":10.128,"df":10.872},{"say":"छठा — उपभोक्ता इंटरनेशनल। यह उपभोक्ता कल्याण संगठनों की अंतर्राष्ट्रीय संस्था है।","c":"p5","fx":"pop","a":"5f174072f9b7","af":"25db7b22423f","d":9.096,"df":8.952},{"say":"और सातवाँ — भारतीय मानक ब्यूरो। यह वस्तुओं और सेवाओं के लिए मानक विकसित करने वाली एजेंसी है।","c":"p6","fx":"pop","a":"1e1e81ed99af","af":"6e330f0b15d6","d":9.816,"df":9.576},{"say":"तो उत्तर हुआ — एक से ङ, दो से ग, तीन से क, चार से ख, पाँच से छ, छह से घ, और सात से च।","c":"done","h":2,"a":"e27761c11f0f","af":"77c3bc458f0a","d":8.736,"df":10.704}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (क)","st":"कोपरा केवल सामानों पर लागू होता है।","truth":false,"fix":"कोपरा वस्तुओं के साथ-साथ सेवाओं (जैसे बैंक, अस्पताल, बिजली) पर भी लागू होता है।","ex":null,"steps":[{"say":"अब प्रश्न तेरह — सही या गलत बताइए। कथन क। कोपरा केवल सामानों पर लागू होता है।","c":"q","a":"c0a261c3d610","af":"dfb37d23cdfa","d":9.576,"df":9.672},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन असत्य है।","c":"rev","fx":"chime","a":"05168f5be811","af":"42557abc285d","d":3.12,"df":2.616},{"say":"याद है केरल वाले अस्पताल का उदाहरण? वह एक सेवा थी, फिर भी उपभोक्ता अदालत ने मुआवज़ा दिलाया। इसलिए कोपरा वस्तुओं और सेवाओं, दोनों पर लागू होता है। यहाँ केवल शब्द ने कथन को गलत बना दिया।","c":"fix","h":1.2,"a":"63c65f50d8f2","af":"c0053317a65f","d":19.416,"df":19.488}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (ख)","st":"भारत विश्व के उन देशों में से एक है, जिसके पास उपभोक्ताओं की समस्याओं के निवारण के लिए विशिष्ट प्राधिकरण हैं।","truth":true,"fix":null,"ex":"भारत में उपभोक्ताओं के लिए जिला, राज्य और राष्ट्रीय आयोग हैं।","steps":[{"say":"कथन ख। भारत विश्व के उन देशों में से एक है, जिसके पास उपभोक्ताओं की समस्याओं के निवारण के लिए विशिष्ट प्राधिकरण हैं।","c":"q","a":"026f61b11d57","af":"202e8411e944","d":11.616,"df":11.088},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"भारत में उपभोक्ता मामलों के लिए अलग से जिला, राज्य और राष्ट्रीय आयोग बने हुए हैं।","c":"ex","h":1.2,"a":"1f348aa3cda5","af":"dc8e9afd5cb3","d":8.064,"df":7.536}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (ग)","st":"जब उपभोक्ता को ऐसा लगे कि उसका शोषण हुआ है, तो उसे जिला उपभोक्ता आयोग में निश्चित रूप से मुकदमा दायर करना चाहिए।","truth":true,"fix":null,"ex":"शोषण होने पर चुप न रहें — जिला उपभोक्ता आयोग में शिकायत करें।","steps":[{"say":"कथन ग। जब उपभोक्ता को ऐसा लगे कि उसका शोषण हुआ है, तो उसे जिला उपभोक्ता आयोग में निश्चित रूप से मुकदमा दायर करना चाहिए।","c":"q","a":"ab6439e073aa","af":"a145ccd118e2","d":11.976,"df":12.624},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"शोषण होने पर चुप नहीं रहना चाहिए। अपने अधिकार के लिए जिला उपभोक्ता आयोग में शिकायत ज़रूर करनी चाहिए।","c":"ex","h":1.2,"a":"ede0e6b55bc9","af":"7cb32bb1ef9d","d":10.008,"df":10.08}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (घ)","st":"जब अधिक मूल्य का नुकसान हो, तभी उपभोक्ता आयोग में जाना लाभप्रद होता है।","truth":false,"fix":"नुकसान छोटा हो या बड़ा — उपभोक्ता किसी भी राशि के लिए उपभोक्ता आयोग जा सकता है।","ex":null,"steps":[{"say":"कथन घ। जब अधिक मूल्य का नुकसान हो, तभी उपभोक्ता आयोग में जाना लाभप्रद होता है।","c":"q","a":"2c8f8f4c85b2","af":"e8cca7cc2276","d":9.072,"df":8.928},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन असत्य है।","c":"rev","fx":"chime","a":"05168f5be811","af":"42557abc285d","d":3.12,"df":2.616},{"say":"उपभोक्ता आयोग में छोटी राशि के नुकसान के लिए भी शिकायत की जा सकती है। इसकी प्रक्रिया सस्ती है, और वकील रखना भी ज़रूरी नहीं होता।","c":"fix","h":1.2,"a":"b3238d4228ee","af":"3e3e0de03d14","d":12.336,"df":12.072}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (ङ)","st":"हॉलमार्क, आभूषणों की गुणवत्ता बनाए रखने वाला प्रमाण है।","truth":true,"fix":null,"ex":"हॉलमार्क = आभूषणों की गुणवत्ता का प्रमाण","steps":[{"say":"कथन ङ। हॉलमार्क, आभूषणों की गुणवत्ता बनाए रखने वाला प्रमाण है।","c":"q","a":"5b82a74a0dd7","af":"a903acc089fb","d":7.32,"df":7.44},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"हॉलमार्क सोने के आभूषणों की शुद्धता और गुणवत्ता का प्रमाण है।","c":"ex","h":1.2,"a":"1caa54ddf817","af":"824fefdcb972","d":6.312,"df":5.952}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (च)","st":"उपभोक्ता समस्याओं के निवारण की प्रक्रिया अत्यन्त सरल और शीघ्र होती है।","truth":false,"fix":"वास्तव में यह प्रक्रिया अक्सर लंबी, खर्चीली और समय लेने वाली होती है।","ex":null,"steps":[{"say":"कथन च। उपभोक्ता समस्याओं के निवारण की प्रक्रिया अत्यन्त सरल और शीघ्र होती है।","c":"q","a":"a66f1a96313e","af":"53369eb3a841","d":8.472,"df":7.92},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन असत्य है।","c":"rev","fx":"chime","a":"05168f5be811","af":"42557abc285d","d":3.12,"df":2.616},{"say":"कानून का उद्देश्य तो प्रक्रिया को सरल बनाना है, लेकिन असल में मामलों के निपटारे में अक्सर काफी समय लग जाता है, और सबूत जुटाना भी कठिन होता है। इसलिए यह कथन असत्य है।","c":"fix","h":1.2,"a":"d59235bcc66c","af":"35b4fe641655","d":16.032,"df":15.12}],"ch":10},{"type":"tf","label":"प्रश्न 13 · कथन (छ)","st":"उपभोक्ता को मुआवजा पाने का अधिकार है, जो क्षति की मात्रा पर निर्भर करती है।","truth":true,"fix":null,"ex":"जितनी क्षति, उसी आधार पर क्षतिपूर्ति।","steps":[{"say":"कथन छ। उपभोक्ता को मुआवजा पाने का अधिकार है, जो क्षति की मात्रा पर निर्भर करती है।","c":"q","a":"407995b01e54","af":"dd77d1cbcd32","d":9.24,"df":8.616},{"say":"यह कथन सत्य है या असत्य? सोचिए।","th":5,"a":"b70f113f37c4","af":"f02089dc175e","d":4.92,"df":5.136},{"say":"यह कथन सत्य है।","c":"rev","fx":"chime","a":"f2d077f9cd32","af":"186c4a5fef0d","d":3.024,"df":2.544},{"say":"केरल वाले उदाहरण की तरह — जितना बड़ा नुकसान, उसी के आधार पर मुआवज़ा मिलता है।","c":"ex","h":1.2,"a":"c17d3afd0f07","af":"37fbd7ba2ebd","d":7.944,"df":7.848}],"ch":10},{"type":"key","title":"प्रश्न 13 — उत्तर-सूची","sub":"अपनी कॉपी से मिलाइए","items":[["क","असत्य"],["ख","सत्य"],["ग","सत्य"],["घ","असत्य"],["ङ","सत्य"],["च","असत्य"],["छ","सत्य"]],"steps":[{"say":"एक बार पूरी उत्तर-सूची देख लीजिए, और अपनी कॉपी से मिलाइए।","c":"a","h":5,"a":"6d14efe4224f","af":"1291dbe97745","d":6.096,"df":6.24}],"ch":10},{"type":"chapter","n":11,"title":"पुनरावृत्ति","sub":"सबसे ज़रूरी बातें — एक बार फिर","icon":"🔁","steps":[{"say":"बहुत बढ़िया! हमने पूरा पाठ पढ़ लिया। अब अंत में, सबसे ज़रूरी बातें एक बार फिर दोहरा लेते हैं।","c":"a","fx":"ch","h":0.8,"a":"246135d3cee6","af":"3e5f557a8026","d":10.896,"df":10.584}],"ch":11},{"type":"cards","title":"याद रखने योग्य वर्ष और तिथियाँ","sub":null,"cards":[{"e":"📜","t":"1955","d":"आवश्यक वस्तु अधिनियम"},{"e":"⚖️","t":"1976","d":"बाँट एवं माप मानक अधिनियम"},{"e":"🏛️","t":"1986","d":"उपभोक्ता संरक्षण अधिनियम (COPRA)"},{"e":"📄","t":"2005","d":"सूचना का अधिकार (RTI)"},{"e":"📅","t":"24 दिसम्बर","d":"राष्ट्रीय उपभोक्ता दिवस"}],"defn":null,"note":null,"noteE":null,"cols":5,"big":true,"row":false,"steps":[{"say":"पहले, महत्वपूर्ण वर्ष।","a":"cd6978e76eb2","af":"050b74fa0f68","d":2.928,"df":3.432},{"say":"1955 — आवश्यक वस्तु अधिनियम।","c":"k0","fx":"pop","a":"54b44478acfc","af":"4c3cd493dcea","d":4.32,"df":4.656},{"say":"1976 — बाँट एवं माप मानक अधिनियम।","c":"k1","fx":"pop","a":"c16a28a3fc7e","af":"1f9092ca2bef","d":4.944,"df":5.112},{"say":"1986 — उपभोक्ता संरक्षण अधिनियम, यानी कोपरा।","c":"k2","fx":"pop","a":"7968bd9ea8b9","af":"17914298f835","d":5.76,"df":6.024},{"say":"2005 — सूचना का अधिकार।","c":"k3","fx":"pop","a":"65ee10f2bd2e","af":"f86e7fc8ad14","d":3.816,"df":4.32},{"say":"और 24 दिसम्बर — राष्ट्रीय उपभोक्ता दिवस।","c":"k4","fx":"pop","h":1.5,"a":"6808f2aa06a2","af":"00ecb30ff678","d":4.632,"df":5.088}],"ch":11},{"type":"cards","title":"मानक चिह्न — एक नज़र में","sub":null,"cards":[{"e":"🔌","t":"आई. एस. आई.","d":"औद्योगिक एवं उपभोक्ता वस्तुएँ","img":"fan"},{"e":"🌾","t":"एगमार्क","d":"कृषि उत्पाद","img":"agstall"},{"e":"💍","t":"हॉलमार्क","d":"स्वर्ण आभूषण","img":"gold"},{"e":"🧶","t":"वूलमार्क","d":"ऊन एवं ऊनी वस्त्र","img":"shawl"}],"defn":null,"note":null,"noteE":null,"cols":4,"big":false,"row":false,"steps":[{"say":"अब मानक चिह्न।","a":"67e9bad2d92c","af":"621fe6551fdc","d":2.232,"df":2.328},{"say":"आई एस आई — औद्योगिक और उपभोक्ता वस्तुएँ।","c":"k0","a":"8255282b7f19","af":"0a9324bf7e01","d":4.728,"df":4.848},{"say":"एगमार्क — कृषि उत्पाद।","c":"k1","a":"aa4a89de8085","af":"e3cf0ce53f85","d":2.832,"df":3.288},{"say":"हॉलमार्क — सोने के आभूषण।","c":"k2","a":"7f46773680c0","af":"de61b5e22bff","d":3.216,"df":3.744},{"say":"और वूलमार्क — ऊन और ऊनी वस्त्र।","c":"k3","h":1.5,"a":"472100a04825","af":"c92aa57e312a","d":3.696,"df":4.056}],"ch":11},{"type":"cards","title":"जागरूक उपभोक्ता के 5 सूत्र","sub":null,"cards":[{"e":"🧾","t":"बिल / रसीद लें","d":"और सँभालकर रखें"},{"e":"✅","t":"मानक चिह्न देखें","d":"ISI · एगमार्क · हॉलमार्क"},{"e":"📅","t":"अंतिम तिथि जाँचें","d":"दवा, खाद्य, डिब्बाबंद सामान"},{"e":"🏷️","t":"MRP से ज़्यादा न दें","d":"MRP में सभी कर शामिल"},{"e":"📢","t":"ठगे जाएँ तो शिकायत करें","d":"हेल्पलाइन 1915 · उपभोक्ता आयोग"}],"defn":null,"note":null,"noteE":null,"cols":5,"big":false,"row":false,"steps":[{"say":"और अंत में, एक जागरूक उपभोक्ता के पाँच सूत्र — इन्हें अपने घर वालों को भी बताइए।","a":"387a02f2b30d","af":"1739026a74cb","d":7.608,"df":8.064},{"say":"एक — बिल और रसीद ज़रूर लीजिए।","c":"k0","a":"5b2d3c3312a8","af":"21a8d4bee95e","d":3.576,"df":3.84},{"say":"दो — मानक चिह्न देखकर खरीदिए।","c":"k1","a":"d169d47b6ab0","af":"a4210941cd7f","d":3.552,"df":4.08},{"say":"तीन — अंतिम तिथि ज़रूर जाँचिए।","c":"k2","a":"f1537025b702","af":"bd7fc691167a","d":3.528,"df":3.984},{"say":"चार — एम आर पी से ज़्यादा पैसे मत दीजिए।","c":"k3","a":"e30411fd9fe1","af":"2d6832a7fd4e","d":4.464,"df":4.848},{"say":"और पाँच — ठगे जाएँ, तो चुप मत रहिए। शिकायत ज़रूर कीजिए।","c":"k4","h":1.5,"a":"745a8b5c8bf9","af":"f70b16bc2d20","d":6.72,"df":7.56}],"ch":11},{"type":"end","title":"शाबाश!","sub":"आज का पाठ पूरा हुआ। घर जाकर सभी प्रश्न अपनी कॉपी में एक बार लिखकर अभ्यास ज़रूर कीजिए।","slogan":"जागो ग्राहक जागो!","steps":[{"say":"शाबाश बच्चों! आज का पाठ पूरा हुआ। घर जाकर ये सभी प्रश्न अपनी कॉपी में एक बार लिखकर अभ्यास ज़रूर कीजिए।","c":"a","fx":"chime","a":"45914af1402d","af":"e379e0d7889c","d":11.712,"df":11.76},{"say":"और हमेशा याद रखिए — जागो ग्राहक जागो! धन्यवाद।","c":"b","h":3,"a":"4bdf91211c18","af":"d04a39a3cd80","d":6.216,"df":6.72}],"ch":11}]};
+const AUD = {} || {};
+const AUDIO_BASE = "audio/";   /* web version: narration is loaded clip by clip from this folder */
+const IMGS = {"agstall":{"c":"Ministry of Agriculture and Farmers' W · GODL-India · Wikimedia Commons","pos":"50% 40%","f":"img/agstall.jpg"},"bus":{"c":"ReDHumus.Org Abonamos el cambio · CC BY-SA 2.0 · Wikimedia Commons","pos":"50% 40%","f":"img/bus.jpg"},"callc":{"c":"Sonamsaxena at English Wikipedia · Public domain · Wikimedia Commons","pos":"50% 50%","f":"img/callc.jpg"},"cinema":{"c":"DesiBoy101 · CC BY 4.0 · Wikimedia Commons","pos":"50% 45%","f":"img/cinema.jpg"},"cooker":{"c":"CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/cooker.jpg"},"fan":{"c":"Jorge Royan · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 45%","f":"img/fan.jpg"},"gold":{"c":"Sri Veerabadra Jewellers · CC0 · Wikimedia Commons","pos":"50% 75%","f":"img/gold.jpg"},"govt":{"c":"A.Savin · FAL · Wikimedia Commons","pos":"50% 50%","f":"img/govt.jpg"},"hyper":{"c":"Manivanswiki · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/hyper.jpg"},"khesari":{"c":"Quaaludes · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/khesari.jpg"},"kirana":{"c":"Renzilde · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/kirana.jpg"},"lacto":{"c":"Ssemmanda will · CC BY-SA 4.0 · Wikimedia Commons","pos":"50% 50%","f":"img/lacto.jpg"},"lpg":{"c":"Prabhupuducherry · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 40%","f":"img/lpg.jpg"},"mill":{"c":"Amrith Raj · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/mill.jpg"},"ot":{"c":"Dr.jayesh amin · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/ot.jpg"},"ration":{"c":"13.explorer · CC BY-SA 4.0 · Wikimedia Commons","pos":"50% 45%","f":"img/ration.jpg"},"rice":{"c":"Smarthem · CC0 · Wikimedia Commons","pos":"50% 50%","f":"img/rice.jpg"},"sale":{"c":"Caitlin Regan · CC BY 2.0 · Wikimedia Commons","pos":"50% 50%","f":"img/sale.jpg"},"sansad":{"c":"Nikhilb239 · CC BY-SA 4.0 · Wikimedia Commons","pos":"50% 50%","f":"img/sansad.jpg"},"scale":{"c":"எஸ்ஸார் · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 6%","f":"img/scale.jpg"},"shawl":{"c":"Owais Khursheed · CC BY-SA 4.0 · Wikimedia Commons","pos":"50% 50%","f":"img/shawl.jpg"},"spices":{"c":"Indurema · CC BY-SA 4.0 · Wikimedia Commons","pos":"50% 50%","f":"img/spices.jpg"},"stationery":{"c":"Francisco Anzola · CC BY 3.0 · Wikimedia Commons","pos":"50% 40%","f":"img/stationery.jpg"},"tobacco":{"c":"Justicekurup · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 35%","f":"img/tobacco.jpg"},"toor":{"c":"P Jeganathan · CC BY-SA 3.0 · Wikimedia Commons","pos":"50% 50%","f":"img/toor.jpg"}} || {};
+const CREDITS = [{"k":"agstall","t":"Agmark guarantees quality of food products. This stall in Agriculture Pavilion in the India International Trade Fair explains the advantages of buying agmark certified food articles.jpg","a":"Ministry of Agriculture and Farmers' Welfare","l":"GODL-India","p":"https://commons.wikimedia.org/wiki/File:Agmark_guarantees_quality_of_food_products._This_stall_in_Agriculture_Pavilion_in_the_India_International_Trade_Fair_explains_the_advantages_of_buying_agmark_certified_food_articles.jpg"},{"k":"bus","t":"Inside Bus Hyderabad.jpg","a":"ReDHumus.Org Abonamos el cambio","l":"CC BY-SA 2.0","p":"https://commons.wikimedia.org/wiki/File:Inside_Bus_Hyderabad.jpg"},{"k":"callc","t":"An Indian call center.jpg","a":"Sonamsaxena at English Wikipedia","l":"Public domain","p":"https://commons.wikimedia.org/wiki/File:An_Indian_call_center.jpg"},{"k":"cinema","t":"Ticket counter for balcony at Alankar Cinema, Pune.jpg","a":"DesiBoy101","l":"CC BY 4.0","p":"https://commons.wikimedia.org/wiki/File:Ticket_counter_for_balcony_at_Alankar_Cinema,_Pune.jpg"},{"k":"cooker","t":"Pressure cooker.jpg","a":"","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:Pressure_cooker.jpg"},{"k":"fan","t":"India - Varanasi electric fan factory - 1464.jpg","a":"Jorge Royan","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:India_-_Varanasi_electric_fan_factory_-_1464.jpg"},{"k":"gold","t":"916 Bangles.jpg","a":"Sri Veerabadra Jewellers","l":"CC0","p":"https://commons.wikimedia.org/wiki/File:916_Bangles.jpg"},{"k":"govt","t":"New Delhi government block 03-2016 img3.jpg","a":"A.Savin","l":"FAL","p":"https://commons.wikimedia.org/wiki/File:New_Delhi_government_block_03-2016_img3.jpg"},{"k":"hyper","t":"GREENS HYPER MARKET 1.jpg","a":"Manivanswiki","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:GREENS_HYPER_MARKET_1.jpg"},{"k":"khesari","t":"Lathyrus sativus seeds.JPG","a":"Quaaludes","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:Lathyrus_sativus_seeds.JPG"},{"k":"kirana","t":"Kirana shop.jpg","a":"Renzilde","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:Kirana_shop.jpg"},{"k":"lacto","t":"A lactometer.jpg","a":"Ssemmanda will","l":"CC BY-SA 4.0","p":"https://commons.wikimedia.org/wiki/File:A_lactometer.jpg"},{"k":"lpg","t":"LPG cylinder (2013).jpg","a":"Prabhupuducherry","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:LPG_cylinder_(2013).jpg"},{"k":"mill","t":"A Flour Mill seen in India.jpg","a":"Amrith Raj","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:A_Flour_Mill_seen_in_India.jpg"},{"k":"ot","t":"Laparoscopic operating theatre.jpg","a":"Dr.jayesh amin","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:Laparoscopic_operating_theatre.jpg"},{"k":"ration","t":"Government Ration retailer.jpg","a":"13.explorer","l":"CC BY-SA 4.0","p":"https://commons.wikimedia.org/wiki/File:Government_Ration_retailer.jpg"},{"k":"rice","t":"Supermarket Rice Brands 02.jpg","a":"Smarthem","l":"CC0","p":"https://commons.wikimedia.org/wiki/File:Supermarket_Rice_Brands_02.jpg"},{"k":"sale","t":"Shopping Season Diwali Sale Signs.jpg","a":"Caitlin Regan","l":"CC BY 2.0","p":"https://commons.wikimedia.org/wiki/File:Shopping_Season_Diwali_Sale_Signs.jpg"},{"k":"sansad","t":"Sansad Bhavan, Delhi, BNK.jpg","a":"Nikhilb239","l":"CC BY-SA 4.0","p":"https://commons.wikimedia.org/wiki/File:Sansad_Bhavan,_Delhi,_BNK.jpg"},{"k":"scale","t":"A man weighing tomatoes using his Tharasu in Madurai.jpg","a":"எஸ்ஸார்","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:A_man_weighing_tomatoes_using_his_Tharasu_in_Madurai.jpg"},{"k":"shawl","t":"Kashmiri shawls.jpg","a":"Owais Khursheed","l":"CC BY-SA 4.0","p":"https://commons.wikimedia.org/wiki/File:Kashmiri_shawls.jpg"},{"k":"spices","t":"Indian spices,palayam market,thiruvananthapuram,kerala.jpg","a":"Indurema","l":"CC BY-SA 4.0","p":"https://commons.wikimedia.org/wiki/File:Indian_spices,palayam_market,thiruvananthapuram,kerala.jpg"},{"k":"stationery","t":"Stationery Market (244074783).jpeg","a":"Francisco Anzola","l":"CC BY 3.0","p":"https://commons.wikimedia.org/wiki/File:Stationery_Market_(244074783).jpeg"},{"k":"tobacco","t":"Anti Tobacco Campaign at S D P Y School at Palluruthy, Ernakulam, Kochi, Kerala, India.jpg","a":"Justicekurup","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:Anti_Tobacco_Campaign_at_S_D_P_Y_School_at_Palluruthy,_Ernakulam,_Kochi,_Kerala,_India.jpg"},{"k":"toor","t":"Red gram, dal Cajanus cajan JEG3360 .jpg","a":"P Jeganathan","l":"CC BY-SA 3.0","p":"https://commons.wikimedia.org/wiki/File:Red_gram,_dal_Cajanus_cajan_JEG3360_.jpg"}] || [];
+</script>
+<script>
+(function(){
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const stage = $('#stage'), view = $('#view');
+
+/* ---------- scaling ---------- */
+const wrap = $('#wrap');
+function fitStage(){
+  const W = wrap.clientWidth, H = wrap.clientHeight, s = Math.min(W / 1600, H / 900);
+  stage.style.transform = `translate(${(W - 1600 * s) / 2}px,${(H - 900 * s) / 2}px) scale(${s})`;
+  $('#start').classList.toggle('portrait', H > W * 1.1);
+}
+addEventListener('resize', fitStage); fitStage();
+/* never let focus / scrollIntoView shift the fixed 16:9 stage */
+[wrap, stage, view].forEach(n => n.addEventListener('scroll', () => { n.scrollTop = 0; n.scrollLeft = 0; }));
+addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); });
+
+/* ---------- photos: decode once into blob URLs ---------- */
+for (const k in IMGS) {
+  if (IMGS[k].f) { IMGS[k].u = IMGS[k].f; new Image().src = IMGS[k].f; continue; }   /* web version: photo files, preloaded */
+  try { const b = atob(IMGS[k].d), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    IMGS[k].u = URL.createObjectURL(new Blob([u], { type: 'image/jpeg' })); } catch (e) { IMGS[k].u = 'data:image/jpeg;base64,' + IMGS[k].d; }
+}
+function photo(k, cls, extra){
+  const p = IMGS[k]; if (!p) return '';
+  return `<figure class="ph ${cls || ''}"><img src="${p.u}" style="object-position:${p.pos || '50% 50%'}" alt="">${p.c ? `<figcaption class="cr">📷 ${esc(p.c)}</figcaption>` : ''}${extra ? `<div class="phb">${extra}</div>` : ''}</figure>`;
+}
+
+/* ---------- voices & timeline ---------- */
+const VOICES = { m: { name: 'गुरुजी', emo: '👨‍🏫' }, f: { name: 'दीदी', emo: '👩‍🏫' } };
+let VOICE = 'm';
+try { if (localStorage.getItem('paath23_voice') === 'f') VOICE = 'f'; } catch (e) {}
+const GAP = 0.35, LEAD = 0.7, TAIL = 0.9;
+let TOTAL = 0;
+function applyVoice(){
+  const f = VOICE === 'f';
+  L.scenes.forEach(s => s.steps.forEach(st => {
+    if (!st.say) return;
+    st._a = f && st.af ? st.af : st.a; st._d = f && st.df ? st.df : st.d; st._say = f && st.sayF ? st.sayF : st.say; st._ch = null;
+  }));
+  TOTAL = 0;
+  L.scenes.forEach((s, i) => {
+    s.i = i; s.t0 = TOTAL; s.offs = []; let t = LEAD;
+    s.steps.forEach(st => { s.offs.push(t); t += (st._d || 0) + (st.th ? st.th + 0.3 : 0) + (st.h || 0) + GAP; });
+    s.dur = t + TAIL; TOTAL += s.dur;
+  });
+  L.chapters.forEach(c => {
+    const sc = L.scenes.filter(s => s.ch === c.n);
+    c.first = sc[0].i; c.t0 = sc[0].t0; c.dur = sc.reduce((a, s) => a + s.dur, 0);
+  });
+}
+applyVoice();
+const fmt = t => { t = Math.max(0, Math.round(t)); const m = Math.floor(t / 60), s = t % 60; return m + ':' + String(s).padStart(2, '0'); };
+
+/* ---------- state ---------- */
+let runId = 0, playing = false, paused = false, sceneIdx = -1, stepIdx = -1, curScene = null, curStep = null;
+let playhead = 0, curAudio = null, stepStart = 0, speed = 1, capsOn = true;
+const SPEEDS = [1, 1.15, 0.9];
+
+/* clock (setInterval keeps running when the tab is in background) */
+const waiters = new Set();
+let lastT = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = now - lastT; lastT = now;
+  if (!playing || paused) return;
+  playhead += dt / 1000;
+  for (const w of Array.from(waiters)) { w.left -= dt; if (w.left <= 0) { waiters.delete(w); w.res(); } }
+}, 40);
+const sleep = ms => new Promise(res => { if (ms <= 0) return res(); waiters.add({ left: ms, res }); });
+
+/* ---------- sound effects ---------- */
+let AC = null;
+function ac(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return AC; }
+function tone(f, t0, dur, vol, type){
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function sfx(k){
+  if (k === 'chime') { tone(784, 0, .55, .13); tone(1175, .12, .8, .11); }
+  else if (k === 'tick') { tone(880, 0, .07, .045); }
+  else if (k === 'pop') { tone(660, 0, .2, .08); tone(990, .06, .25, .06); }
+  else if (k === 'ch') { tone(523, 0, .7, .06); tone(659, .1, .7, .05); tone(784, .2, .9, .05); }
+}
+
+/* ---------- captions ---------- */
+function chunks(text){
+  const parts = text.split(/(?<=[।?!])\s+/).filter(Boolean);
+  const out = [];
+  for (const p of parts) {
+    if (out.length && (out[out.length - 1] + ' ' + p).length <= 100) out[out.length - 1] += ' ' + p;
+    else if (p.length > 125) {
+      const sub = p.split(/(?<=[,—])\s+/); let cur = '';
+      for (const s of sub) { if (cur && (cur + ' ' + s).length > 105) { out.push(cur); cur = s; } else cur = cur ? cur + ' ' + s : s; }
+      if (cur) out.push(cur);
+    } else out.push(p);
+  }
+  const total = out.reduce((a, s) => a + s.length, 0) || 1; let acc = 0;
+  return out.map(s => { const c = { s, f: acc / total }; acc += s.length; return c; });
+}
+const capTxt = $('#cap .txt'); let capShown = '';
+function setCap(s){ if (s !== capShown) { capShown = s; capTxt.textContent = s; } }
+
+/* ---------- audio ---------- */
+function clipSrc(id){ return !id ? null : AUD[id] ? 'data:audio/mpeg;base64,' + AUD[id] : AUDIO_BASE ? AUDIO_BASE + id + '.mp3' : null; }
+/* web version: fetch the next few clips ahead so there is no gap between sentences */
+const PRE = new Map();
+function takeAudio(id, src){ const a = PRE.get(id); if (a) { PRE.delete(id); return a; } return new Audio(src); }
+function prefetchAhead(s, k){
+  if (!AUDIO_BASE) return;
+  let n = 0;
+  for (let i = s; i < L.scenes.length && n < 4; i++) {
+    const steps = L.scenes[i].steps;
+    for (let j = i === s ? k + 1 : 0; j < steps.length && n < 4; j++) {
+      const id = steps[j].say && steps[j]._a; if (!id) continue; n++;
+      if (!PRE.has(id)) { const a = new Audio(); a.preload = 'auto'; a.src = clipSrc(id); PRE.set(id, a); }
+    }
+  }
+  while (PRE.size > 8) PRE.delete(PRE.keys().next().value);
+}
+function playClip(st){
+  return new Promise(res => {
+    stepStart = performance.now();
+    const src = clipSrc(st._a);
+    const fallback = () => sleep((st._d || 2) * 1000 / speed).then(res);
+    if (!src) { curAudio = null; fallback(); return; }
+    const a = takeAudio(st._a, src);
+    a.playbackRate = speed; a._res = res; curAudio = a;
+    /* safety net for a slow or dropped connection: never wait forever for one sentence */
+    if (AUDIO_BASE) sleep(((st._d || 2) / speed + 20) * 1000).then(() => { if (curAudio === a) { a.pause(); curAudio = null; res(); } });
+    a.onended = () => { if (curAudio === a) curAudio = null; res(); };
+    a.onerror = () => { if (curAudio === a) { curAudio = null; fallback(); } };
+    if (!paused) { const p = a.play(); if (p && p.catch) p.catch(() => { if (curAudio === a) { curAudio = null; fallback(); } }); }
+  });
+}
+function cancelAll(){
+  runId++;
+  for (const w of Array.from(waiters)) w.res(); waiters.clear();
+  if (curAudio) { const a = curAudio; curAudio = null; a.onended = null; a.onerror = null; a.pause(); a._res && a._res(); }
+  stage.classList.remove('thinking', 'speaking');
+}
+
+/* ---------- runner ---------- */
+async function run(from){
+  cancelAll(); const my = runId;
+  playing = true; setPaused(false); hideOv('#start'); hideOv('#menu');
+  for (let s = from; s < L.scenes.length; s++) {
+    if (my !== runId) return;
+    await playScene(s, my);
+  }
+  if (my === runId) { playing = false; try { localStorage.removeItem(KEY); } catch (e) {} showCtl(true); }
+}
+async function playScene(s, my){
+  const sc = L.scenes[s]; sceneIdx = s; stepIdx = -1; playhead = sc.t0; curStep = null; setCap('');
+  render(sc); save(s);
+  await sleep(LEAD * 1000); if (my !== runId) return;
+  for (let k = 0; k < sc.steps.length; k++) {
+    const st = sc.steps[k]; stepIdx = k; curStep = st; playhead = sc.t0 + sc.offs[k];
+    if (st.c) cue(st.c);
+    if (st.fx) sfx(st.fx);
+    prefetchAhead(s, k);
+    if (st.say) { st._ch = st._ch || chunks(st._say); setCap(st._ch[0].s); await playClip(st); if (my !== runId) return; }
+    if (st.th) { await think(st.th, my); if (my !== runId) return; }
+    await sleep(((st.h || 0) + GAP) * 1000); if (my !== runId) return;
+  }
+  await sleep(TAIL * 1000);
+}
+async function think(sec, my){
+  const rf = $('#cap .rfg'), tn = $('#cap .tn');
+  rf.style.animation = 'none'; void rf.getBoundingClientRect(); rf.style.animation = `ring ${sec}s linear forwards`;
+  stage.classList.add('thinking'); cue('think');
+  for (let i = sec; i > 0; i--) { if (my !== runId) return; tn.textContent = i; sfx('tick'); await sleep(1000); }
+  stage.classList.remove('thinking');
+  await sleep(300);
+}
+function setPaused(p){
+  paused = p; stage.classList.toggle('paused', p);
+  $('#pIcon').setAttribute('d', p ? 'M7 4.5v15l13-7.5z' : 'M6 5h4v14H6zM14 5h4v14h-4z');
+  if (curAudio) { if (p) curAudio.pause(); else { const q = curAudio.play(); q && q.catch && q.catch(() => {}); } }
+  if (p) showCtl(true); else armHide();
+  wake(!p);
+}
+function togglePlay(){ if (!playing) { run(sceneIdx >= 0 && sceneIdx < L.scenes.length - 1 ? sceneIdx : 0); return; } setPaused(!paused); }
+function jump(d){
+  if (sceneIdx < 0) return;
+  let t = sceneIdx + d;
+  if (d < 0 && playhead - L.scenes[sceneIdx].t0 > 4) t = sceneIdx;
+  run(Math.max(0, Math.min(L.scenes.length - 1, t)));
+}
+
+/* ---------- UI loop ---------- */
+const pFill = $('#prog .fill'), tTime = $('#tTime'), tCh = $('#tCh');
+function ui(){
+  const sc = curScene;
+  let ph = playhead;
+  if (sc && curStep && stepIdx >= 0) { const nxt = stepIdx + 1 < sc.offs.length ? sc.t0 + sc.offs[stepIdx + 1] : sc.t0 + sc.dur; ph = Math.min(ph, nxt); }
+  pFill.style.width = (100 * ph / TOTAL).toFixed(3) + '%';
+  tTime.textContent = fmt(ph) + ' / ' + fmt(TOTAL);
+  if (curStep && curStep._ch && curStep._ch.length > 1) {
+    let f = 0;
+    if (curAudio && curAudio.duration) f = curAudio.currentTime / curAudio.duration;
+    else if (!curAudio && curStep._d) f = Math.min(1, (performance.now() - stepStart) / 1000 * speed / curStep._d);
+    let c = curStep._ch[0];
+    for (const x of curStep._ch) if (f + 0.02 >= x.f) c = x;
+    setCap(c.s);
+  }
+  stage.classList.toggle('speaking', !!curAudio && !curAudio.paused);
+  requestAnimationFrame(ui);
+}
+requestAnimationFrame(ui);
+
+/* ---------- rendering helpers ---------- */
+function fitText(el){
+  const min = +(el.dataset.min || 18); let fs = parseFloat(getComputedStyle(el).fontSize), g = 60;
+  while (g-- > 0 && el.scrollHeight > el.clientHeight + 2 && fs > min) { fs -= 1; el.style.fontSize = fs + 'px'; }
+}
+function badge(m){
+  if (m === 'ISI') return `<div class="bd bd-isi"><b>ISI</b></div>`;
+  if (m === 'AG') return `<div class="bd bd-ag"><span class="emo">🌾</span><b>AGMARK</b></div>`;
+  if (m === 'HM') return `<div class="bd bd-hm"><span class="emo">💍</span><b>HALLMARK</b></div>`;
+  if (m === 'WM') return `<div class="bd bd-wm"><span class="emo">🧶</span><b>WOOLMARK</b></div>`;
+  return '';
+}
+const TIERS = [['राष्ट्रीय आयोग', '₹10 करोड़ से ऊपर'], ['राज्य आयोग', '₹1 करोड़ से ₹10 करोड़ तक'], ['जिला आयोग', '₹1 करोड़ तक']];
+function tiersHTML(mini, hl){
+  return `<div class="tiers ${mini ? 'mini' : ''} ${hl != null ? 'dim' : ''}">${TIERS.map((t, i) =>
+    `<div class="tier tr${i} ${hl != null && (hl === 3 || hl === 2 - i) ? 'lit' : ''}" data-tr="${2 - i}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>`;
+}
+function vis(v){
+  if (!v) return '';
+  switch (v.k) {
+    case 'badge': return badge(v.m);
+    case 'marks': return `<div class="mks">${['ISI', 'AG', 'HM', 'WM'].map(badge).join('')}</div>`;
+    case 'tiers': return tiersHTML(true, v.hl);
+    case 'mrp': return `<div class="mrp"><div class="tag"><small>अधिकतम खुदरा मूल्य</small><b>MRP ₹${esc(v.mrp)}</b><small>(सभी करों सहित)</small></div><div class="ask">“₹${esc(v.ask)} दीजिए!”</div><div class="x">✘ यह शोषण है</div></div>`;
+    case 'flow': return `<div class="flow">${v.s.map((x, i) => `<div class="flw ${i <= v.hl ? 'lit' : ''}">${esc(x)}</div>${i < v.s.length - 1 ? '<div class="fla">▼</div>' : ''}`).join('')}</div>`;
+    case 'tl': return `<div class="mtl">${v.ev.map((e, i) => `<div class="${v.hl == null || (Array.isArray(v.hl) ? v.hl.includes(i) : i <= v.hl) ? 'lit' : ''}"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div>`;
+    case 'stats': return `<div class="stats">${v.s.map((x, i) => `<div class="stat ${i === v.hl ? 'hi' : ''}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`;
+    case 'pair': return `<div class="pair"><div>${photo(v.a)}<b>${esc(v.la)}</b></div><div>${photo(v.b)}<b class="no">${esc(v.lb)}</b></div></div>`;
+  }
+  return '';
+}
+/* figure for a list-layout point: photo (with badge overlay) or a diagram */
+function figure(it){
+  if (it.img && (!it.vis || it.vis.k === 'badge')) return photo(it.img, 'dph', it.vis ? badge(it.vis.m) : '');
+  return vis(it.vis);
+}
+const exHTML = (ex, later, cls) => ex ? `<div class="${cls} ${later ? 'later' : ''}"><b>उदाहरण</b>${esc(ex)}</div>` : '';
+
+/* ---------- scene renderers ---------- */
+const R = {
+  title: s => `<div class="ttl">
+      <div class="ttl-k pop" data-c="t1">${esc(s.kicker)}</div>
+      <h1 class="ttl-h" data-c="t1">${esc(s.title)}</h1>
+      <div class="ttl-bar" data-c="t1"></div>
+      <div class="ttl-s" data-c="t2">${esc(s.sub)}</div>
+      ${s.photos ? `<div class="ttl-ph" data-c="t3">${s.photos.map((k, i) => `<div class="tp" style="--r:${[-4, 3, -2, 4][i % 4]}deg">${photo(k).replace('class="ph ', `style="--i:${i}" class="ph `)}</div>`).join('')}</div>`
+        : `<div class="ttl-icons" data-c="t3">${s.icons.map((e, i) => `<span class="emo" style="--d:${i * .35}s">${e}</span>`).join('')}</div>`}
+      <div class="ttl-chip card" data-c="t4"><span class="emo">✍️</span>${esc(s.chip)}</div></div>`,
+  end: s => `<div class="endc">
+      <div class="big emo pop" data-c="a">🎉</div>
+      <h1 data-c="a">${esc(s.title)}</h1>
+      <div class="ttl-s" data-c="a">${esc(s.sub)}</div>
+      <div class="slogan pop" data-c="b">${esc(s.slogan)}</div>
+      <div class="endbtns" data-c="b"><button class="pri" data-act="replay">↻ फिर से देखें</button><button data-act="menu">☰ खण्ड चुनें</button><button data-act="credits">📷 चित्र साभार</button></div></div>`,
+  agenda: s => {
+    const g = {}; s.groups.forEach((arr, gi) => arr.forEach(n => g[n] = gi));
+    return `<div class="hd"><h2 class="h2">${esc(s.title)}</h2></div>
+      <div class="agrid">${L.chapters.filter(c => c.n > 0).map(c => `<div class="agt card" data-c="g${g[c.n]}">
+        <span class="an" style="background:${c.acc}">${c.n}</span><span>${esc(c.title)}</span><span class="ae emo">${c.icon || ''}</span></div>`).join('')}</div>`;
+  },
+  chapter: s => `<div class="chp">
+      <div class="chp-ring pop" data-c="a"><span class="emo">${s.icon}</span></div>
+      <div class="chp-r">
+        <div class="chp-k" data-c="a">खण्ड ${s.n} / ${L.chapters.length - 1}</div>
+        <h2 class="chp-h" data-c="a">${esc(s.title)}</h2>
+        <div class="chp-s" data-c="a">${esc(s.sub)}</div>
+        <div class="chp-bar" data-c="a"></div>
+      </div></div>`,
+  cards: s => {
+    const n = s.cards.length, cols = s.cols || (n <= 4 ? n : (n === 5 ? 5 : 3));
+    return `<div class="hd"><h2 class="h2">${esc(s.title)}</h2>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}</div>
+      ${s.def ? `<div class="defbox" data-c="def"><span class="emo">📖</span><div>${esc(s.def)}</div></div>` : ''}
+      <div class="cgrid ${s.row ? 'row' : ''}" style="grid-template-columns:repeat(${cols},1fr)">${s.cards.map((k, i) => `
+        <div class="kcard card ${s.big ? 'big' : ''} ${k.img ? 'hasph' : ''} pop" data-c="k${i}">${k.img ? photo(k.img) : `<div class="ic emo">${k.e}</div>`}<div><div class="ct">${esc(k.t)}</div>${k.d ? `<div class="cd">${esc(k.d)}</div>` : ''}</div></div>`).join('')}</div>
+      ${s.note ? `<div class="note" data-c="note"><span class="emo">${s.noteE || '💡'}</span><div>${esc(s.note)}</div></div>` : ''}`;
+  },
+  story: s => `<div class="hd"><h2 class="h2">${esc(s.title)}</h2></div>
+      <div class="story" style="grid-template-columns:repeat(${s.panels.length},1fr)">${s.panels.map((p, i) => `
+        <div class="panel card pop" data-c="p${i}"><span class="pnum">${i + 1}</span><div class="pe emo">${p.e}</div><div class="pc">${esc(p.cap)}</div></div>`).join('')}</div>
+      ${s.moral ? `<div class="moral" data-c="moral"><span class="emo">👉</span>${esc(s.moral)}</div>` : ''}`,
+  marks: s => `<div class="hd"><h2 class="h2">${esc(s.title)}</h2>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}</div>
+      <div class="marks">${s.marks.map((m, i) => `<div class="mk card pop ${m.img ? 'hasph' : ''}" data-c="m${i}">${m.img ? photo(m.img) : ''}${badge(m.m)}<div class="mkn">${esc(m.name)}</div><div class="mkf">${esc(m.for)}</div><div class="mke">${esc(m.ex)}</div></div>`).join('')}</div>
+      ${s.trick ? `<div class="trick" data-c="trick"><span class="emo">🧠</span><div>${esc(s.trick)}</div></div>` : ''}
+      ${s.note ? `<div class="note" data-c="note"><span class="emo">ℹ️</span><div>${esc(s.note)}</div></div>` : ''}`,
+  timeline: s => {
+    const n = s.ev.length, half = 50 / n;
+    return `<div class="hd"><h2 class="h2">${esc(s.title)}</h2></div>
+      <div class="tl"><div class="tl-line" style="left:${half}%;right:${half}%"><i class="tl-prog"></i></div>
+        <div class="tl-evs" style="grid-template-columns:repeat(${n},1fr)">${s.ev.map((e, i) => `
+          <div class="tl-ev" data-c="y${i}"><div class="tl-y">${esc(e.y)}</div><div class="tl-dot"></div><div class="tl-card card"><b>${esc(e.t)}</b><span>${esc(e.d)}</span></div></div>`).join('')}</div></div>
+      ${s.note ? `<div class="note" data-c="note"><span class="emo">➕</span><div>${esc(s.note)}</div></div>` : ''}`;
+  },
+  tiers: s => `<div class="hd"><h2 class="h2">${esc(s.title)}</h2></div>
+      <div class="tierwrap"><div class="tiers">${TIERS.map((t, i) => `<div class="tier tr${i}" data-c="r${2 - i}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
+        <div class="tierside">${s.side.map((x, i) => `<div class="tsi card" data-c="${x.c}"><span class="emo">${x.e}</span><div>${esc(x.t)}</div></div>`).join('')}</div></div>
+      ${s.note ? `<div class="note" data-c="note"><span class="emo">👍</span><div>${esc(s.note)}</div></div>` : ''}`,
+  mcq: s => `<div class="qcard card" data-c="q"><div><span class="qlabel">${esc(s.label)}</span></div><div class="qtext fit">${esc(s.q)}</div></div>
+      <div class="opts">${s.opts.map((o, i) => `<div class="opt card ${i === s.ans ? 'right' : ''}" data-c="o${i}"><span class="onum">${i + 1}</span><span>${esc(o)}</span><span class="mark">✓</span></div>`).join('')}</div>
+      <div class="exbox" data-c="ex"><span class="emo">💡</span><div><b>समझिए</b><p class="fit">${esc(s.ex)}</p></div></div>`,
+  fill: s => `<div><span class="qlabel" data-c="q">${esc(s.label)}</span></div>
+      <div class="fillcard card" data-c="q"><p class="fs fit">${esc(s.pre)} <span class="blank"><span class="qm">?</span><span class="ans">${esc(s.ans)}</span></span> ${esc(s.post)}</p></div>
+      <div class="exbox" data-c="ex"><span class="emo">💡</span><div><b>समझिए</b><p class="fit">${esc(s.ex)}</p></div></div>`,
+  tf: s => `<div class="tfcard card" data-c="q"><div><span class="qlabel">${esc(s.label)}</span></div><p class="tfs fit">${esc(s.st)}</p><div class="stamp ${s.truth ? 't' : 'f'}">${s.truth ? 'सत्य ✔' : 'असत्य ✘'}</div></div>
+      <div class="tfopts" data-c="q"><div class="tfo t ${s.truth ? 'right' : ''}">✔ सत्य</div><div class="tfo f ${!s.truth ? 'right' : ''}">✘ असत्य</div></div>
+      ${s.fix ? `<div class="fixbox" data-c="fix"><b>✔ सही कथन:</b> ${esc(s.fix)}</div>` : ''}
+      ${s.ex ? `<div class="exbox" data-c="ex"><span class="emo">💡</span><div><b>समझिए</b><p class="fit">${esc(s.ex)}</p></div></div>` : ''}`,
+  match: s => `<div class="mhd" data-c="cols"><span class="qlabel">${esc(s.label)}</span><h2 class="h3">${esc(s.title)}</h2>${s.tag ? `<span class="yr">📝 ${esc(s.tag)}</span>` : ''}</div>
+      <div class="mwrap ${s.L.length > 5 ? 'many' : ''}" data-c="cols">
+        <div class="mcol L"><div class="mh">अ</div>${s.L.map((x, i) => `<div class="mi" data-l="${i}"><span class="mn">${i + 1}</span><span>${esc(x)}</span></div>`).join('')}</div>
+        <svg class="mlines"></svg>
+        <div class="mcol R"><div class="mh">ब</div>${s.R.map((x, j) => `<div class="mi" data-r="${j}"><span>${esc(x)}</span></div>`).join('')}</div>
+      </div>
+      <div class="mans" data-c="done">उत्तर— ${s.P.map((j, i) => `${i + 1}. ${LET[j]}`).join(', ')}</div>`,
+  ow: s => `<div class="owq card" data-c="q"><div><span class="qlabel">${esc(s.label)}</span></div><p class="fit">${esc(s.q)}</p></div>
+      <div class="owrow">${s.img ? `<div class="pop" data-c="rev">${photo(s.img, 'owph')}</div>` : ''}<div class="owa pop" data-c="rev"><span class="emo">${s.e}</span><span><small>उत्तर: </small>${esc(s.ans)}</span></div></div>
+      <div class="exbox" data-c="ex"><span class="emo">💡</span><div><b>समझिए</b><p class="fit">${esc(s.ex)}</p></div></div>`,
+  key: s => `<div class="hd"><h2 class="h2">${esc(s.title)}</h2><p class="sub">${esc(s.sub || '')}</p></div>
+      <div class="keygrid" data-c="a">${s.items.map((x, i) => `<div class="kchip" style="--i:${i}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`,
+  qa: s => {
+    const head = `<div class="qahd card" data-c="q"><div class="qatop"><span class="qlabel">${esc(s.label)}</span>${s.tag ? `<span class="yr">📝 परीक्षा ${esc(s.tag)}</span>` : ''}</div>
+      <div class="qaq fit">${esc(s.q)}</div>${(s.alt || []).map(a => `<div class="qaalt"><i>अथवा</i>${esc(a)}</div>`).join('')}</div>`;
+    let body;
+    if (s.layout === 'list') {
+      body = `<div class="qabody list"><div class="qal">
+        ${s.lead ? `<div class="qalead fit" data-c="lead">${esc(s.lead)}</div>` : ''}
+        <div class="qalw"><div class="qalist ${s.items.length > 7 ? 'dense' : ''}">${s.items.map((it, i) => `<div class="qli fl" data-c="i${i}"><span class="qn">${it.n || '✦'}</span><span>${esc(it.t)}</span>${it.extra ? '<span class="xt">अतिरिक्त</span>' : ''}</div>`).join('')}</div></div></div>
+        <div class="qad"></div></div>`;
+    } else {
+      body = `<div class="qabody text"><div class="qat card"><div class="qatin"><span class="qatlbl">✍️ उत्तर</span>${s.items.map((it, i) => `<p class="qp" data-c="i${i}">${esc(it.x)}</p>`).join('')}</div></div>
+        <div class="qav"></div></div>`;
+    }
+    return head + body + (s.tip ? `<div class="tip" data-c="tip"><span class="emo">📝</span><div><b>परीक्षा टिप</b>${esc(s.tip)}</div></div>` : '');
+  }
+};
+const LET = ['(क)', '(ख)', '(ग)', '(घ)', '(ङ)', '(च)', '(छ)'];
+const PCOL = ['#E8772E', '#2475B8', '#21945A', '#8A52C2', '#D4453A', '#B8860B', '#1A8F84'];
+
+/* ---------- cue handlers ---------- */
+const CUE = {
+  cards(s, el, c){ if (/^k\d+$/.test(c)) { $$('.kcard', el).forEach(x => x.classList.remove('cur')); const k = $(`[data-c="${c}"]`, el); k && k.classList.add('cur'); } if (c === 'note') $$('.kcard', el).forEach(x => x.classList.remove('cur')); },
+  timeline(s, el, c){ const m = /^y(\d+)$/.exec(c); if (m) { const n = s.ev.length; $('.tl-prog', el).style.width = (n > 1 ? 100 * (+m[1]) / (n - 1) : 100) + '%'; } },
+  match(s, el, c){
+    const m = /^p(\d+)$/.exec(c); if (!m) return;
+    const i = +m[1], j = s.P[i], col = PCOL[i % PCOL.length];
+    const li = $(`[data-l="${i}"]`, el), ri = $(`[data-r="${j}"]`, el), wrap = $('.mwrap', el), svg = $('.mlines', el);
+    [li, ri].forEach(x => { x.style.setProperty('--pc', col); x.classList.add('m'); });
+    ri.insertAdjacentHTML('beforeend', `<span class="mb" style="--pc:${col}">${i + 1}</span>`);
+    const pos = x => { let t = 0, l = 0, n = x; while (n && n !== wrap) { t += n.offsetTop; l += n.offsetLeft; n = n.offsetParent; } return { t, l, w: x.offsetWidth, h: x.offsetHeight }; };
+    const a = pos(li), b = pos(ri);
+    const x1 = a.l + a.w, y1 = a.t + a.h / 2, x2 = b.l - 2, y2 = b.t + b.h / 2, dx = (x2 - x1) * .5;
+    const ns = 'http://www.w3.org/2000/svg', p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`); p.setAttribute('stroke', col);
+    svg.appendChild(p); const len = p.getTotalLength();
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.getBoundingClientRect(); p.style.strokeDashoffset = 0;
+    [[x1, y1], [x2, y2]].forEach(([cx, cy]) => { const d = document.createElementNS(ns, 'circle'); d.setAttribute('cx', cx); d.setAttribute('cy', cy); d.setAttribute('r', 7); d.setAttribute('fill', col); svg.appendChild(d); });
+  },
+  qa(s, el, c){
+    let m = /^i(\d+)$/.exec(c);
+    if (m) {
+      const i = +m[1], it = s.items[i];
+      if (s.layout === 'list') {
+        const lis = $$('.qli', el);
+        lis.forEach((x, k) => { x.classList.toggle('cur', k === i); x.classList.toggle('done', k < i); });
+        const lw = $('.qalw', el), li = lis[i], needL = li.offsetTop + li.offsetHeight + 10 - lw.clientHeight;
+        $('.qalist', el).style.transform = needL > 0 ? `translateY(${-needL}px)` : '';
+        swap($('.qad', el), 'dc card', `<div class="dch"><span class="dce emo">${it.e || '📌'}</span><div class="dct">${esc(it.t)}</div></div>
+          <div class="dcb"><div class="dcx fit"><span class="lbl">✍️ परीक्षा में लिखें</span>${esc(it.x)}</div>${(it.vis || it.img) ? `<div class="dcf">${figure(it)}</div>` : ''}</div>
+          ${exHTML(it.ex, it.exc, 'dcex')}`);
+      } else {
+        const ps = $$('.qp', el); ps.forEach((x, k) => x.classList.toggle('cur', k === i));
+        const box = $('.qat', el), inner = $('.qatin', el), p = ps[i];
+        const need = p.offsetTop + p.offsetHeight + 72 - box.clientHeight;
+        inner.style.transform = need > 0 ? `translateY(${-need}px)` : '';
+        box.classList.toggle('scrolled', need > 0); if (need > 0) box.style.setProperty('--mt', (need + 30) + 'px');
+        swap($('.qav', el), 'vc' + (it.img && (!it.vis || it.vis.k === 'badge') ? ' hasph' : ''), `${it.img && (!it.vis || it.vis.k === 'badge') ? photo(it.img, 'vph', it.vis ? badge(it.vis.m) : '') : it.vis ? `<div class="vfig">${vis(it.vis)}</div>` : `<div class="vce emo">${it.e || '📌'}</div>`}
+          ${it.cap ? `<div class="vcap">${esc(it.cap)}</div>` : ''}${exHTML(it.ex, it.exc, 'vcex')}`);
+      }
+      return;
+    }
+    m = /^i(\d+)x$/.exec(c);
+    if (m) { const e = $('.dc:not(.out) .dcex.later, .vc:not(.out) .vcex.later', el); e && e.classList.add('show'); }
+    if (c === 'tip') { $$('.qli', el).forEach(x => { x.classList.remove('cur'); x.classList.add('done'); }); $$('.qp', el).forEach(x => x.classList.remove('cur')); }
+  },
+  tiers(s, el, c){ /* reveal handled by data-c */ }
+};
+function swap(box, cls, html){
+  $$(':scope > div', box).forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 420); });
+  const d = document.createElement('div'); d.className = cls; d.innerHTML = html; box.appendChild(d);
+  $$('.fit', d).forEach(fitText);
+}
+function cue(c){
+  if (!curScene) return;
+  const el = curScene.el;
+  $$(`[data-c~="${c}"]`, el).forEach(x => x.classList.add('on'));
+  el.classList.add('c-' + c);
+  const h = CUE[curScene.type]; h && h(curScene, el, c);
+}
+
+/* ---------- render scene ---------- */
+function render(sc){
+  const ch = L.chapters[sc.ch];
+  stage.style.setProperty('--acc', ch.acc); stage.style.setProperty('--soft', ch.soft);
+  $('#chpill .n').textContent = ch.n; $('#chpill .t').textContent = ch.title; tCh.textContent = ch.n ? `खण्ड ${ch.n} · ${ch.title}` : ch.title;
+  stage.classList.toggle('nohdr', sc.type === 'title' || sc.type === 'end' || sc.type === 'chapter');
+  $$('.scene', view).forEach(o => { if (!o.classList.contains('out')) { o.classList.add('out'); setTimeout(() => o.remove(), 520); } });
+  const el = document.createElement('div'); el.className = 'scene t-' + sc.type; el.innerHTML = R[sc.type](sc);
+  view.appendChild(el); sc.el = el; curScene = sc;
+  $$('.fit', el).forEach(fitText);
+  $$('.chbtn', document).forEach(b => b.classList.toggle('cur', +b.dataset.ch === ch.n));
+}
+
+/* ---------- controls ---------- */
+let hideT = 0;
+function showCtl(stay){ stage.classList.add('showctl'); stage.classList.remove('hidecur'); clearTimeout(hideT); if (!stay) armHide(); }
+function armHide(){ clearTimeout(hideT); hideT = setTimeout(() => { if (playing && !paused && !$('#menu').classList.contains('show')) { stage.classList.remove('showctl'); stage.classList.add('hidecur'); } }, 2600); }
+function hideOv(s){ $(s).classList.remove('show'); if (s === '#menu') stage.classList.remove('menuopen'); }
+function openMenu(){ buildList($('#mList')); $('#menu').classList.add('show'); stage.classList.add('menuopen'); showCtl(true); }
+function buildList(box){
+  box.innerHTML = L.chapters.map(c => `<button class="chbtn ${curScene && curScene.ch === c.n ? 'cur' : ''}" data-ch="${c.n}"><span class="cn" style="background:${c.acc}">${c.n}</span><span>${esc(c.title)}</span><span class="cd">${fmt(c.dur)}</span></button>`).join('');
+  $$('.chbtn', box).forEach(b => b.onclick = e => { e.stopPropagation(); ac(); run(L.chapters[+b.dataset.ch].first); });
+}
+function toggleFs(){ const d = document; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = d.documentElement; const f = r.requestFullscreen || r.webkitRequestFullscreen; f && f.call(r).catch && f.call(r).catch(() => {}); } }
+function enterFs(){ const r = document.documentElement; try { const f = r.requestFullscreen || r.webkitRequestFullscreen; if (f && !document.fullscreenElement) { const p = f.call(r); p && p.catch && p.catch(() => {}); } } catch (e) {} }
+let wl = null;
+async function wake(on){ try { if (on && !wl && navigator.wakeLock) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => wl = null); } else if (!on && wl) { wl.release(); wl = null; } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && playing && !paused) wake(true); });
+
+/* ---------- voice choice ---------- */
+let sample = null;
+function stopSample(){ if (sample) { sample.pause(); sample = null; } }
+function voiceUI(){
+  $$('.vb').forEach(b => b.classList.toggle('sel', b.dataset.v === VOICE));
+  $('#bVoice').textContent = VOICES[VOICE].emo + ' ' + VOICES[VOICE].name;
+  $('#cap .wn').textContent = VOICES[VOICE].name;
+  $('#stDur').textContent = Math.round(TOTAL / 60);
+  buildList($('#sList')); $$('#sList .chbtn').forEach(b => b.addEventListener('click', () => { stopSample(); enterFs(); }, true));
+}
+function setVoice(v, restart){
+  if (v === VOICE) return; VOICE = v;
+  try { localStorage.setItem('paath23_voice', v); } catch (e) {}
+  applyVoice(); voiceUI();
+  if (restart && playing && sceneIdx >= 0) run(sceneIdx);
+}
+$$('.vb').forEach(b => b.onclick = e => {
+  e.stopPropagation(); setVoice(b.dataset.v); stopSample();
+  const src = clipSrc(L.scenes[0].steps[0]._a);
+  if (src) { sample = new Audio(src); sample.play().catch(() => {}); }
+});
+$('#bVoice').onclick = e => { e.stopPropagation(); setVoice(VOICE === 'm' ? 'f' : 'm', true); };
+
+/* ---------- photo credits ---------- */
+function openCredits(){
+  $('#crList').innerHTML = CREDITS.map(c => `<div class="cri">${photo(c.k)}<div><b>${esc(c.t)}</b>${esc(c.a || 'Wikimedia Commons')} · ${esc(c.l)}<br><span>${esc(c.p)}</span></div></div>`).join('');
+  $('#credits').classList.add('show'); stage.classList.add('menuopen');
+  if (playing && !paused) setPaused(true);
+}
+$('#crClose').onclick = e => { e.stopPropagation(); hideOv('#credits'); stage.classList.remove('menuopen'); };
+$('#credits').onclick = e => { e.stopPropagation(); if (e.target.id === 'credits') { hideOv('#credits'); stage.classList.remove('menuopen'); } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-act="credits"]'); if (b) { e.stopPropagation(); openCredits(); } }, true);
+
+$('#bPlay').onclick = e => { e.stopPropagation(); togglePlay(); };
+$('#bPrev').onclick = e => { e.stopPropagation(); jump(-1); };
+$('#bNext').onclick = e => { e.stopPropagation(); jump(1); };
+$('#bMenu').onclick = e => { e.stopPropagation(); openMenu(); };
+$('#mClose').onclick = e => { e.stopPropagation(); hideOv('#menu'); armHide(); };
+$('#menu').onclick = e => { if (e.target.id === 'menu') { hideOv('#menu'); armHide(); } };
+$('#bFs').onclick = e => { e.stopPropagation(); toggleFs(); };
+$('#bCap').onclick = e => { e.stopPropagation(); capsOn = !capsOn; stage.classList.toggle('nocap', !capsOn); $('#bCap').classList.toggle('off', !capsOn); };
+$('#bSpd').onclick = e => { e.stopPropagation(); speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('#bSpd').textContent = speed + '×'; if (curAudio) curAudio.playbackRate = speed; };
+$('#prog').onclick = e => {
+  e.stopPropagation(); const r = $('#prog').getBoundingClientRect(); const t = TOTAL * (e.clientX - r.left) / r.width;
+  let k = 0; L.scenes.forEach((s, i) => { if (s.t0 <= t) k = i; }); ac(); run(k);
+};
+$('#ctrl').onclick = e => e.stopPropagation();
+view.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b) { e.stopPropagation(); if (b.dataset.act === 'replay') run(0); else if (b.dataset.act === 'menu') openMenu(); return; }
+});
+stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') showCtl(); });
+stage.addEventListener('click', e => {
+  if (!playing || e.target.closest('#ctrl,#menu,#start,#prog,#credits,[data-act]')) return;
+  if (e.pointerType === 'touch' && !stage.classList.contains('showctl')) { showCtl(); return; }
+  togglePlay(); showCtl();
+});
+document.addEventListener('keydown', e => {
+  if ($('#credits').classList.contains('show')) { if (e.key === 'Escape') $('#crClose').click(); return; }
+  if ($('#start').classList.contains('show')) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#bGo').click(); } return; }
+  const k = e.key.toLowerCase();
+  if (k === 'v') { $('#bVoice').click(); showCtl(); return; }
+  if (k === ' ' || k === 'k') { e.preventDefault(); togglePlay(); showCtl(); }
+  else if (k === 'arrowright') { jump(1); showCtl(); }
+  else if (k === 'arrowleft') { jump(-1); showCtl(); }
+  else if (k === 'f') toggleFs();
+  else if (k === 'c') $('#bCap').click();
+  else if (k === 'm') openMenu();
+  else if (k === 'escape') hideOv('#menu');
+});
+
+/* ---------- start screen & resume ---------- */
+const KEY = 'paath23_pos';
+function save(s){ try { localStorage.setItem(KEY, String(s)); } catch (e) {} }
+voiceUI();
+let saved = -1; try { saved = parseInt(localStorage.getItem(KEY) || '-1', 10); } catch (e) {}
+if (saved > 0 && saved < L.scenes.length - 1) {
+  const c = L.chapters[L.scenes[saved].ch]; const b = $('#bRes');
+  b.hidden = false; b.textContent = `↻ जहाँ छोड़ा था, वहीं से — खण्ड ${c.n}: ${c.title}`;
+  b.onclick = () => { ac(); enterFs(); run(saved); };
+}
+$('#bGo').onclick = () => { stopSample(); ac(); enterFs(); const q = /[?&#]s=(\d+)/.exec(location.href); run(q ? +q[1] : 0); };
+
+/* ---------- debug helper: __show(scene, step) renders a scene state without audio ---------- */
+window.__show = (s, k) => {
+  cancelAll(); playing = false; hideOv('#start'); hideOv('#menu');
+  const sc = L.scenes[s]; sceneIdx = s; render(sc);
+  $$('.scene.out', view).forEach(o => o.remove());
+  const n = k == null ? sc.steps.length - 1 : k;
+  for (let i = 0; i <= n; i++) { const st = sc.steps[i]; if (st && st.c) cue(st.c); if (st && st.say) setCap(chunks(st._say)[0].s); }
+  return { scene: s, type: sc.type, steps: sc.steps.length, total: L.scenes.length };
+};
+window.__L = L; window.__cue = cue;
+})();
+</script>
+</body>
+</html>
